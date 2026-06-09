@@ -165,8 +165,7 @@ export function computeBaseConfidence(inputs: ConfidenceInputs): ConfidenceScore
   const credBonus = Math.round((topSourceCredibility - 50) * 0.2);
   score += credBonus;
 
-  // Predictive claims are inherently less verifiable
-  if (claimType === 'predictive') score = Math.round(score * 0.7);
+  // No penalty for predictive claims — confidence is determined by source evidence alone
 
   return clamp(Math.round(score), 0, 100) as ConfidenceScore;
 }

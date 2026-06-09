@@ -38,16 +38,17 @@ export class BufferMetadataExtractor implements IMetadataExtractor {
   ): Promise<ImageMetadata> {
     const metadata = await sharp(image.buffer).metadata();
 
-    const exif = metadata.exif ? this.parseExifBuffer(metadata.exif) : undefined;
+    const exifData = metadata.exif ? this.parseExifBuffer(metadata.exif) : undefined;
 
     return {
-      widthPx:          metadata.width  ?? 0,
-      heightPx:         metadata.height ?? 0,
-      format:           image.format,
-      hasExif:          !!metadata.exif,
-      exif,
-      colorProfile:     metadata.space,
-      estimatedQuality: metadata.chromaSubsampling ? 85 : undefined,
+      width:      metadata.width  ?? 0,
+      height:     metadata.height ?? 0,
+      format:     image.format,
+      sizeBytes:  image.sizeBytes,
+      hasExif:    !!metadata.exif,
+      exifData,
+      colorSpace: metadata.space,
+      hasAlpha:   metadata.hasAlpha,
     };
   }
 
@@ -72,10 +73,11 @@ export class BufferMetadataExtractor implements IMetadataExtractor {
     }
 
     return {
-      widthPx,
-      heightPx,
-      format:   image.format,
-      hasExif:  false,
+      width:     widthPx,
+      height:    heightPx,
+      format:    image.format,
+      sizeBytes: image.sizeBytes,
+      hasExif:   false,
     };
   }
 
@@ -179,7 +181,7 @@ export class BufferMetadataExtractor implements IMetadataExtractor {
             const dateStr = this.readExifString(exifBuf, read32(offset) + 6, 20);
             if (dateStr) {
               try {
-                exifData.capturedAt = toISODateString(this.parseExifDate(dateStr));
+                exifData.dateTaken = toISODateString(this.parseExifDate(dateStr));
               } catch { /* skip invalid dates */ }
             }
             break;

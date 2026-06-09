@@ -160,7 +160,7 @@ export interface Database {
           ai_confidence: number | null;        // 0–100
           manipulated: boolean | null;
           manipulation_confidence: number | null;
-          assessment_verdict: ImageAssessmentVerdict | null;
+          assessment_verdict: ImageFinalVerdict | null;
           assessment_confidence: number | null;
           reverse_search_results: Json | null; // ReverseImageSearchResult
           processing_ms: number | null;
@@ -295,13 +295,11 @@ export interface Database {
 
 export type VerdictLabel =
   | 'TRUE'
-  | 'MOSTLY_TRUE'
+  | 'LIKELY_TRUE'
   | 'MIXED'
-  | 'MOSTLY_FALSE'
+  | 'LIKELY_FALSE'
   | 'FALSE'
-  | 'UNVERIFIABLE'
-  | 'SATIRE'
-  | 'OUTDATED';
+  | 'UNVERIFIABLE';
 
 export type SourceType =
   | 'news_outlet'
@@ -314,12 +312,15 @@ export type SourceType =
   | 'official_statement'
   | 'unknown';
 
-export type ImageAssessmentVerdict =
-  | 'authentic'
-  | 'likely_ai'
-  | 'likely_manipulated'
-  | 'out_of_context'
-  | 'unverifiable';
+export type ImageFinalVerdict =
+  | 'real'
+  | 'misleading'
+  | 'ai_generated'
+  | 'manipulated'
+  | 'uncertain';
+
+/** @deprecated use ImageFinalVerdict */
+export type ImageAssessmentVerdict = ImageFinalVerdict;
 
 export type UsageEventType =
   | 'verification_started'

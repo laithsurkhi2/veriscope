@@ -49,10 +49,8 @@ export async function checkAndIncrementUsage(
   db: DB,
   userId: string,
 ): Promise<{ allowed: boolean; remaining: number }> {
-  const { data, error } = await db
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .rpc('increment_usage' as any, { p_user_id: userId })
-    .single();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (db as any).rpc('increment_usage', { p_user_id: userId }).single();
 
   if (error) throw new DatabaseError('checkAndIncrementUsage', error.message, error.code);
 
@@ -64,10 +62,8 @@ export async function getUserStats(
   db: DB,
   userId: string,
 ): Promise<{ totalVerifications: number; thisMonth: number; plan: string; remaining: number }> {
-  const { data, error } = await db
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .rpc('get_user_stats' as any, { p_user_id: userId })
-    .single();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (db as any).rpc('get_user_stats', { p_user_id: userId }).single();
 
   if (error) throw new DatabaseError('getUserStats', error.message, error.code);
 

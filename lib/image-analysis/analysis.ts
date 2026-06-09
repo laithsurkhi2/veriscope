@@ -1,21 +1,18 @@
 /**
  * lib/image-analysis/analysis.ts
  *
- * Image validation, metadata parsing, and final assessment synthesis.
+ * Image validation and final verdict derivation.
  *
- * The assessment synthesiser combines signals from all three providers
- * (AI detection, manipulation, reverse search) into a single
- * ImageAssessment discriminated union.
+ * deriveFinalVerdict() is the authoritative function for determining
+ * what to show in the main UI header. It combines visual signals
+ * (AI detection, manipulation) with event fact-checks. Visual realism
+ * alone NEVER produces a "real" verdict — the depicted event must also
+ * be verified by credible sources.
  */
 
-import type { ImageInput, ImageMetadata } from '../types/domain';
-import type { ImageAssessment } from '../types/api';
-import type {
-  AIGenerationAnalysis,
-  ManipulationAnalysis,
-  ReverseImageSearchResult,
-} from '../types/api';
-import type { AnalysisErrorCode } from './types';
+import type { ImageInput } from '../types/domain';
+import type { AIGenerationAnalysis, ManipulationAnalysis } from '../types/api';
+import type { AnalysisErrorCode, ImageClaimExtraction, ImageEventVerification, ImageFinalVerdict } from './types';
 import { IMAGE_CONSTRAINTS } from './types';
 
 // ─────────────────────────────────────────────────────────────
@@ -28,12 +25,7 @@ export interface ValidationResult {
   readonly errorMessage?: string;
 }
 
-/**
- * Validates an ImageInput before dispatching to analysis providers.
- * Checks format support, file size, and basic header integrity.
- */
 export function validateImageInput(image: ImageInput): ValidationResult {
-  // Format check
   const supportedFormats: readonly string[] = IMAGE_CONSTRAINTS.SUPPORTED_FORMATS;
   if (!supportedFormats.includes(image.format)) {
     return {
@@ -43,7 +35,6 @@ export function validateImageInput(image: ImageInput): ValidationResult {
     };
   }
 
-  // Size check
   if (image.sizeBytes > IMAGE_CONSTRAINTS.MAX_SIZE_BYTES) {
     const mb = (image.sizeBytes / 1_048_576).toFixed(1);
     const maxMb = IMAGE_CONSTRAINTS.MAX_SIZE_BYTES / 1_048_576;
@@ -54,30 +45,21 @@ export function validateImageInput(image: ImageInput): ValidationResult {
     };
   }
 
-  // Magic bytes — verify the buffer starts with the expected header
   const headerError = verifyMagicBytes(image.buffer, image.format);
   if (headerError) {
-    return {
-      valid: false,
-      errorCode: 'unsupported_format',
-      errorMessage: headerError,
-    };
+    return { valid: false, errorCode: 'unsupported_format', errorMessage: headerError };
   }
 
   return { valid: true };
 }
 
-/**
- * Checks magic bytes (file signature) to verify the buffer matches
- * the declared format. Prevents format spoofing.
- */
 function verifyMagicBytes(buffer: Buffer, format: ImageInput['format']): string | null {
   const MAGIC: Record<ImageInput['format'], { bytes: number[]; offset: number }> = {
     jpeg:  { bytes: [0xFF, 0xD8, 0xFF], offset: 0 },
     png:   { bytes: [0x89, 0x50, 0x4E, 0x47], offset: 0 },
-    webp:  { bytes: [0x52, 0x49, 0x46, 0x46], offset: 0 }, // RIFF
-    gif:   { bytes: [0x47, 0x49, 0x46, 0x38], offset: 0 }, // GIF8
-    avif:  { bytes: [0x66, 0x74, 0x79, 0x70], offset: 4 }, // ftyp box
+    webp:  { bytes: [0x52, 0x49, 0x46, 0x46], offset: 0 },
+    gif:   { bytes: [0x47, 0x49, 0x46, 0x38], offset: 0 },
+    avif:  { bytes: [0x66, 0x74, 0x79, 0x70], offset: 4 },
   };
 
   const sig = MAGIC[format];
@@ -90,124 +72,99 @@ function verifyMagicBytes(buffer: Buffer, format: ImageInput['format']): string 
 }
 
 // ─────────────────────────────────────────────────────────────
-// ASSESSMENT SYNTHESIS
+// FINAL VERDICT DERIVATION
+//
+// Priority order:
+//   1. AI-generated  (visual signal, ≥70% confidence)
+//   2. Manipulated   (visual signal, ≥75% confidence)
+//   3. Misleading    (event fact-checked as FALSE/LIKELY_FALSE)
+//   4. Real          (event fact-checked as TRUE/LIKELY_TRUE, no visual flags)
+//   5. Uncertain     (insufficient evidence)
+//
+// Visual realism alone never produces verdict "real".
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Synthesises all three analysis results into a single ImageAssessment.
- *
- * Decision tree (evaluated in priority order):
- *  1. High-confidence AI generation signal → 'likely_ai'
- *  2. High-confidence manipulation signal  → 'likely_manipulated'
- *  3. Reverse search finds earlier context → 'out_of_context'
- *  4. All signals clear + EXIF present     → 'authentic'
- *  5. Insufficient signal                  → 'unverifiable'
- */
-export function synthesiseAssessment(
-  aiGen: AIGenerationAnalysis,
-  manipulation: ManipulationAnalysis,
-  reverseSearch: ReverseImageSearchResult,
-): ImageAssessment {
-  // 1. AI generation — threshold: 70% confidence
+export function deriveFinalVerdict(
+  aiGen:               AIGenerationAnalysis,
+  manipulation:        ManipulationAnalysis,
+  eventVerifications:  ImageEventVerification[],
+  claimExtraction?:    ImageClaimExtraction,
+): { finalVerdict: ImageFinalVerdict; finalSummary: string } {
+
+  // 1. AI-generated
   if (aiGen.isLikelyAIGenerated && aiGen.confidence >= 70) {
-    return { verdict: 'likely_ai', confidence: aiGen.confidence };
-  }
-
-  // 2. Manipulation — threshold: 75% confidence
-  if (manipulation.isLikelyManipulated && manipulation.confidence >= 75) {
-    return { verdict: 'likely_manipulated', confidence: manipulation.confidence };
-  }
-
-  // 3. Context mismatch: image is real but being used in wrong context
-  //    Detected when reverse search finds a significantly earlier match
-  //    AND the contextual claims differ from the current claim context.
-  const contextMismatch = detectContextMismatch(reverseSearch);
-  if (contextMismatch) {
+    const generators = aiGen.detectedGenerators.length > 0
+      ? ` Possible source: ${aiGen.detectedGenerators[0]!.name}.`
+      : '';
     return {
-      verdict: 'out_of_context',
-      confidence: contextMismatch.confidence,
-      originalContext: contextMismatch.description,
+      finalVerdict: 'ai_generated',
+      finalSummary:
+        `This image shows strong signs of AI generation (${aiGen.confidence}% confidence).${generators} ` +
+        `AI-generated images cannot serve as evidence of real events.`,
     };
   }
 
-  // 4. Positive authenticity signal: no manipulation, early reverse-search
-  //    hits are consistent, and confidence in AI detection is low.
-  if (!aiGen.isLikelyAIGenerated && !manipulation.isLikelyManipulated) {
-    const authenticity = computeAuthenticityConfidence(aiGen, manipulation, reverseSearch);
-    if (authenticity >= 55) {
-      return { verdict: 'authentic', confidence: authenticity };
-    }
+  // 2. Manipulated
+  if (manipulation.isLikelyManipulated && manipulation.confidence >= 75) {
+    return {
+      finalVerdict: 'manipulated',
+      finalSummary:
+        `This image shows signs of digital manipulation (${manipulation.confidence}% confidence). ` +
+        `It may have been edited to misrepresent reality.`,
+    };
   }
 
-  // 5. Fallback: not enough signal to conclude
-  return {
-    verdict: 'unverifiable',
-    reason: buildUnverifiableReason(aiGen, manipulation, reverseSearch),
-  };
-}
+  // 3 & 4. Event fact-checking drives the verdict
+  if (eventVerifications.length > 0) {
+    const verdicts = eventVerifications.map((v) => {
+      if (v.result.status === 'verified' || v.result.status === 'contested') {
+        return v.result.verdict.label;
+      }
+      return 'UNVERIFIABLE';
+    });
 
-// ─────────────────────────────────────────────────────────────
-// INTERNAL HELPERS
-// ─────────────────────────────────────────────────────────────
+    const hasFalse       = verdicts.some((v) => v === 'FALSE' || v === 'LIKELY_FALSE');
+    const hasTrue        = verdicts.some((v) => v === 'TRUE'  || v === 'LIKELY_TRUE');
+    const allUnverifiable = verdicts.every((v) => v === 'UNVERIFIABLE');
 
-interface ContextMismatchResult {
-  readonly confidence: number;
-  readonly description: string;
-}
+    const impliedEvent = claimExtraction?.entities.impliedEvent;
 
-function detectContextMismatch(
-  reverseSearch: ReverseImageSearchResult,
-): ContextMismatchResult | null {
-  if (reverseSearch.matchedUrls.length === 0) return null;
-  if (!reverseSearch.earliestKnownDate) return null;
-
-  // If the image has contextual claims attached from the reverse search
-  // that conflict in obvious ways (e.g., different year/event), flag it.
-  if (reverseSearch.contextualClaims.length > 0) {
-    const topMatch = reverseSearch.matchedUrls[0]!;
-    if (topMatch.similarity >= 90) {
+    if (hasFalse && !hasTrue) {
       return {
-        confidence: Math.round(topMatch.similarity * 0.9),
-        description: reverseSearch.contextualClaims[0]!,
+        finalVerdict: 'misleading',
+        finalSummary: impliedEvent
+          ? `The image appears visually realistic, but the event it depicts — "${impliedEvent}" — is contradicted by credible sources. The image is misleading.`
+          : `The event depicted in this image is contradicted by credible sources. Despite appearing authentic, this image is misleading.`,
+      };
+    }
+
+    if (hasFalse && hasTrue) {
+      return {
+        finalVerdict: 'uncertain',
+        finalSummary: `Sources conflict about the events depicted. Some claims are supported; others are contradicted. Treat this image with caution.`,
+      };
+    }
+
+    if (hasTrue && !hasFalse) {
+      return {
+        finalVerdict: 'real',
+        finalSummary: impliedEvent
+          ? `The event depicted — "${impliedEvent}" — is supported by credible sources. The image appears authentic and factually accurate.`
+          : `The events depicted in this image are supported by credible sources.`,
+      };
+    }
+
+    if (allUnverifiable) {
+      return {
+        finalVerdict: 'uncertain',
+        finalSummary: `No credible sources could be found to verify the events depicted in this image. Treat it with caution.`,
       };
     }
   }
 
-  return null;
-}
-
-function computeAuthenticityConfidence(
-  aiGen: AIGenerationAnalysis,
-  manipulation: ManipulationAnalysis,
-  reverseSearch: ReverseImageSearchResult,
-): number {
-  // Start from inverse of AI generation confidence
-  let score = 100 - aiGen.confidence;
-
-  // Discount by manipulation confidence
-  score -= manipulation.confidence * 0.3;
-
-  // Boost if reverse search found consistent early matches
-  const topMatch = reverseSearch.matchedUrls[0];
-  if (topMatch && topMatch.similarity >= 85) score += 10;
-
-  return clamp(Math.round(score), 0, 100);
-}
-
-function buildUnverifiableReason(
-  aiGen: AIGenerationAnalysis,
-  manipulation: ManipulationAnalysis,
-  reverseSearch: ReverseImageSearchResult,
-): string {
-  if (reverseSearch.matchedUrls.length === 0) {
-    return 'No matching images found in reverse search — cannot establish provenance.';
-  }
-  if (aiGen.confidence < 50 && manipulation.confidence < 50) {
-    return 'Insufficient signal from AI detection and manipulation analysis to reach a conclusion.';
-  }
-  return 'Conflicting signals prevent a definitive assessment.';
-}
-
-function clamp(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
+  // 5. No event data — cannot conclude
+  return {
+    finalVerdict: 'uncertain',
+    finalSummary: `Insufficient information to determine whether the depicted events are genuine. No verifiable claims could be extracted or fact-checked.`,
+  };
 }

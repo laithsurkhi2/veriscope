@@ -111,7 +111,7 @@ function buildClaimTypeInstructions(type: VerdictBuilderInput['claimType']): str
     case 'quote':
       return 'Verify the exact wording and correct attribution. Paraphrases may be MIXED.';
     case 'predictive':
-      return 'Predictive claims cannot be TRUE or FALSE — use UNVERIFIABLE unless the predicted event has already occurred.';
+      return 'Evaluate based on the evidence, not the phrasing. If credible sources confirm the claim (e.g. a transfer is announced, a deal is signed, an appointment is official), classify it as TRUE or LIKELY_TRUE. Only use UNVERIFIABLE when no credible evidence exists to confirm or deny the claim. NEVER return UNVERIFIABLE just because the claim uses future tense — look at what the sources actually say.';
     case 'image':
       return 'Focus on whether the image content matches the claim context.';
     default:

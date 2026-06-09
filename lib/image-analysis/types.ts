@@ -5,51 +5,37 @@
 import type {
   ImageInput,
   ImageMetadata,
-  ConfidenceScore,
-  ISODateString,
-  URLString,
+  VerificationResult,
 } from '../types/domain';
 import type {
   AIGenerationAnalysis,
   ManipulationAnalysis,
   ReverseImageSearchResult,
-  ImageAssessment,
 } from '../types/api';
 
 // ─────────────────────────────────────────────────────────────
-// PROVIDER INTERFACES
+// UNIFIED IMAGE ANALYZER — single API call per image
+// Extracts visual forensics + factual claims in one pass.
 // ─────────────────────────────────────────────────────────────
 
-/**
- * IAIDetectionProvider detects whether an image was generated
- * by an AI model (Stable Diffusion, Midjourney, DALL-E, etc.).
- */
-export interface IAIDetectionProvider {
+export interface IImageAnalyzer {
   readonly name: string;
-  detect(image: ImageInput): Promise<AIDetectionProviderResult>;
+  analyze(image: ImageInput): Promise<UnifiedImageAnalysisResult>;
 }
 
-export type AIDetectionProviderResult =
-  | { readonly ok: true;  readonly analysis: AIGenerationAnalysis; readonly durationMs: number }
-  | { readonly ok: false; readonly code: AnalysisErrorCode; readonly message: string };
-
-/**
- * IManipulationDetectionProvider detects post-processing edits
- * using error level analysis, clone detection, and similar techniques.
- */
-export interface IManipulationDetectionProvider {
-  readonly name: string;
-  detect(image: ImageInput): Promise<ManipulationDetectionProviderResult>;
+export interface CombinedVisualAnalysis {
+  readonly aiGeneration: AIGenerationAnalysis;
+  readonly manipulation: ManipulationAnalysis;
 }
 
-export type ManipulationDetectionProviderResult =
-  | { readonly ok: true;  readonly analysis: ManipulationAnalysis; readonly durationMs: number }
+export type UnifiedImageAnalysisResult =
+  | { readonly ok: true; readonly visual: CombinedVisualAnalysis; readonly content: ImageClaimExtraction; readonly durationMs: number }
   | { readonly ok: false; readonly code: AnalysisErrorCode; readonly message: string };
 
-/**
- * IReverseImageProvider searches for the image's origin URL
- * and earliest known publication date.
- */
+// ─────────────────────────────────────────────────────────────
+// REVERSE IMAGE SEARCH PROVIDER
+// ─────────────────────────────────────────────────────────────
+
 export interface IReverseImageProvider {
   readonly name: string;
   search(image: ImageInput): Promise<ReverseImageProviderResult>;
@@ -59,13 +45,54 @@ export type ReverseImageProviderResult =
   | { readonly ok: true;  readonly result: ReverseImageSearchResult; readonly durationMs: number }
   | { readonly ok: false; readonly code: AnalysisErrorCode; readonly message: string };
 
-/**
- * IMetadataExtractor reads EXIF and image format metadata.
- * This never makes a network call — it operates on the buffer.
- */
+// ─────────────────────────────────────────────────────────────
+// METADATA EXTRACTOR
+// ─────────────────────────────────────────────────────────────
+
 export interface IMetadataExtractor {
   extract(image: ImageInput): Promise<ImageMetadata>;
 }
+
+// ─────────────────────────────────────────────────────────────
+// CLAIM EXTRACTION + EVENT VERIFICATION
+// ─────────────────────────────────────────────────────────────
+
+export interface ImageClaimExtraction {
+  readonly description: string;
+  readonly entities: {
+    readonly people: string[];
+    readonly objects: string[];
+    readonly text: string[];
+    readonly location?: string;
+    readonly impliedEvent?: string;
+  };
+  readonly claims: string[];
+}
+
+export interface ImageEventVerification {
+  readonly claim: string;
+  readonly result: VerificationResult;
+}
+
+// ─────────────────────────────────────────────────────────────
+// FINAL VERDICT
+//
+// Derived from BOTH visual signals and event fact-checks.
+// This drives the main UI header — never visual-only.
+//
+//   real         — image looks authentic AND event is verified true
+//   misleading   — image looks real but depicted event is false
+//   ai_generated — image was created by an AI model
+//   manipulated  — image has been digitally edited
+//   uncertain    — not enough signal to conclude
+// ─────────────────────────────────────────────────────────────
+
+export type ImageFinalVerdict =
+  | 'real'
+  | 'misleading'
+  | 'ai_generated'
+  | 'manipulated'
+  | 'uncertain';
 
 // ─────────────────────────────────────────────────────────────
 // ERROR CODES
@@ -80,19 +107,15 @@ export type AnalysisErrorCode =
   | 'rate_limited';
 
 // ─────────────────────────────────────────────────────────────
-// ANALYSIS PIPELINE CONFIG
+// PIPELINE CONFIG
 // ─────────────────────────────────────────────────────────────
 
 export interface ImageAnalysisConfig {
-  readonly aiDetectionProvider: IAIDetectionProvider;
-  readonly manipulationProvider: IManipulationDetectionProvider;
+  readonly imageAnalyzer: IImageAnalyzer;
   readonly reverseImageProvider: IReverseImageProvider;
   readonly metadataExtractor: IMetadataExtractor;
-  /** Hard timeout for the full image analysis pipeline */
   readonly timeoutMs: number;
-  /** Max image size in bytes — larger images are rejected */
   readonly maxSizeBytes: number;
-  /** Min dimension (width or height) in pixels */
   readonly minDimensionPx: number;
 }
 
@@ -105,7 +128,11 @@ export interface ImageAnalysisPipelineResult {
   readonly aiGeneration: AIGenerationAnalysis;
   readonly manipulation: ManipulationAnalysis;
   readonly reverseSearch: ReverseImageSearchResult;
-  readonly assessment: ImageAssessment;
+  readonly claimExtraction?: ImageClaimExtraction;
+  readonly eventVerifications?: ImageEventVerification[];
+  /** Combined verdict: visual + factual. Drives the main UI header. */
+  readonly finalVerdict: ImageFinalVerdict;
+  readonly finalSummary: string;
   readonly processingMs: number;
   readonly warnings: string[];
 }
@@ -115,7 +142,7 @@ export interface ImageAnalysisPipelineResult {
 // ─────────────────────────────────────────────────────────────
 
 export const IMAGE_CONSTRAINTS = {
-  MAX_SIZE_BYTES:   20 * 1024 * 1024, // 20 MB
-  MIN_DIMENSION_PX: 50,
+  MAX_SIZE_BYTES:    20 * 1024 * 1024,
+  MIN_DIMENSION_PX:  50,
   SUPPORTED_FORMATS: ['jpeg', 'png', 'webp', 'gif', 'avif'] as const,
 } as const;

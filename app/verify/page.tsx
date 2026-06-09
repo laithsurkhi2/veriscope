@@ -370,10 +370,11 @@ function VerifyPageInner() {
 
     (async () => {
       try {
+        const sessionId = getOrCreateSessionId();
         const res = await fetch('/api/verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ input: query, inputType }),
+          body: JSON.stringify({ input: query, inputType, sessionId }),
         });
         const json = await res.json();
 
@@ -420,4 +421,19 @@ export default function VerifyPage() {
       <VerifyPageInner />
     </Suspense>
   );
+}
+
+// Generates or retrieves a stable anonymous session UUID from localStorage.
+// Replaced with a real user ID once Clerk auth is added.
+function getOrCreateSessionId(): string {
+  try {
+    const key = 'truth_session_id';
+    const existing = localStorage.getItem(key);
+    if (existing) return existing;
+    const id = crypto.randomUUID();
+    localStorage.setItem(key, id);
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
 }
