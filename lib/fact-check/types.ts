@@ -148,8 +148,8 @@ export function computeBaseConfidence(inputs: ConfidenceInputs): ConfidenceScore
   // Consensus base
   const consensusBase: Record<CrossReferenceResult['consensusStrength'], number> = {
     strong:   85,
-    moderate: 65,
-    weak:     45,
+    moderate: 68,
+    weak:     55,  // raised: even 1-2 sources pointing same direction is meaningful
     none:     30,
   };
 
@@ -157,12 +157,14 @@ export function computeBaseConfidence(inputs: ConfidenceInputs): ConfidenceScore
 
   // Source count adjustment
   const total = supportingSourceCount + contradictingSourceCount;
-  if (total >= 5) score += 8;
-  else if (total >= 3) score += 4;
+  if (total >= 5) score += 10;
+  else if (total >= 3) score += 6;
+  else if (total >= 1) score += 3;   // single decisive source still earns a small bonus
   else if (total === 0) score -= 15;
 
-  // Credibility of top source
-  const credBonus = Math.round((topSourceCredibility - 50) * 0.2);
+  // Credibility of top source — stronger weight than before
+  // A high-authority source (Reuters, BBC, CNBC) meaningfully raises confidence
+  const credBonus = Math.round((topSourceCredibility - 50) * 0.35);
   score += credBonus;
 
   // No penalty for predictive claims — confidence is determined by source evidence alone

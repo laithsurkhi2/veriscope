@@ -74,11 +74,21 @@ export class ImageAnalysisPipeline {
     if (geminiResult.ok) {
       aiGeneration   = geminiResult.visual.aiGeneration;
       manipulation   = geminiResult.visual.manipulation;
-      claimExtraction = geminiResult.content.claims.length > 0
-        ? geminiResult.content
-        : undefined;
+
+      if (geminiResult.content.claims.length > 0) {
+        claimExtraction = geminiResult.content;
+      } else {
+        // Gemini returned no explicit claims — synthesize one from impliedEvent or description
+        const syntheticClaim =
+          geminiResult.content.entities.impliedEvent ??
+          (geminiResult.content.description.length > 10 ? geminiResult.content.description : undefined);
+        claimExtraction = syntheticClaim
+          ? { ...geminiResult.content, claims: [syntheticClaim] }
+          : undefined;
+      }
     } else {
       warnings.push(`Vision analysis failed: ${geminiResult.message}`);
+      console.error('[ImageAnalysisPipeline] Gemini failed:', geminiResult.message);
       aiGeneration   = defaultAIAnalysis();
       manipulation   = defaultManipulationAnalysis();
     }
@@ -98,15 +108,20 @@ export class ImageAnalysisPipeline {
       // Lazy import breaks the circular dependency with agents/pipeline
       const { runVerificationPipeline } = await import('../agents/pipeline');
 
-      const settled = await Promise.allSettled(
-        claimExtraction.claims.map((claim) =>
-          runVerificationPipeline({
-            requestId: randomUUID(),
-            rawInput:  claim,
-            inputType: 'text',
-          }).then((result) => ({ claim, result } satisfies ImageEventVerification)),
-        ),
-      );
+      // Only fact-check the primary (first) claim — supporting details are noise.
+      // Prefix with historical framing so the search looks for "has this ever occurred"
+      // rather than current-state articles (e.g. "Ronaldo left Real Madrid in 2018"
+      // shouldn't make the fact-checker say El Clásico matches "never happened").
+      const primaryClaim = claimExtraction.claims[0]!;
+      const verificationQuery = `Verify whether this has ever historically been true: ${primaryClaim}`;
+
+      const settled = await Promise.allSettled([
+        runVerificationPipeline({
+          requestId: randomUUID(),
+          rawInput:  verificationQuery,
+          inputType: 'text',
+        }).then((result) => ({ claim: primaryClaim, result } satisfies ImageEventVerification)),
+      ]);
 
       eventVerifications = settled
         .filter((s): s is PromiseFulfilledResult<ImageEventVerification> => s.status === 'fulfilled')

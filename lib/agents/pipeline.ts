@@ -54,10 +54,44 @@ export async function runVerificationPipeline(
   const sourceAnalyser  = createSourceAnalyser();
   const ranker          = new SourceRanker(new InMemoryDomainAuthorityRegistry());
 
+  // ── Step 0: Resolve URL/social content ──────────────────────
+  let textForExtraction = input.rawInput;
+  let resolvedInputType = input.inputType;
+
+  if (looksLikeUrl(input.rawInput)) {
+    let isSocialUrl = false;
+    try {
+      const urlHostname = new URL(input.rawInput).hostname.replace(/^www\./, '');
+      isSocialUrl = SOCIAL_DOMAINS.has(urlHostname);
+      if (isSocialUrl) resolvedInputType = 'social_post';
+    } catch { /* invalid URL */ }
+
+    const resolved = await resolveUrlToText(input.rawInput, isSocialUrl);
+
+    if (resolved) {
+      textForExtraction = resolved;
+    } else if (isSocialUrl) {
+      // We couldn't fetch the social post content — don't guess.
+      // Return a clear message so the user knows to paste the text.
+      return {
+        status:      'error',
+        requestId,
+        claim:       makeFallbackClaim(input.rawInput),
+        sources:     [],
+        processingMs: Date.now() - startedAt,
+        error: {
+          code:      'CLAIM_EXTRACTION_FAILED',
+          message:   "We couldn't access this post's content. Please paste the tweet or post text directly to fact-check it.",
+          retryable: false,
+        },
+      };
+    }
+  }
+
   // ── Step 1: Extract claims ───────────────────────────────────
   const extractionResult = await claimExtractor.extract({
-    rawText:   input.rawInput,
-    inputType: input.inputType,
+    rawText:   textForExtraction,
+    inputType: resolvedInputType,
     language:  'en',
   });
 
@@ -221,6 +255,96 @@ export async function runImageAnalysisPipeline(
 // ─────────────────────────────────────────────────────────────
 // HELPERS
 // ─────────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────────────────────
+// URL RESOLUTION
+// ─────────────────────────────────────────────────────────────
+
+const SOCIAL_DOMAINS = new Set([
+  'twitter.com', 'x.com', 'instagram.com', 'facebook.com',
+  'tiktok.com', 'reddit.com', 'threads.net',
+]);
+
+function looksLikeUrl(text: string): boolean {
+  const t = text.trim();
+  return t.startsWith('http://') || t.startsWith('https://');
+}
+
+/**
+ * For URL inputs, resolve the actual content so the claim extractor sees what
+ * the page/tweet says rather than the bare URL string.
+ *
+ * Strategy:
+ *   1. Tavily /extract — directly fetches the page (works for most sites)
+ *   2. Tavily /search  — news-search fallback for non-social URLs only
+ *
+ * Social media URLs (Twitter, Instagram, etc.) use extract-only.
+ * Search fallback is skipped for social because it reliably returns
+ * unrelated recent content from the same account, not the specific post.
+ */
+async function resolveUrlToText(url: string, isSocial: boolean): Promise<string | null> {
+  const apiKey = process.env['TAVILY_API_KEY'];
+  if (!apiKey) return null;
+
+  // ── Strategy 1: Tavily extract (direct page fetch) ──────────
+  try {
+    const extractRes = await fetch('https://api.tavily.com/extract', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ api_key: apiKey, urls: [url] }),
+      signal:  AbortSignal.timeout(10_000),
+    });
+    if (extractRes.ok) {
+      const extractData = await extractRes.json() as {
+        results?: Array<{ url: string; raw_content?: string }>;
+      };
+      const content = extractData.results?.[0]?.raw_content?.trim();
+      if (content && content.length > 50) {
+        return isSocial
+          ? `Post from ${url} — extract the claim THIS post makes:\n\n${content}`
+          : content;
+      }
+    }
+  } catch { /* fall through */ }
+
+  // ── Strategy 2: News search fallback (non-social URLs only) ─
+  // Skipped for social media: account-level search returns random recent
+  // posts/news from that account, not the specific post we care about.
+  if (isSocial) return null;
+
+  try {
+    const response = await fetch('https://api.tavily.com/search', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({
+        api_key:        apiKey,
+        query:          url,
+        topic:          'news',
+        search_depth:   'basic',
+        max_results:    5,
+        include_answer: true,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+
+    if (!response.ok) return null;
+
+    const data = await response.json() as {
+      answer?: string;
+      results?: Array<{ title: string; content: string }>;
+    };
+
+    const parts: string[] = [];
+    if (data.answer && data.answer.length > 20) parts.push(`Summary: ${data.answer}`);
+    for (const r of (data.results ?? []).slice(0, 4)) {
+      if (r.title && r.content) parts.push(`${r.title}: ${r.content}`);
+    }
+
+    return parts.length ? parts.join('\n\n') : null;
+  } catch {
+    return null;
+  }
+}
 
 function makeFallbackClaim(rawText: string) {
   const { toISODateString } = require('../types/domain');

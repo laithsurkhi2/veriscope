@@ -59,7 +59,7 @@ export interface DetectedGenerator {
 }
 
 export interface AIArtifact {
-  readonly type: 'texture_repetition' | 'finger_anomaly' | 'background_inconsistency' | 'lighting_mismatch' | 'metadata_absent' | 'noise_pattern';
+  readonly type: 'texture_repetition' | 'finger_anomaly' | 'background_inconsistency' | 'lighting_mismatch' | 'metadata_absent' | 'noise_pattern' | 'unnatural_smoothness';
   readonly description: string;
   readonly severity: 'low' | 'medium' | 'high';
 }

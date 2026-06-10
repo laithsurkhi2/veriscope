@@ -59,16 +59,23 @@ Look for:
 - Manipulation: inconsistent JPEG compression levels (ELA anomalies), cloned regions, spliced objects/people, resampling artifacts, shadow inconsistencies
 
 PART 2 — FACTUAL CLAIM EXTRACTION
-Describe what the image shows and extract verifiable factual claims.
+Describe what the image shows and extract ONE high-level verifiable claim about the PRIMARY event depicted.
 
-CRITICAL RULE: Visual realism does NOT mean the depicted event actually happened.
-A photorealistic image of Cristiano Ronaldo holding the World Cup trophy does NOT mean he won the World Cup.
-Always treat what you see as a CLAIM TO BE VERIFIED, not an established fact.
+CRITICAL RULES:
+1. Visual realism does NOT mean the depicted event actually happened. Always treat what you see as a CLAIM TO BE VERIFIED.
+2. Extract EXACTLY ONE claim — the most important high-level event. Do NOT list supporting details as separate claims.
+3. Think about what the user is really asking: "Did this event happen?" — not "Is Ronaldo wearing #7?"
 
-Examples of correct claim extraction:
-- Image shows Ronaldo with World Cup trophy → claim: "Cristiano Ronaldo won the FIFA World Cup."
-- Image shows Trump shaking hands with Putin → claim: "Donald Trump met with Vladimir Putin."
-- Image shows explosion over city → claim: "There was an explosion in [city]."
+RIGHT — high-level event claims:
+- Image shows Ronaldo with World Cup trophy → "Cristiano Ronaldo won the FIFA World Cup."
+- Image shows Ronaldo and Messi in a match → "Cristiano Ronaldo and Lionel Messi faced each other in El Clásico."
+- Image shows Trump shaking hands with Putin → "Donald Trump met with Vladimir Putin."
+- Image shows explosion over city → "There was an explosion in [specific city]."
+
+WRONG — microscopic detail claims (never do these):
+- "Ronaldo wore jersey number 7"
+- "El Clásico takes place in Spain"
+- "The stadium had a full crowd"
 
 Return ONLY valid JSON with no markdown fences:
 
@@ -80,7 +87,7 @@ Return ONLY valid JSON with no markdown fences:
       { "name": "Midjourney | Stable Diffusion | DALL-E | Firefly | other", "confidence": <integer 0-100> }
     ],
     "artifacts": [
-      { "type": "texture_repetition | finger_anomaly | background_inconsistency | lighting_mismatch | metadata_absent | noise_pattern", "description": "specific observation", "severity": "low | medium | high" }
+      { "type": "texture_repetition | finger_anomaly | background_inconsistency | lighting_mismatch | metadata_absent | noise_pattern | unnatural_smoothness", "description": "specific observation", "severity": "low | medium | high" }
     ],
     "isLikelyManipulated": true | false,
     "manipConfidence": <integer 0-100>,
@@ -98,8 +105,7 @@ Return ONLY valid JSON with no markdown fences:
       "impliedEvent": "the specific real-world event or situation this image claims to depict"
     },
     "claims": [
-      "complete falsifiable factual claim that can be independently verified — claim 1",
-      "complete falsifiable factual claim — claim 2"
+      "ONE primary high-level falsifiable claim about the main event depicted"
     ]
   }
 }`;
@@ -111,7 +117,7 @@ Return ONLY valid JSON with no markdown fences:
 export class GeminiUnifiedAnalyzer implements IImageAnalyzer {
   readonly name = 'gemini-unified-analyzer';
   private readonly apiKey: string;
-  private readonly model = 'gemini-1.5-flash';
+  private readonly model = 'gemini-2.5-flash';
 
   constructor() {
     const key = process.env['GEMINI_API_KEY'];
@@ -166,7 +172,7 @@ async function callGemini(
   prompt: string,
 ): Promise<GeminiCallResult> {
   const imageBase64 = image.buffer.toString('base64');
-  const mimeType = `image/${image.format === 'jpg' ? 'jpeg' : image.format}`;
+  const mimeType = `image/${image.format}`;
 
   const requestBody: GeminiRequest = {
     contents: [{
@@ -177,7 +183,7 @@ async function callGemini(
     }],
     generationConfig: {
       temperature:     0.1,
-      maxOutputTokens: 1500,
+      maxOutputTokens: 4096,
     },
   };
 
@@ -207,10 +213,12 @@ async function callGemini(
   }
 
   if (!response.ok) {
+    const errBody = await response.text().catch(() => '');
+    console.error(`[Gemini] HTTP ${response.status} — model: ${model}`, errBody.slice(0, 300));
     return {
       ok:      false,
       code:    'provider_error',
-      message: `Gemini API returned HTTP ${response.status}`,
+      message: `Gemini API returned HTTP ${response.status}: ${errBody.slice(0, 120)}`,
     };
   }
 
@@ -235,7 +243,7 @@ async function callGemini(
 
 const VALID_ARTIFACT_TYPES = new Set([
   'texture_repetition', 'finger_anomaly', 'background_inconsistency',
-  'lighting_mismatch', 'metadata_absent', 'noise_pattern',
+  'lighting_mismatch', 'metadata_absent', 'noise_pattern', 'unnatural_smoothness',
 ]);
 
 const VALID_SIGNAL_TYPES = new Set([

@@ -116,20 +116,27 @@ export function deriveFinalVerdict(
 
   // 3 & 4. Event fact-checking drives the verdict
   if (eventVerifications.length > 0) {
-    const verdicts = eventVerifications.map((v) => {
+    const verdictData = eventVerifications.map((v) => {
       if (v.result.status === 'verified' || v.result.status === 'contested') {
-        return v.result.verdict.label;
+        return { label: v.result.verdict.label, confidence: v.result.verdict.confidence };
       }
-      return 'UNVERIFIABLE';
+      return { label: 'UNVERIFIABLE', confidence: 0 };
     });
 
-    const hasFalse       = verdicts.some((v) => v === 'FALSE' || v === 'LIKELY_FALSE');
-    const hasTrue        = verdicts.some((v) => v === 'TRUE'  || v === 'LIKELY_TRUE');
-    const allUnverifiable = verdicts.every((v) => v === 'UNVERIFIABLE');
+    const hasFalse        = verdictData.some((v) => v.label === 'FALSE' || v.label === 'LIKELY_FALSE');
+    const hasTrue         = verdictData.some((v) => v.label === 'TRUE'  || v.label === 'LIKELY_TRUE');
+    const allUnverifiable = verdictData.every((v) => v.label === 'UNVERIFIABLE');
+
+    // Maximum confidence among the FALSE-side verdicts
+    const maxFalseConf = verdictData
+      .filter((v) => v.label === 'FALSE' || v.label === 'LIKELY_FALSE')
+      .reduce((max, v) => Math.max(max, v.confidence), 0);
 
     const impliedEvent = claimExtraction?.entities.impliedEvent;
 
-    if (hasFalse && !hasTrue) {
+    // Require ≥ 78% confidence to call misleading — below that, the search may be
+    // finding current-state articles that make a historical truth look false.
+    if (hasFalse && !hasTrue && maxFalseConf >= 78) {
       return {
         finalVerdict: 'misleading',
         finalSummary: impliedEvent

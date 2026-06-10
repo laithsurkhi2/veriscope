@@ -203,13 +203,33 @@ function parseVerdictResponse(
     claimType:               input.claim.type,
   });
 
+  // LLM weight 0.4 / structural base weight 0.6:
+  // The base is derived from source count + credibility, which are more reliable
+  // than the LLM's tendency to be overly conservative when sources are few.
   const anchoredConfidence = Math.round(
-    rawConfidence * 0.6 + baseConfidence * 0.4,
+    rawConfidence * 0.4 + baseConfidence * 0.6,
   );
+
+  // Safety override: UNVERIFIABLE must not be used when decisive sources exist.
+  // If the LLM still returned UNVERIFIABLE despite having supporting/contradicting sources,
+  // derive the correct label from anchored confidence and source direction.
+  let finalLabel = normalizedLabel as Verdict['label'];
+  const hasDecisiveSources = input.sources.some(
+    (s) => s.stance === 'supports' || s.stance === 'contradicts',
+  );
+  if (finalLabel === 'UNVERIFIABLE' && hasDecisiveSources) {
+    const onlySupporting = crossReference.supportingCount > 0 && crossReference.contradictingCount === 0;
+    const onlyContradicting = crossReference.contradictingCount > 0 && crossReference.supportingCount === 0;
+    if (anchoredConfidence >= 66) {
+      finalLabel = onlyContradicting ? 'LIKELY_FALSE' : 'LIKELY_TRUE';
+    } else {
+      finalLabel = onlySupporting ? 'LIKELY_TRUE' : onlyContradicting ? 'LIKELY_FALSE' : 'MIXED';
+    }
+  }
 
   try {
     return {
-      label:        normalizedLabel as Verdict['label'],
+      label:        finalLabel,
       confidence:   toConfidenceScore(clamp(anchoredConfidence, 0, 100)),
       shortSummary: shortSummary.slice(0, 160),
       longSummary,

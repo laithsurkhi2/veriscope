@@ -35,7 +35,7 @@ async function describeImageWithGemini(
   image: ImageInput,
 ): Promise<string | null> {
   const base64  = image.buffer.toString('base64');
-  const mime    = `image/${image.format === 'jpg' ? 'jpeg' : image.format}`;
+  const mime    = `image/${image.format}`;
 
   const prompt = 'Describe this image in 1–2 sentences suitable for a web search. Focus on the subject, setting, and any visible text or notable elements. Be specific and factual. Output only the description, no preamble.';
 
@@ -49,7 +49,7 @@ async function describeImageWithGemini(
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -24,7 +24,7 @@ import { OpenAIClient } from './openai';
 
 const EXTRACTION_SYSTEM_PROMPT = `You are a claim extraction engine for a real-time fact-checking platform.
 
-Given any input — a statement, question, headline, or social post — extract all verifiable claims.
+Given any input — a statement, question, headline, social post, or content fetched from a URL — extract all verifiable claims.
 
 Rules:
 - If the input is a QUESTION (e.g. "Is there a war between Iran and Israel?"), convert it into the implicit factual claim it is asking about (e.g. "There is currently a war between Iran and Israel"). Always do this — never return empty for a question.
@@ -35,6 +35,12 @@ Rules:
 - Extract 3–8 search keywords per claim.
 - Always return at least one claim unless the input is completely unintelligible.
 - Return ONLY valid JSON. No preamble, no markdown.
+
+CRITICAL — URL and social media inputs:
+- NEVER extract meta-claims like "there is a tweet by X", "there is a post on X platform", or "X has a social media account". These are not verifiable claims.
+- When the input contains news coverage or context about a social media post or web page, extract the SUBSTANTIVE factual assertion the post/page is making — not the fact that the post exists.
+- Example: if context says 'HormuzLetter tweeted: BREAKING: The US informed Israel it will attack Iran', extract "The US has informed Israel it will attack Iran", NOT "HormuzLetter posted a tweet".
+- Focus on the most important, newsworthy, falsifiable claim in the content.
 
 Schema:
 {
@@ -123,9 +129,9 @@ export class OpenAIClaimExtractor implements IClaimExtractor {
 
 function buildExtractionPrompt(input: ClaimExtractionInput): string {
   const contextNote = input.inputType === 'url'
-    ? 'The input is the text content of a web page.'
+    ? 'The input is context fetched from a web page URL. Extract the main factual claim being made — not meta-claims about the URL or page existing.'
     : input.inputType === 'social_post'
-    ? 'The input is a social media post.'
+    ? 'The input is a social media post or context about one. Extract the main substantive factual assertion — NEVER extract "there is a tweet/post by X" as the claim.'
     : 'The input is a text claim or news headline.';
 
   return [

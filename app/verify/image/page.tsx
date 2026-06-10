@@ -5,14 +5,13 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   Shield, ArrowLeft, CheckCircle, XCircle, AlertTriangle,
-  HelpCircle, Eye, Cpu, Search, FileImage, Users, Package, Globe,
+  HelpCircle, Cpu, Search,
 } from 'lucide-react';
 import type { ImageAnalysisPipelineResult } from '@/lib/image-analysis/types';
 import type { VerificationResult } from '@/lib/types/domain';
+import type { AIGenerationAnalysis, ManipulationAnalysis } from '@/lib/types/api';
 
-// ─── Final verdict config ─────────────────────────────────────
-// These verdicts reflect combined visual + factual analysis.
-// "Real" requires event fact-checks to pass, not just visual realism.
+// ─── Verdict config ───────────────────────────────────────────
 const FINAL_VERDICT_CONFIG = {
   real: {
     label: 'Real',
@@ -57,24 +56,16 @@ const FINAL_VERDICT_CONFIG = {
 } as const;
 
 const VERDICT_COLORS = {
-  TRUE:         '#4ade80',
-  LIKELY_TRUE:  '#a3e635',
-  MIXED:        '#fbbf24',
-  LIKELY_FALSE: '#fb923c',
-  FALSE:        '#f87171',
-  UNVERIFIABLE: '#94a3b8',
+  TRUE: '#4ade80', LIKELY_TRUE: '#a3e635', MIXED: '#fbbf24',
+  LIKELY_FALSE: '#fb923c', FALSE: '#f87171', UNVERIFIABLE: '#94a3b8',
 } as const;
 
 const VERDICT_LABELS = {
-  TRUE:         'True',
-  LIKELY_TRUE:  'Likely True',
-  MIXED:        'Mixed',
-  LIKELY_FALSE: 'Likely False',
-  FALSE:        'False',
-  UNVERIFIABLE: 'Unverifiable',
+  TRUE: 'True', LIKELY_TRUE: 'Likely True', MIXED: 'Mixed',
+  LIKELY_FALSE: 'Likely False', FALSE: 'False', UNVERIFIABLE: 'Unverifiable',
 } as const;
 
-const SEVERITY_DOT = { low: '#4ade80', medium: '#fbbf24', high: '#f87171' } as const;
+const SEVERITY_ORDER = { low: 0, medium: 1, high: 2 } as const;
 
 type StoredResult = {
   ok: boolean;
@@ -82,6 +73,21 @@ type StoredResult = {
   durationMs?: number;
   error?: { message: string };
 };
+
+// ─── Helpers ──────────────────────────────────────────────────
+function getOverallConfidence(
+  verdict: string,
+  ai: AIGenerationAnalysis,
+  manip: ManipulationAnalysis,
+  ev?: { claim: string; result: VerificationResult },
+): number | null {
+  if (verdict === 'ai_generated') return ai.confidence;
+  if (verdict === 'manipulated') return manip.confidence;
+  if (ev && (ev.result.status === 'verified' || ev.result.status === 'contested')) {
+    return ev.result.verdict.confidence;
+  }
+  return null;
+}
 
 // ─── Sub-components ───────────────────────────────────────────
 function ScoreBar({ value, color }: { value: number; color: string }) {
@@ -98,7 +104,7 @@ function ScoreBar({ value, color }: { value: number; color: string }) {
   );
 }
 
-function SectionCard({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function Card({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -111,74 +117,8 @@ function SectionCard({ children, delay = 0 }: { children: React.ReactNode; delay
   );
 }
 
-function SectionHeading({ Icon, label }: { Icon: React.ElementType; label: string }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Icon className="w-4 h-4 text-indigo-400" />
-      <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider">{label}</p>
-    </div>
-  );
-}
-
-function EventVerdictCard({ claim, result }: { claim: string; result: VerificationResult }) {
-  const verdictKey = (result.status === 'verified' || result.status === 'contested')
-    ? result.verdict.label as keyof typeof VERDICT_COLORS
-    : result.status === 'unverifiable'
-    ? 'UNVERIFIABLE'
-    : null;
-
-  const color = verdictKey ? (VERDICT_COLORS[verdictKey] ?? '#94a3b8') : '#94a3b8';
-  const label = verdictKey ? (VERDICT_LABELS[verdictKey] ?? 'Error') : 'Error';
-
-  const summary = (result.status === 'verified' || result.status === 'contested')
-    ? result.verdict.shortSummary
-    : result.status === 'unverifiable'
-    ? 'No credible sources found to verify this claim.'
-    : result.status === 'error'
-    ? result.error.message
-    : '';
-
-  const confidence = (result.status === 'verified' || result.status === 'contested')
-    ? result.verdict.confidence
-    : null;
-
-  return (
-    <div
-      className="rounded-xl p-4 space-y-3"
-      style={{ background: `${color}0a`, border: `1px solid ${color}25` }}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-sm text-slate-300 leading-snug flex-1">"{claim}"</p>
-        <span className="text-xs font-bold shrink-0 px-2 py-0.5 rounded-full" style={{ color, background: `${color}15` }}>
-          {label}
-        </span>
-      </div>
-
-      {confidence !== null && (
-        <div className="space-y-1">
-          <div className="flex justify-between text-xs">
-            <span className="text-slate-600">Evidence strength</span>
-            <span className="font-bold" style={{ color }}>{confidence}%</span>
-          </div>
-          <ScoreBar value={confidence} color={color} />
-        </div>
-      )}
-
-      {summary && (
-        <p className="text-xs text-slate-500 leading-relaxed border-t border-white/5 pt-2">{summary}</p>
-      )}
-
-      {(result.status === 'verified' || result.status === 'contested') && result.sources.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {result.sources.slice(0, 3).map((s) => (
-            <span key={s.id} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-slate-500">
-              {s.domain}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+function Label({ text }: { text: string }) {
+  return <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">{text}</p>;
 }
 
 // ─── Main page ────────────────────────────────────────────────
@@ -207,18 +147,57 @@ export default function ImageVerifyPage() {
   }
 
   const { filename, result, question } = data.data;
-  const {
-    aiGeneration, manipulation, metadata, reverseSearch,
-    claimExtraction, eventVerifications,
-    finalVerdict, finalSummary, processingMs,
-  } = result;
+  const { aiGeneration, manipulation, reverseSearch, eventVerifications, finalVerdict, finalSummary, processingMs } = result;
 
   const cfg = FINAL_VERDICT_CONFIG[finalVerdict] ?? FINAL_VERDICT_CONFIG.uncertain;
+  const primaryEv = eventVerifications?.[0];
+  const confidence = getOverallConfidence(finalVerdict, aiGeneration, manipulation, primaryEv);
+
+  // ── Key evidence bullets (max 3) ──────────────────────────
+  const evidenceBullets: string[] = [];
+
+  const topSignal = [...aiGeneration.artifacts, ...manipulation.signals]
+    .filter((s) => s.severity !== 'low')
+    .sort((a, b) => SEVERITY_ORDER[b.severity] - SEVERITY_ORDER[a.severity])[0];
+  if (topSignal) evidenceBullets.push(topSignal.description);
+
+  if (primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')) {
+    const summary = primaryEv.result.verdict.shortSummary;
+    if (summary && summary.length > 10) evidenceBullets.push(summary);
+  }
+
+  if (reverseSearch.earliestKnownDate) {
+    evidenceBullets.push(`Image first found online: ${reverseSearch.earliestKnownDate}`);
+  } else if (reverseSearch.matchedUrls.length > 0) {
+    const domains = reverseSearch.matchedUrls.slice(0, 2).map((m) => m.domain).join(', ');
+    evidenceBullets.push(`Image appears on: ${domains}`);
+  }
+
+  // ── Sources from event verification ──────────────────────
+  const verifiedSources =
+    primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
+      ? primaryEv.result.sources.slice(0, 3)
+      : [];
+
+  // ── Event fact-check ──────────────────────────────────────
+  const evVerdictKey = primaryEv
+    ? (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
+      ? (primaryEv.result.verdict.label as keyof typeof VERDICT_COLORS)
+      : primaryEv.result.status === 'unverifiable'
+      ? 'UNVERIFIABLE'
+      : null
+    : null;
+
+  const evColor = evVerdictKey ? (VERDICT_COLORS[evVerdictKey] ?? '#94a3b8') : '#94a3b8';
+  const evLabel = evVerdictKey ? (VERDICT_LABELS[evVerdictKey] ?? 'Error') : null;
+  const evConfidence = primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
+    ? primaryEv.result.verdict.confidence
+    : null;
 
   return (
     <PageShell onBack={() => router.push('/')}>
 
-      {/* ── Main verdict header ──────────────────────────────── */}
+      {/* ── Overall verdict ──────────────────────────────────── */}
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -230,169 +209,151 @@ export default function ImageVerifyPage() {
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <cfg.Icon className="w-5 h-5" style={{ color: cfg.color }} />
-              <span className="text-xl font-black tracking-tight" style={{ color: cfg.color }}>{cfg.label}</span>
+              <span className="text-xl font-black tracking-tight" style={{ color: cfg.color }}>
+                {cfg.label}
+              </span>
+              {confidence !== null && (
+                <span
+                  className="text-sm font-bold px-2.5 py-0.5 rounded-full ml-1"
+                  style={{ color: cfg.color, background: `${cfg.color}18` }}
+                >
+                  {confidence}%
+                </span>
+              )}
             </div>
-            <p className="text-xs font-medium pl-7" style={{ color: `${cfg.color}99` }}>{cfg.sublabel}</p>
+            <p className="text-xs pl-7" style={{ color: `${cfg.color}80` }}>{cfg.sublabel}</p>
           </div>
-          <span className="text-xs text-slate-500 font-mono shrink-0">{(processingMs / 1000).toFixed(1)}s</span>
+          <span className="text-xs text-slate-600 font-mono shrink-0">{(processingMs / 1000).toFixed(1)}s</span>
         </div>
 
-        <p className="text-xs text-slate-500 font-mono truncate">Image: {filename}</p>
-        {question && <p className="text-sm text-slate-300 italic">"{question}"</p>}
-
+        {question && <p className="text-sm text-slate-400 italic border-t border-white/5 pt-3">"{question}"</p>}
         <p className="text-sm text-slate-300 leading-relaxed">{finalSummary}</p>
+
+        <p className="text-[10px] text-slate-600 font-mono truncate">{filename}</p>
       </motion.div>
 
-      {/* ── Event verification (Stage 2) ─────────────────────── */}
-      {claimExtraction && (
-        <SectionCard delay={0.15}>
-          <SectionHeading Icon={Globe} label="Event Verification" />
+      {/* ── Visual Analysis ──────────────────────────────────── */}
+      <Card delay={0.1}>
+        <div className="flex items-center gap-2 mb-1">
+          <Cpu className="w-4 h-4 text-indigo-400" />
+          <Label text="Visual Analysis" />
+        </div>
 
-          <p className="text-sm text-slate-300 leading-relaxed">{claimExtraction.description}</p>
-
-          <div className="grid grid-cols-1 gap-2">
-            {claimExtraction.entities.people.length > 0 && (
-              <div className="flex items-start gap-2">
-                <Users className="w-3.5 h-3.5 text-slate-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-[10px] text-slate-600 uppercase tracking-wider mb-0.5">People</p>
-                  <p className="text-xs text-slate-400">{claimExtraction.entities.people.join(', ')}</p>
-                </div>
+        <div className="space-y-3">
+          {/* AI Generation */}
+          {aiGeneration.isLikelyAIGenerated || aiGeneration.confidence >= 15 ? (
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-xs">
+                <span className="text-slate-400">AI-generated</span>
+                <span className="font-bold text-purple-400">{aiGeneration.confidence}%</span>
               </div>
-            )}
-            {claimExtraction.entities.objects.length > 0 && (
-              <div className="flex items-start gap-2">
-                <Package className="w-3.5 h-3.5 text-slate-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-[10px] text-slate-600 uppercase tracking-wider mb-0.5">Objects</p>
-                  <p className="text-xs text-slate-400">{claimExtraction.entities.objects.join(', ')}</p>
+              <ScoreBar value={aiGeneration.confidence} color="#c084fc" />
+              {aiGeneration.detectedGenerators.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {aiGeneration.detectedGenerators.slice(0, 2).map((g) => (
+                    <span key={g.name} className="text-xs px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-slate-400">
+                      {g.name} · {g.confidence}%
+                    </span>
+                  ))}
                 </div>
-              </div>
-            )}
-            {claimExtraction.entities.impliedEvent && (
-              <div className="flex items-start gap-2">
-                <Globe className="w-3.5 h-3.5 text-slate-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-[10px] text-slate-600 uppercase tracking-wider mb-0.5">Implied event</p>
-                  <p className="text-xs text-slate-400">{claimExtraction.entities.impliedEvent}</p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {eventVerifications && eventVerifications.length > 0 && (
-            <div className="space-y-3 pt-2 border-t border-white/5">
-              <p className="text-[10px] text-slate-600 font-semibold uppercase tracking-wider">Claims verified against live sources</p>
-              {eventVerifications.map((ev, i) => (
-                <EventVerdictCard key={i} claim={ev.claim} result={ev.result} />
-              ))}
+              )}
+            </div>
+          ) : (
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-slate-400">AI generation</span>
+              <span className="text-xs font-semibold text-emerald-400">None detected</span>
             </div>
           )}
 
-          {(!eventVerifications || eventVerifications.length === 0) && claimExtraction.claims.length > 0 && (
-            <div className="pt-2 border-t border-white/5">
-              <p className="text-[10px] text-slate-600 font-semibold uppercase tracking-wider mb-2">Claims extracted</p>
-              {claimExtraction.claims.map((c, i) => (
-                <p key={i} className="text-xs text-slate-400 py-1">• {c}</p>
-              ))}
-              <p className="text-xs text-slate-600 mt-2 italic">Event verification did not return results.</p>
+          {/* Manipulation */}
+          {manipulation.isLikelyManipulated || manipulation.confidence >= 15 ? (
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-xs">
+                <span className="text-slate-400">Manipulation</span>
+                <span className="font-bold text-orange-400">{manipulation.confidence}%</span>
+              </div>
+              <ScoreBar value={manipulation.confidence} color="#fb923c" />
             </div>
-          )}
-        </SectionCard>
-      )}
-
-      {/* ── Visual analysis (Stage 1) ────────────────────────── */}
-      <SectionCard delay={0.25}>
-        <SectionHeading Icon={Cpu} label="Visual Analysis" />
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-300">
-              {aiGeneration.isLikelyAIGenerated ? 'Likely AI-generated' : 'Likely not AI-generated'}
-            </span>
-            <span className={`text-sm font-bold ${aiGeneration.isLikelyAIGenerated ? 'text-purple-400' : 'text-emerald-400'}`}>
-              {aiGeneration.confidence}%
-            </span>
-          </div>
-          <ScoreBar value={aiGeneration.confidence} color={aiGeneration.isLikelyAIGenerated ? '#c084fc' : '#4ade80'} />
-
-          {aiGeneration.detectedGenerators.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {aiGeneration.detectedGenerators.map((g) => (
-                <span key={g.name} className="text-xs px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-slate-400">
-                  {g.name} ({g.confidence}%)
-                </span>
-              ))}
+          ) : (
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-slate-400">Manipulation</span>
+              <span className="text-xs font-semibold text-emerald-400">None detected</span>
             </div>
           )}
         </div>
+      </Card>
 
-        <div className="space-y-2 pt-3 border-t border-white/5">
+      {/* ── Event Fact-Check ─────────────────────────────────── */}
+      {primaryEv && evLabel && (
+        <Card delay={0.2}>
           <div className="flex items-center gap-2 mb-1">
-            <Eye className="w-3.5 h-3.5 text-slate-600" />
-            <p className="text-[10px] text-slate-600 font-semibold uppercase tracking-wider">Manipulation</p>
+            <Search className="w-4 h-4 text-indigo-400" />
+            <Label text="Event Fact-Check" />
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-300">
-              {manipulation.isLikelyManipulated ? 'Signs of manipulation found' : 'No manipulation detected'}
-            </span>
-            <span className={`text-sm font-bold ${manipulation.isLikelyManipulated ? 'text-orange-400' : 'text-emerald-400'}`}>
-              {manipulation.confidence}%
-            </span>
-          </div>
-          <ScoreBar value={manipulation.confidence} color={manipulation.isLikelyManipulated ? '#fb923c' : '#4ade80'} />
-        </div>
 
-        {(aiGeneration.artifacts.length > 0 || manipulation.signals.length > 0) && (
-          <div className="space-y-1.5 pt-3 border-t border-white/5">
-            <p className="text-[10px] text-slate-600 font-semibold uppercase tracking-wider">Detected signals</p>
-            {[...aiGeneration.artifacts, ...manipulation.signals].map((a, i) => (
-              <div key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SEVERITY_DOT[a.severity] }} />
-                <span className="font-medium text-slate-300">{a.type.replace(/_/g, ' ')}</span>
-                <span>— {a.description}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </SectionCard>
-
-      {/* ── Reverse search ───────────────────────────────────── */}
-      {(reverseSearch.matchedUrls.length > 0 || reverseSearch.contextualClaims.length > 0) && (
-        <SectionCard delay={0.35}>
-          <SectionHeading Icon={Search} label="Reverse Image Search" />
-          {reverseSearch.earliestKnownDate && (
-            <p className="text-xs text-slate-400">Earliest known: <span className="text-slate-200">{reverseSearch.earliestKnownDate}</span></p>
-          )}
-          {reverseSearch.matchedUrls.slice(0, 3).map((m, i) => (
-            <div key={i} className="text-xs text-slate-500">
-              <span className="text-slate-300">{m.domain}</span> — {m.similarity}% match
+          <div
+            className="rounded-xl p-4 space-y-3"
+            style={{ background: `${evColor}0a`, border: `1px solid ${evColor}25` }}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-sm text-slate-300 leading-snug flex-1">"{primaryEv.claim}"</p>
+              <span
+                className="text-xs font-bold shrink-0 px-2 py-0.5 rounded-full"
+                style={{ color: evColor, background: `${evColor}15` }}
+              >
+                {evLabel}
+              </span>
             </div>
-          ))}
-          {reverseSearch.contextualClaims.map((c, i) => (
-            <p key={i} className="text-xs text-slate-400">• {c}</p>
-          ))}
-        </SectionCard>
+
+            {evConfidence !== null && (
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs">
+                  <span className="text-slate-600">Evidence strength</span>
+                  <span className="font-bold" style={{ color: evColor }}>{evConfidence}%</span>
+                </div>
+                <ScoreBar value={evConfidence} color={evColor} />
+              </div>
+            )}
+
+            {primaryEv.result.status === 'unverifiable' && (
+              <p className="text-xs text-slate-500 border-t border-white/5 pt-2">
+                No credible sources found to verify this claim.
+              </p>
+            )}
+            {primaryEv.result.status === 'error' && (
+              <p className="text-xs text-slate-500 border-t border-white/5 pt-2">
+                {primaryEv.result.error.message}
+              </p>
+            )}
+
+            {verifiedSources.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {verifiedSources.map((s) => (
+                  <span key={s.id} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-slate-500">
+                    {s.domain}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </Card>
       )}
 
-      {/* ── Metadata ─────────────────────────────────────────── */}
-      <SectionCard delay={0.4}>
-        <SectionHeading Icon={FileImage} label="Image Metadata" />
-        <div className="grid grid-cols-2 gap-3 text-xs">
-          {([
-            ['Dimensions', `${metadata.width} × ${metadata.height} px`],
-            ['Format', metadata.format.toUpperCase()],
-            ['Size', `${(metadata.sizeBytes / 1024).toFixed(0)} KB`],
-            ['EXIF data', metadata.hasExif ? 'Present' : 'Not found'],
-            ...(metadata.colorSpace ? [['Color space', metadata.colorSpace]] : []),
-          ] as [string, string][]).map(([label, value]) => (
-            <div key={label}>
-              <p className="text-slate-600">{label}</p>
-              <p className="text-slate-300 font-medium mt-0.5">{value}</p>
-            </div>
-          ))}
-        </div>
-      </SectionCard>
+      {/* ── Key Evidence ─────────────────────────────────────── */}
+      {evidenceBullets.length > 0 && (
+        <Card delay={0.3}>
+          <Label text="Key Evidence" />
+          <ul className="space-y-2">
+            {evidenceBullets.slice(0, 3).map((b, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
+                <span className="text-indigo-400 shrink-0 mt-0.5">•</span>
+                <span className="leading-snug">{b}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
     </PageShell>
   );
 }

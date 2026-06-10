@@ -43,9 +43,21 @@ Use ONLY these six labels:
 - UNVERIFIABLE: no relevant credible evidence remains after filtering (confidence 0–25)
 
 Critical rules:
-- NEVER use UNVERIFIABLE if relevant evidence exists — decide.
+- UNVERIFIABLE means ZERO credible sources remain after filtering. If even ONE source explicitly supports or contradicts the claim, you MUST pick TRUE/LIKELY_TRUE/MIXED/LIKELY_FALSE/FALSE. Never confuse "I want more sources" with "no sources exist".
+- NEVER use UNVERIFIABLE if any decisive source passed Step 1 filtering — decide.
 - NEVER average opinions or hedge.
 - Be decisive. Pick the label that best reflects the filtered evidence.
+- A single credible news report that directly covers the claim is sufficient to return LIKELY_TRUE or LIKELY_FALSE, not UNVERIFIABLE.
+
+## Confidence calibration
+Set the confidence integer based on how strongly the filtered sources support the verdict:
+- Major outlet (Reuters, BBC, AP, CNBC, NYT, FT, Bloomberg, Sky) directly confirms → 65–80
+- 3+ independent credible sources agree → 80–95
+- 1–2 solid news sources confirm, nothing contradicts → 55–70
+- Sources only indirectly support → 35–55
+- One source contradicts a claim otherwise unsupported → 30–45
+- Strong credible contradiction → 20–40
+Do NOT default to near-0 or near-100. Use the full range.
 
 ## Step 3 — Write the summary
 shortSummary: ≤160 chars, one direct sentence, plain text, no markdown.
