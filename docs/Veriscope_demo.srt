@@ -1,147 +1,147 @@
 1
-00:00:00,000 --> 00:00:03,272
-Hi! This is TRUTH AI, our fact-checking web app.
+00:00:00,000 --> 00:00:02,841
+Hi! This is Veriscope, our fact-checking web app.
 
 2
-00:00:03,272 --> 00:00:07,431
+00:00:02,841 --> 00:00:06,378
 It checks whether a claim is true using live sources from the
 
 3
-00:00:07,431 --> 00:00:09,750
+00:00:06,378 --> 00:00:08,350
 web, and it explains every answer.
 
 4
-00:00:10,450 --> 00:00:11,737
+00:00:09,050 --> 00:00:10,337
 Let's try a real claim.
 
 5
-00:00:11,737 --> 00:00:13,136
+00:00:10,337 --> 00:00:11,736
 I'll type a popular myth:
 
 6
-00:00:13,136 --> 00:00:16,997
+00:00:11,736 --> 00:00:15,597
 glass is actually a very slow-flowing liquid, which is why old church
 
 7
-00:00:16,997 --> 00:00:18,900
+00:00:15,597 --> 00:00:17,500
 windows are thicker at the bottom.
 
 8
-00:00:19,600 --> 00:00:24,015
+00:00:18,200 --> 00:00:22,615
 When I press Verify, the app understands the claim, searches the web,
 
 9
-00:00:24,015 --> 00:00:26,766
+00:00:22,615 --> 00:00:25,366
 ranks the sources, and reads the best ones.
 
 10
-00:00:26,766 --> 00:00:28,750
+00:00:25,366 --> 00:00:27,350
 It takes about fifteen seconds.
 
 11
-00:00:29,450 --> 00:00:30,663
+00:00:28,050 --> 00:00:29,263
 And here's the result:
 
 12
-00:00:30,663 --> 00:00:32,979
+00:00:29,263 --> 00:00:31,579
 False, with ninety-two percent confidence.
 
 13
-00:00:32,979 --> 00:00:35,130
+00:00:31,579 --> 00:00:33,730
 The app split the claim into two parts.
 
 14
-00:00:35,130 --> 00:00:38,604
+00:00:33,730 --> 00:00:37,204
 Old windows really are thicker at the bottom, but glass isn't a
 
 15
-00:00:38,604 --> 00:00:40,700
+00:00:37,204 --> 00:00:39,300
 liquid, so the claim is false overall.
 
 16
-00:00:41,400 --> 00:00:45,188
+00:00:40,000 --> 00:00:43,788
 Below that, every source is listed with the exact sentence it relied
 
 17
-00:00:45,188 --> 00:00:48,810
+00:00:43,788 --> 00:00:47,410
 on, whether it supports or contradicts the claim, and how much it
 
 18
-00:00:48,810 --> 00:00:49,200
+00:00:47,410 --> 00:00:47,800
 counts.
 
 19
-00:00:49,900 --> 00:00:51,159
+00:00:48,500 --> 00:00:49,759
 Here's how it's built.
 
 20
-00:00:51,159 --> 00:00:55,165
+00:00:49,759 --> 00:00:53,765
 The website sends each claim to a verification pipeline, which uses an
 
 21
-00:00:55,165 --> 00:00:58,942
+00:00:53,765 --> 00:00:57,542
 AI model, an embeddings model to measure meaning, and a web search
 
 22
-00:00:58,942 --> 00:00:59,400
+00:00:57,542 --> 00:00:58,000
 service.
 
 23
-00:01:00,100 --> 00:01:01,673
+00:00:58,700 --> 00:01:00,273
 The pipeline has six steps.
 
 24
-00:01:01,673 --> 00:01:05,345
+00:01:00,273 --> 00:01:03,945
 The AI reads the claim and the sources, but ordinary code ranks
 
 25
-00:01:05,345 --> 00:01:09,600
+00:01:03,945 --> 00:01:08,200
 the sources and calculates the verdict, so every answer can be explained.
 
 26
-00:01:10,300 --> 00:01:12,577
+00:01:08,900 --> 00:01:11,177
 Claims are often shared as screenshots.
 
 27
-00:01:12,577 --> 00:01:14,095
+00:01:11,177 --> 00:01:12,695
 In image mode, you choose:
 
 28
-00:01:14,095 --> 00:01:15,321
+00:01:12,695 --> 00:01:13,921
 check the text in it.
 
 29
-00:01:15,321 --> 00:01:18,765
+00:01:13,921 --> 00:01:17,365
 The app reads the claim from the picture and checks it just
 
 30
-00:01:18,765 --> 00:01:19,700
+00:01:17,365 --> 00:01:18,300
 like typed text.
 
 31
-00:01:20,400 --> 00:01:23,995
+00:01:19,000 --> 00:01:22,595
 We tested it on a hundred and seventy-two real claims with known
 
 32
-00:01:23,995 --> 00:01:28,432
+00:01:22,595 --> 00:01:27,032
 answers. It got eighty-four percent right, and ninety-two percent of the claims
 
 33
-00:01:28,432 --> 00:01:29,500
+00:01:27,032 --> 00:01:28,100
 with several parts.
 
 34
-00:01:30,200 --> 00:01:33,186
+00:01:28,800 --> 00:01:31,786
 On the same claims, it was close to a plain AI model
 
 35
-00:01:33,186 --> 00:01:36,001
+00:01:31,786 --> 00:01:34,601
 and to Perplexity, but it also shows its sources.
 
 36
-00:01:36,001 --> 00:01:40,251
+00:01:34,601 --> 00:01:38,851
 Its main weakness is unproven theories, which it should call unverifiable.
 
 37
-00:01:40,251 --> 00:01:41,400
+00:01:38,851 --> 00:01:40,000
 Thanks for watching!
