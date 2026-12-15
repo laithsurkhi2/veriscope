@@ -1,0 +1,147 @@
+1
+00:00:00,000 --> 00:00:03,272
+Hi! This is TRUTH AI, our fact-checking web app.
+
+2
+00:00:03,272 --> 00:00:07,431
+It checks whether a claim is true using live sources from the
+
+3
+00:00:07,431 --> 00:00:09,750
+web, and it explains every answer.
+
+4
+00:00:10,450 --> 00:00:11,737
+Let's try a real claim.
+
+5
+00:00:11,737 --> 00:00:13,136
+I'll type a popular myth:
+
+6
+00:00:13,136 --> 00:00:16,997
+glass is actually a very slow-flowing liquid, which is why old church
+
+7
+00:00:16,997 --> 00:00:18,900
+windows are thicker at the bottom.
+
+8
+00:00:19,600 --> 00:00:24,015
+When I press Verify, the app understands the claim, searches the web,
+
+9
+00:00:24,015 --> 00:00:26,766
+ranks the sources, and reads the best ones.
+
+10
+00:00:26,766 --> 00:00:28,750
+It takes about fifteen seconds.
+
+11
+00:00:29,450 --> 00:00:30,663
+And here's the result:
+
+12
+00:00:30,663 --> 00:00:32,979
+False, with ninety-two percent confidence.
+
+13
+00:00:32,979 --> 00:00:35,130
+The app split the claim into two parts.
+
+14
+00:00:35,130 --> 00:00:38,604
+Old windows really are thicker at the bottom, but glass isn't a
+
+15
+00:00:38,604 --> 00:00:40,700
+liquid, so the claim is false overall.
+
+16
+00:00:41,400 --> 00:00:45,188
+Below that, every source is listed with the exact sentence it relied
+
+17
+00:00:45,188 --> 00:00:48,810
+on, whether it supports or contradicts the claim, and how much it
+
+18
+00:00:48,810 --> 00:00:49,200
+counts.
+
+19
+00:00:49,900 --> 00:00:51,159
+Here's how it's built.
+
+20
+00:00:51,159 --> 00:00:55,165
+The website sends each claim to a verification pipeline, which uses an
+
+21
+00:00:55,165 --> 00:00:58,942
+AI model, an embeddings model to measure meaning, and a web search
+
+22
+00:00:58,942 --> 00:00:59,400
+service.
+
+23
+00:01:00,100 --> 00:01:01,673
+The pipeline has six steps.
+
+24
+00:01:01,673 --> 00:01:05,345
+The AI reads the claim and the sources, but ordinary code ranks
+
+25
+00:01:05,345 --> 00:01:09,600
+the sources and calculates the verdict, so every answer can be explained.
+
+26
+00:01:10,300 --> 00:01:12,577
+Claims are often shared as screenshots.
+
+27
+00:01:12,577 --> 00:01:14,095
+In image mode, you choose:
+
+28
+00:01:14,095 --> 00:01:15,321
+check the text in it.
+
+29
+00:01:15,321 --> 00:01:18,765
+The app reads the claim from the picture and checks it just
+
+30
+00:01:18,765 --> 00:01:19,700
+like typed text.
+
+31
+00:01:20,400 --> 00:01:23,995
+We tested it on a hundred and seventy-two real claims with known
+
+32
+00:01:23,995 --> 00:01:28,432
+answers. It got eighty-four percent right, and ninety-two percent of the claims
+
+33
+00:01:28,432 --> 00:01:29,500
+with several parts.
+
+34
+00:01:30,200 --> 00:01:33,186
+On the same claims, it was close to a plain AI model
+
+35
+00:01:33,186 --> 00:01:36,001
+and to Perplexity, but it also shows its sources.
+
+36
+00:01:36,001 --> 00:01:40,251
+Its main weakness is unproven theories, which it should call unverifiable.
+
+37
+00:01:40,251 --> 00:01:41,400
+Thanks for watching!
