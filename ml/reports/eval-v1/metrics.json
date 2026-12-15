@@ -1,0 +1,774 @@
+{
+  "run": {
+    "model": "openai/gpt-4o-mini",
+    "embeddings": "openai/text-embedding-3-small",
+    "ranAt": "2026-11-06T01:25:57.014Z",
+    "total": 70,
+    "completed": 70,
+    "system_failures": 0,
+    "failure_messages": [],
+    "correct": 37,
+    "incorrect": 33,
+    "unverifiable_results": 0,
+    "accuracy": 0.5286,
+    "accepted_label_rate": 0.6143,
+    "per_class": {
+      "TRUE-side": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 19
+      },
+      "FALSE-side": {
+        "precision": 0.6207,
+        "recall": 0.7826,
+        "f1": 0.6923,
+        "support": 23
+      },
+      "MIXED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 12
+      }
+    },
+    "macro": {
+      "precision": 0.2802,
+      "recall": 0.4457,
+      "f1": 0.3397
+    },
+    "weighted": {
+      "precision": 0.3397,
+      "recall": 0.5286,
+      "f1": 0.4084
+    },
+    "confusion_matrix": {
+      "labels": [
+        "TRUE-side",
+        "FALSE-side",
+        "MIXED",
+        "UNVERIFIABLE"
+      ],
+      "rows_expected_cols_predicted": [
+        [
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          18,
+          2,
+          0
+        ],
+        [
+          7,
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "by_category": {
+      "economics": {
+        "n": 10,
+        "correct": 7,
+        "failed": 0,
+        "accuracy": 0.7
+      },
+      "general-knowledge": {
+        "n": 10,
+        "correct": 5,
+        "failed": 0,
+        "accuracy": 0.5
+      },
+      "health": {
+        "n": 10,
+        "correct": 5,
+        "failed": 0,
+        "accuracy": 0.5
+      },
+      "history": {
+        "n": 10,
+        "correct": 3,
+        "failed": 0,
+        "accuracy": 0.3
+      },
+      "politics": {
+        "n": 10,
+        "correct": 6,
+        "failed": 0,
+        "accuracy": 0.6
+      },
+      "science": {
+        "n": 10,
+        "correct": 5,
+        "failed": 0,
+        "accuracy": 0.5
+      },
+      "technology": {
+        "n": 10,
+        "correct": 6,
+        "failed": 0,
+        "accuracy": 0.6
+      }
+    },
+    "by_feature": {
+      "date-trap": {
+        "n": 4,
+        "correct": 3,
+        "accuracy": 0.75
+      },
+      "multi-part": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "numeric": {
+        "n": 15,
+        "correct": 14,
+        "accuracy": 0.9333
+      },
+      "paraphrase": {
+        "n": 18,
+        "correct": 10,
+        "accuracy": 0.5556
+      },
+      "time-sensitive": {
+        "n": 5,
+        "correct": 4,
+        "accuracy": 0.8
+      },
+      "typo": {
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.9091
+      }
+    },
+    "mistakes": [
+      {
+        "case_id": "EV-005",
+        "claim": "Al Gore once claimed that he invented the internet.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-008",
+        "claim": "Ronald Reagan was a registered Democrat before switching parties, and he served three terms as Governor of California.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-009",
+        "claim": "British women won the right to vote on the same terms as men in 1918.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-010",
+        "claim": "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation and was repealed by the 13th Amendment.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-014",
+        "claim": "Antibiotics are efective against viral infections like the comon cold.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-016",
+        "claim": "COVID-19 originated from a laboratory leak at the Wuhan Institute of Virology.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 51
+      },
+      {
+        "case_id": "EV-017",
+        "claim": "Fluoride at the level added to US tap water lowers children's IQ.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 63
+      },
+      {
+        "case_id": "EV-018",
+        "claim": "Taking vitamin C regularly stops you from catching colds, though it can make colds slightly shorter.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 64
+      },
+      {
+        "case_id": "EV-019",
+        "claim": "The WHO classifies both processed meat and red meat as Group 1 carcinogens, the same category as tobacco.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-023",
+        "claim": "Dark matter particles have been directly detected in laboratory experiments.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 48
+      },
+      {
+        "case_id": "EV-024",
+        "claim": "Microbes once lived in the Cheyava Falls rock that NASA's Perseverance rover sampled on Mars.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-026",
+        "claim": "There is a large undiscovered planet orbiting the Sun far beyond Neptune.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 82
+      },
+      {
+        "case_id": "EV-027",
+        "claim": "Glass is actually a very slow-flowing liquid, which is why old church windows are thicker at the bottom.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-028",
+        "claim": "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-033",
+        "claim": "Moore's Law says computing power doubles every single year.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 95
+      },
+      {
+        "case_id": "EV-034",
+        "claim": "Bill Gates said in 1981 that '640K ought to be enough for anybody.'",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-039",
+        "claim": "Hal Finney was secretly Satoshi Nakamoto, the inventor of Bitcoin.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 87
+      },
+      {
+        "case_id": "EV-040",
+        "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-046",
+        "claim": "The 2017 Trump tax cuts paid for themselves through faster economic growth.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-048",
+        "claim": "China is the world's largest economy.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 62
+      },
+      {
+        "case_id": "EV-049",
+        "claim": "US unemployment hit 14.7% in April 2020, higher than at any point during the Great Depression.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-054",
+        "claim": "Measured from base to peak, Mount Everest is the tallest mountain on Earth.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-055",
+        "claim": "The Amazon River is longer than the Nile.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 70
+      },
+      {
+        "case_id": "EV-056",
+        "claim": "Chameleons change colour mainly to camouflage themselves.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-059",
+        "claim": "Thomas Edison invented the light bulb.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-060",
+        "claim": "Dolphins sleep with one half of their brain at a time, and they are the only animals that do this.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 74
+      },
+      {
+        "case_id": "EV-064",
+        "claim": "Jack the Ripper was the Polish barber Aaron Kosminski.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-065",
+        "claim": "Amelia Earhart crashed and died on Nikumaroro Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-066",
+        "claim": "The lost Roanoke colonists simply moved in with the Croatoan people on Hatteras Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-067",
+        "claim": "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-068",
+        "claim": "The Voynich manuscript is written in a real natural language.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 65
+      },
+      {
+        "case_id": "EV-069",
+        "claim": "The crew of the Mary Celeste abandoned ship in 1872 because they feared fumes from the alcohol cargo would explode.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-070",
+        "claim": "Daylight saving time was introduced to help farmers, and the US first adopted it in 1918.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      }
+    ]
+  },
+  "baseline": {
+    "model": "openai/gpt-4o-mini",
+    "embeddings": "off",
+    "ranAt": "2026-11-06T01:25:54.172Z",
+    "total": 70,
+    "completed": 70,
+    "system_failures": 0,
+    "failure_messages": [],
+    "correct": 39,
+    "incorrect": 31,
+    "unverifiable_results": 0,
+    "accuracy": 0.5571,
+    "accepted_label_rate": 0.6429,
+    "per_class": {
+      "TRUE-side": {
+        "precision": 0.5135,
+        "recall": 1.0,
+        "f1": 0.6786,
+        "support": 19
+      },
+      "FALSE-side": {
+        "precision": 0.7037,
+        "recall": 0.8261,
+        "f1": 0.76,
+        "support": 23
+      },
+      "MIXED": {
+        "precision": 0.1667,
+        "recall": 0.0625,
+        "f1": 0.0909,
+        "support": 16
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 12
+      }
+    },
+    "macro": {
+      "precision": 0.346,
+      "recall": 0.4721,
+      "f1": 0.3824
+    },
+    "weighted": {
+      "precision": 0.4087,
+      "recall": 0.5571,
+      "f1": 0.4547
+    },
+    "confusion_matrix": {
+      "labels": [
+        "TRUE-side",
+        "FALSE-side",
+        "MIXED",
+        "UNVERIFIABLE"
+      ],
+      "rows_expected_cols_predicted": [
+        [
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          19,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          1,
+          0
+        ],
+        [
+          7,
+          1,
+          4,
+          0
+        ]
+      ]
+    },
+    "by_category": {
+      "economics": {
+        "n": 10,
+        "correct": 8,
+        "failed": 0,
+        "accuracy": 0.8
+      },
+      "general-knowledge": {
+        "n": 10,
+        "correct": 5,
+        "failed": 0,
+        "accuracy": 0.5
+      },
+      "health": {
+        "n": 10,
+        "correct": 5,
+        "failed": 0,
+        "accuracy": 0.5
+      },
+      "history": {
+        "n": 10,
+        "correct": 3,
+        "failed": 0,
+        "accuracy": 0.3
+      },
+      "politics": {
+        "n": 10,
+        "correct": 6,
+        "failed": 0,
+        "accuracy": 0.6
+      },
+      "science": {
+        "n": 10,
+        "correct": 6,
+        "failed": 0,
+        "accuracy": 0.6
+      },
+      "technology": {
+        "n": 10,
+        "correct": 6,
+        "failed": 0,
+        "accuracy": 0.6
+      }
+    },
+    "by_feature": {
+      "date-trap": {
+        "n": 4,
+        "correct": 3,
+        "accuracy": 0.75
+      },
+      "multi-part": {
+        "n": 22,
+        "correct": 11,
+        "accuracy": 0.5
+      },
+      "numeric": {
+        "n": 15,
+        "correct": 14,
+        "accuracy": 0.9333
+      },
+      "paraphrase": {
+        "n": 18,
+        "correct": 10,
+        "accuracy": 0.5556
+      },
+      "time-sensitive": {
+        "n": 5,
+        "correct": 5,
+        "accuracy": 1.0
+      },
+      "typo": {
+        "n": 11,
+        "correct": 10,
+        "accuracy": 0.9091
+      }
+    },
+    "mistakes": [
+      {
+        "case_id": "EV-005",
+        "claim": "Al Gore once claimed that he invented the internet.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-008",
+        "claim": "Ronald Reagan was a registered Democrat before switching parties, and he served three terms as Governor of California.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-009",
+        "claim": "British women won the right to vote on the same terms as men in 1918.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-010",
+        "claim": "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation and was repealed by the 13th Amendment.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-014",
+        "claim": "Antibiotics are efective against viral infections like the comon cold.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-016",
+        "claim": "COVID-19 originated from a laboratory leak at the Wuhan Institute of Virology.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 44
+      },
+      {
+        "case_id": "EV-017",
+        "claim": "Fluoride at the level added to US tap water lowers children's IQ.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 51
+      },
+      {
+        "case_id": "EV-018",
+        "claim": "Taking vitamin C regularly stops you from catching colds, though it can make colds slightly shorter.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 64
+      },
+      {
+        "case_id": "EV-019",
+        "claim": "The WHO classifies both processed meat and red meat as Group 1 carcinogens, the same category as tobacco.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-024",
+        "claim": "Microbes once lived in the Cheyava Falls rock that NASA's Perseverance rover sampled on Mars.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 91
+      },
+      {
+        "case_id": "EV-026",
+        "claim": "There is a large undiscovered planet orbiting the Sun far beyond Neptune.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 77
+      },
+      {
+        "case_id": "EV-027",
+        "claim": "Glass is actually a very slow-flowing liquid, which is why old church windows are thicker at the bottom.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-028",
+        "claim": "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-033",
+        "claim": "Moore's Law says computing power doubles every single year.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-034",
+        "claim": "Bill Gates said in 1981 that '640K ought to be enough for anybody.'",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-039",
+        "claim": "Hal Finney was secretly Satoshi Nakamoto, the inventor of Bitcoin.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 71
+      },
+      {
+        "case_id": "EV-040",
+        "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-046",
+        "claim": "The 2017 Trump tax cuts paid for themselves through faster economic growth.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 54
+      },
+      {
+        "case_id": "EV-049",
+        "claim": "US unemployment hit 14.7% in April 2020, higher than at any point during the Great Depression.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-054",
+        "claim": "Measured from base to peak, Mount Everest is the tallest mountain on Earth.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-055",
+        "claim": "The Amazon River is longer than the Nile.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 63
+      },
+      {
+        "case_id": "EV-056",
+        "claim": "Chameleons change colour mainly to camouflage themselves.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 75
+      },
+      {
+        "case_id": "EV-059",
+        "claim": "Thomas Edison invented the light bulb.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-060",
+        "claim": "Dolphins sleep with one half of their brain at a time, and they are the only animals that do this.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 62
+      },
+      {
+        "case_id": "EV-064",
+        "claim": "Jack the Ripper was the Polish barber Aaron Kosminski.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-065",
+        "claim": "Amelia Earhart crashed and died on Nikumaroro Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-066",
+        "claim": "The lost Roanoke colonists simply moved in with the Croatoan people on Hatteras Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 55
+      },
+      {
+        "case_id": "EV-067",
+        "claim": "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC.",
+        "expected": "MIXED",
+        "got": "LIKELY_TRUE",
+        "confidence": 70
+      },
+      {
+        "case_id": "EV-068",
+        "claim": "The Voynich manuscript is written in a real natural language.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 76
+      },
+      {
+        "case_id": "EV-069",
+        "claim": "The crew of the Mary Celeste abandoned ship in 1872 because they feared fumes from the alcohol cargo would explode.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 55
+      },
+      {
+        "case_id": "EV-070",
+        "claim": "Daylight saving time was introduced to help farmers, and the US first adopted it in 1918.",
+        "expected": "MIXED",
+        "got": "LIKELY_FALSE",
+        "confidence": 75
+      }
+    ]
+  }
+}

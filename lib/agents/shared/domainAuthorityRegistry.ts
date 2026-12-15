@@ -1,18 +1,25 @@
 /**
- * lib/agents/domainAuthorityRegistry.ts
+ * lib/agents/shared/domainAuthorityRegistry.ts
  *
- * In-memory IDomainAuthorityRegistry seeded with ~60 high-traffic domains.
+ * Authority scores for known websites, from two lists:
  *
- * In production this is replaced by a Supabase-backed implementation
- * that queries the domain_authority table (refreshed weekly via cron).
- * The in-memory version is used for development and as a fast fallback.
+ *  1. TRUTH.AI's own hand-scored list (SEED_RECORDS below, 88 sites). Takes priority.
+ *  2. Wikipedia's "Reliable sources/Perennial sources" ratings (~740 domains), for
+ *     sites not on our list — sourceRatings.wikipedia.json, refreshed with
+ *     `npm run ratings:update`. CC BY-SA 4.0. These are Wikipedia editors' consensus
+ *     on citing each outlet, mapped to: generally reliable 80 · no consensus 55 ·
+ *     generally unreliable 30 · deprecated 10.
+ *
+ * Sites on neither list get the neutral default (50) from lib/config/ranking.ts.
  */
 
 import type {
   IDomainAuthorityRegistry,
   DomainAuthorityRecord,
-} from '../source-ranking/types';
-import { toISODateString, toConfidenceScore } from '../types/domain';
+} from '../../source-ranking/types';
+import { toISODateString, toConfidenceScore } from '../../types/domain';
+import { AUTHORITY } from '../../config/ranking';
+import wikipediaRatings from './sourceRatings.wikipedia.json';
 
 // ─────────────────────────────────────────────────────────────
 // SEED DATA
@@ -30,6 +37,9 @@ const SEED_RECORDS: Omit<DomainAuthorityRecord, 'lastUpdated'>[] = [
   { domain:'cell.com',                    sourceType:'scientific_journal', authorityScore:toConfidenceScore(95), hasEditorialPolicy:true,  isPeerReviewed:true,  biasRating:'center',       trafficTier:'medium' },
 
   // ── Government / official ─────────────────────────────────
+  { domain:'nasa.gov',                    sourceType:'government',         authorityScore:toConfidenceScore(96), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
+  { domain:'esa.int',                     sourceType:'government',         authorityScore:toConfidenceScore(94), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
+  { domain:'noaa.gov',                    sourceType:'government',         authorityScore:toConfidenceScore(93), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
   { domain:'who.int',                     sourceType:'government',         authorityScore:toConfidenceScore(95), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
   { domain:'cdc.gov',                     sourceType:'government',         authorityScore:toConfidenceScore(94), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
   { domain:'nih.gov',                     sourceType:'government',         authorityScore:toConfidenceScore(94), hasEditorialPolicy:true,  isPeerReviewed:false, biasRating:'center',       trafficTier:'high' },
@@ -127,15 +137,35 @@ const SEEDED_MAP = new Map<string, DomainAuthorityRecord>(
 // REGISTRY
 // ─────────────────────────────────────────────────────────────
 
+// Wikipedia ratings for domains not already on our own list
+const WIKIPEDIA_MAP = new Map<string, DomainAuthorityRecord>();
+for (const [domain, r] of Object.entries(wikipediaRatings.ratings as Record<string, { name: string; status: string; score: number }>)) {
+  if (SEEDED_MAP.has(domain)) continue;
+  WIKIPEDIA_MAP.set(domain, {
+    domain,
+    sourceType: 'unknown',
+    authorityScore: toConfidenceScore(r.score),
+    hasEditorialPolicy: false,          // not stated by the list — left unknown
+    isPeerReviewed: false,
+    biasRating: 'unknown',              // the score already reflects the rating
+    trafficTier: 'unknown',
+    lastUpdated: toISODateString(wikipediaRatings.fetchedAt),
+    ratingSource: `Wikipedia: ${r.status} (${r.name})`,
+  });
+}
+
+/** Number of domains with a known authority score (our list + Wikipedia's). */
+export const KNOWN_DOMAIN_COUNT = SEEDED_MAP.size + WIKIPEDIA_MAP.size;
+
 export class InMemoryDomainAuthorityRegistry implements IDomainAuthorityRegistry {
   async get(domain: string): Promise<DomainAuthorityRecord | null> {
-    return SEEDED_MAP.get(domain) ?? null;
+    return SEEDED_MAP.get(domain) ?? WIKIPEDIA_MAP.get(domain) ?? null;
   }
 
   async getMany(domains: string[]): Promise<Map<string, DomainAuthorityRecord>> {
     const result = new Map<string, DomainAuthorityRecord>();
     for (const d of domains) {
-      const record = SEEDED_MAP.get(d);
+      const record = SEEDED_MAP.get(d) ?? WIKIPEDIA_MAP.get(d);
       if (record) result.set(d, record);
     }
     return result;
@@ -145,7 +175,7 @@ export class InMemoryDomainAuthorityRegistry implements IDomainAuthorityRegistry
     return {
       domain:             'unknown',
       sourceType:         'unknown',
-      authorityScore:     toConfidenceScore(40),
+      authorityScore:     toConfidenceScore(AUTHORITY.unknownDomain),
       hasEditorialPolicy: false,
       isPeerReviewed:     false,
       biasRating:         'unknown',

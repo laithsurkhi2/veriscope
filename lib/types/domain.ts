@@ -1,7 +1,7 @@
 /**
  * lib/types/domain.ts
  *
- * Core domain types for TRUTH.AI.
+ * Core domain types for Veriscope.
  * All other modules import from here — never redeclare these.
  */
 
@@ -75,6 +75,16 @@ export interface Claim {
   readonly language: string;
   readonly entities: NamedEntity[];
   readonly keywords: string[];
+  /** Each separate assertion in the claim ("A and B" → [A, B]); one item for a simple claim. */
+  readonly parts?: readonly string[];
+}
+
+/** The verdict on one part of a multi-part claim. */
+export interface ClaimPartVerdict {
+  readonly part: string;
+  readonly verdict: 'TRUE' | 'FALSE' | 'UNVERIFIABLE';
+  /** One sentence: what the sources say about this part. */
+  readonly reason: string;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -83,11 +93,48 @@ export interface Claim {
 
 export interface Verdict {
   readonly label: VerdictLabel;
-  readonly confidence: ConfidenceScore;
+  /**
+   * Confidence 0–100: how sure the verdict is, in either direction. Always inside
+   * the label's band (lib/config/scoring.ts CONFIDENCE_BANDS). null for UNVERIFIABLE.
+   */
+  readonly confidence: ConfidenceScore | null;
   readonly shortSummary: string;
   readonly longSummary: string;
   readonly nuances: string[];
   readonly determinedAt: ISODateString;
+  /** Verdict per part, for claims with several parts ("A and B"). */
+  readonly parts?: readonly ClaimPartVerdict[];
+  /** How the final label and % were reached — for debugging, not for display. */
+  readonly scoring?: VerdictScoring;
+}
+
+export type EvidenceState = 'none' | 'conflicting' | 'supports' | 'contradicts' | 'unclear';
+
+export interface VerdictScoring {
+  readonly method: 'evidence-blend' | 'direct-knowledge';
+  /** The AI's own label and confidence, before any checks. */
+  readonly llmLabel: VerdictLabel | null;
+  readonly llmConfidence: number | null;
+  /** Combined strength (credibility × relevance) of each side, 0–1. */
+  readonly supportStrength: number | null;
+  readonly contradictStrength: number | null;
+  /** Winning side − 0.5 × opposing side, 0–1. */
+  readonly evidenceStrength: number | null;
+  /** evidenceStrength × 100. */
+  readonly evidenceScore: number | null;
+  /** Relevance-weighted mean ranking score (0–100) of the sources that took a side. */
+  readonly aggregateUsefulness: number | null;
+  /** Where those ranking scores came from. */
+  readonly usefulnessMethod: 'linear-regression' | 'rule-based' | 'mixed' | null;
+  /** 0.8 × evidenceScore + 0.2 × aggregateUsefulness — the source half of the final blend. */
+  readonly sourceBasedScore: number | null;
+  readonly evidenceState: EvidenceState;
+  /** Confidence before band limits were applied. */
+  readonly blendedConfidence: number | null;
+  /** Safety checks that changed the result, in the order applied. */
+  readonly checks: readonly string[];
+  /** The AI's own summary, kept here when the final label differs from the AI's label. */
+  readonly llmSummary?: { readonly short: string; readonly long: string };
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -101,25 +148,50 @@ export interface Source {
   readonly title: string;
   readonly snippet: string;
   readonly fullText?: string;
-  readonly publishedAt?: ISODateString;
+  readonly publishedAt?: ISODateString | null;
   readonly fetchedAt: ISODateString;
   readonly type: SourceType;
   readonly language: string;
   readonly authors: string[];
 }
 
+/**
+ * Why a source ranked where it did (lib/source-ranking). Each factor is 0–100.
+ *   finalScore      = rule-based: relevanceRecency×0.35 + authority×0.25 + evidenceQuality×0.25 + editorialTransparency×0.15
+ *   regressionScore = linear-regression prediction of usefulness (null if the model wasn't used)
+ *   rankingScore    = the score the sources were sorted by (regressionScore, or finalScore as fallback)
+ */
 export interface RankingFactorBreakdown {
-  readonly relevance: number;
-  readonly credibility: number;
-  readonly freshness: number;
+  readonly relevanceRecency: number;
   readonly authority: number;
-  readonly diversity: number;
+  readonly evidenceQuality: number;
+  readonly editorialTransparency: number;
+  readonly finalScore: number;
+  readonly regressionScore: number | null;
+  readonly rankingScore: number;
+  readonly rankingMethod: 'linear-regression' | 'rule-based';
+  readonly modelVersion: string | null;
+  /** Share of the claim's keywords in the title + snippet (0–100), or null when the claim had none. */
+  readonly keywordRelevance: number | null;
+  /** Cosine similarity of claim and source embeddings (−1…1), or null when embeddings were unavailable. */
+  readonly semanticSimilarity: number | null;
+  /** Government, research or first-party source for this claim. */
+  readonly primarySource: boolean;
+  /** Other source URLs whose snippets appear to repeat the same underlying report. */
+  readonly sameReportAs: readonly string[];
+  /** One line per factor explaining its score. Development only — omitted in production. */
+  readonly explanation?: readonly string[];
 }
 
 export interface RankedSource extends Source {
   readonly stance: SourceStance;
+  /** The sentence(s) of the source relevant to the claim, quoted by the evidence step. */
+  readonly evidenceExcerpt?: string;
+  /** Shown as "Relevance" (0–100): keyword coverage blended with semantic similarity when available. */
   readonly relevanceScore: number;
+  /** Shown as "Credibility": the source-authority factor (0–100). */
   readonly credibilityScore: number;
+  /** The ranking score, rounded (0–100): regression prediction, or the rule-based score as fallback. Not a verdict. */
   readonly compositeScore: number;
   readonly rankPosition: number;
   readonly rankingFactors: RankingFactorBreakdown;

@@ -1,0 +1,132 @@
+{
+  "schema": "truthai.usefulness-regression",
+  "schemaVersion": 1,
+  "modelType": "LinearRegression",
+  "modelVersion": "lr-2026-11-03-442c6629",
+  "featureNames": [
+    "relevance_recency",
+    "authority",
+    "evidence_quality",
+    "editorial_transparency"
+  ],
+  "target": "usefulness_score",
+  "intercept": -35.152689403429704,
+  "coefficients": [
+    0.8241066922121086,
+    0.3133496463337667,
+    0.24809355409497558,
+    0.004395236308128124
+  ],
+  "outputRange": [
+    0,
+    100
+  ],
+  "labelsOrigin": "synthetic-illustrative",
+  "trainedAt": "2026-11-03T01:23:38+00:00",
+  "sklearnVersion": "1.6.1",
+  "training": {
+    "file": "ml/data/synthetic/source_usefulness_train.synthetic.csv",
+    "sha256": "442c66298a94a95432b1dd796ba9f16cab55390bc2b1ba316aada434ecc6aa38",
+    "rows": 134,
+    "synthetic": true,
+    "fitMetrics": {
+      "mae": 8.205,
+      "rmse": 10.413,
+      "r2": 0.8544,
+      "rows": 134
+    }
+  },
+  "evaluation": {
+    "file": "ml/data/synthetic/source_usefulness_test.synthetic.csv",
+    "sha256": "15fbd17e274df57c080076168689a39cc9ec8b0b49ef77ef72cf6246ced265e8",
+    "rows": 50,
+    "synthetic": true,
+    "model": {
+      "mae": 7.747,
+      "rmse": 10.722,
+      "r2": 0.833,
+      "rows": 50
+    },
+    "ruleBasedBaseline": {
+      "mae": 14.118,
+      "rmse": 20.604,
+      "r2": 0.3834,
+      "rows": 50
+    },
+    "note": "Measured against SYNTHETIC rubric labels only \u2014 not evidence of real-world accuracy."
+  },
+  "parityRows": [
+    {
+      "features": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "prediction": -35.152689403429704
+    },
+    {
+      "features": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "prediction": 103.84182349146819
+    },
+    {
+      "features": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "prediction": 34.34456704401924
+    },
+    {
+      "features": [
+        90,
+        85,
+        80,
+        75
+      ],
+      "prediction": 85.82875988473789
+    },
+    {
+      "features": [
+        15,
+        95,
+        70,
+        90
+      ],
+      "prediction": 24.739247435839587
+    },
+    {
+      "features": [
+        85,
+        50,
+        25,
+        55
+      ],
+      "prediction": 57.00793860060931
+    },
+    {
+      "features": [
+        70,
+        50,
+        85,
+        30
+      ],
+      "prediction": 59.42207055542302
+    },
+    {
+      "features": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "prediction": -7.353786824450122
+    }
+  ]
+}

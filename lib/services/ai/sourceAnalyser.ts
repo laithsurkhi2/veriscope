@@ -12,6 +12,9 @@
 
 import type { RankedSource, SourceStance } from '../../types/domain';
 import { OpenAIClient } from './openai';
+import { OPENAI } from '../../config/ai';
+import { DEFAULT_SOURCES_ANALYSED } from '../../config/pipeline';
+import { ANALYSIS_SYSTEM_PROMPT, buildAnalysisPrompt } from '../../prompts/sourceAnalysis';
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -31,35 +34,6 @@ export interface AnalysedSource extends RankedSource {
 }
 
 // ─────────────────────────────────────────────────────────────
-// SYSTEM PROMPT
-// ─────────────────────────────────────────────────────────────
-
-const ANALYSIS_SYSTEM_PROMPT = `You are a source analysis engine for a fact-checking platform.
-
-For each source provided, determine:
-1. Its stance toward the claim: supports | contradicts | neutral | unrelated
-2. A one-sentence explanation of why
-3. Any credibility concerns (paywalled, opinion piece, outdated, etc.)
-
-Rules:
-- Be conservative — only mark "supports" or "contradicts" if the evidence is explicit.
-- Paraphrased or speculative content should be "neutral".
-- Content from a completely different topic should be "unrelated".
-- Return ONLY valid JSON. No preamble. No markdown fences.
-
-Schema:
-{
-  "analyses": [
-    {
-      "sourceIndex": 0,
-      "stance": "supports | contradicts | neutral | unrelated",
-      "explanation": "one sentence",
-      "credibilityNotes": "any concerns, or empty string"
-    }
-  ]
-}`;
-
-// ─────────────────────────────────────────────────────────────
 // ANALYSER
 // ─────────────────────────────────────────────────────────────
 
@@ -75,7 +49,7 @@ export class OpenAISourceAnalyser {
    * Returns a new array with deepStance replacing the heuristic stance.
    */
   async analyse(input: SourceAnalysisInput): Promise<AnalysedSource[]> {
-    const max = input.maxSources ?? 6;
+    const max = input.maxSources ?? DEFAULT_SOURCES_ANALYSED;
     const candidates = input.sources.slice(0, max);
 
     if (candidates.length === 0) return [];
@@ -83,10 +57,10 @@ export class OpenAISourceAnalyser {
     const userPrompt = buildAnalysisPrompt(input.claimText, candidates);
 
     const result = await this.llm.complete({
-      model:          OpenAIClient.DEFAULT_MODEL,
+      model:          OPENAI.model,
       system:         ANALYSIS_SYSTEM_PROMPT,
       userPrompt,
-      maxTokens:      800,
+      maxTokens:      OPENAI.maxTokens.sourceAnalysis,
       responseFormat: 'json',
     });
 
@@ -117,22 +91,6 @@ export class OpenAISourceAnalyser {
 // ─────────────────────────────────────────────────────────────
 // HELPERS
 // ─────────────────────────────────────────────────────────────
-
-function buildAnalysisPrompt(claimText: string, sources: RankedSource[]): string {
-  const sourceBlock = sources.map((s, i) => [
-    `[${i}] ${s.domain}`,
-    `Title: ${s.title}`,
-    `Snippet: ${s.snippet.slice(0, 300)}`,
-    `Published: ${s.publishedAt ?? 'unknown'}`,
-  ].join('\n')).join('\n\n');
-
-  return [
-    `Claim: "${claimText}"`,
-    '',
-    'Sources to analyse:',
-    sourceBlock,
-  ].join('\n');
-}
 
 const VALID_STANCES = new Set<SourceStance>([
   'supports', 'contradicts', 'neutral', 'unrelated',

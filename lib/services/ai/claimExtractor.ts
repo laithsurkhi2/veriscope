@@ -17,46 +17,8 @@ import type {
 } from '../../fact-check/types';
 import type { Claim, NamedEntity, ClaimType } from '../../types/domain';
 import { OpenAIClient } from './openai';
-
-// ─────────────────────────────────────────────────────────────
-// SYSTEM PROMPT
-// ─────────────────────────────────────────────────────────────
-
-const EXTRACTION_SYSTEM_PROMPT = `You are a claim extraction engine for a real-time fact-checking platform.
-
-Given any input — a statement, question, headline, social post, or content fetched from a URL — extract all verifiable claims.
-
-Rules:
-- If the input is a QUESTION (e.g. "Is there a war between Iran and Israel?"), convert it into the implicit factual claim it is asking about (e.g. "There is currently a war between Iran and Israel"). Always do this — never return empty for a question.
-- If the input is a statement, extract it as-is and normalise it.
-- Each normalizedText must be a clear, present-tense, searchable assertion suitable for fact-checking.
-- Classify each claim: factual | statistical | quote | predictive | image | unclassified
-- Extract named entities (people, organisations, locations, dates, quantities).
-- Extract 3–8 search keywords per claim.
-- Always return at least one claim unless the input is completely unintelligible.
-- Return ONLY valid JSON. No preamble, no markdown.
-
-CRITICAL — URL and social media inputs:
-- NEVER extract meta-claims like "there is a tweet by X", "there is a post on X platform", or "X has a social media account". These are not verifiable claims.
-- When the input contains news coverage or context about a social media post or web page, extract the SUBSTANTIVE factual assertion the post/page is making — not the fact that the post exists.
-- Example: if context says 'HormuzLetter tweeted: BREAKING: The US informed Israel it will attack Iran', extract "The US has informed Israel it will attack Iran", NOT "HormuzLetter posted a tweet".
-- Focus on the most important, newsworthy, falsifiable claim in the content.
-
-Schema:
-{
-  "claims": [
-    {
-      "rawText": "the input text or question as provided",
-      "normalizedText": "clear declarative claim suitable for fact-checking",
-      "type": "factual | statistical | quote | predictive | image | unclassified",
-      "language": "en",
-      "entities": [
-        { "text": "entity text", "type": "person | organization | location | date | quantity | other", "confidence": 85 }
-      ],
-      "keywords": ["keyword1", "keyword2"]
-    }
-  ]
-}`;
+import { OPENAI } from '../../config/ai';
+import { EXTRACTION_SYSTEM_PROMPT, buildExtractionPrompt } from '../../prompts/claimExtraction';
 
 // ─────────────────────────────────────────────────────────────
 // CLAIM EXTRACTOR
@@ -83,10 +45,10 @@ export class OpenAIClaimExtractor implements IClaimExtractor {
     const userPrompt = buildExtractionPrompt(input);
 
     const llmResult = await this.llm.complete({
-      model:          OpenAIClient.DEFAULT_MODEL,
+      model:          OPENAI.model,
       system:         EXTRACTION_SYSTEM_PROMPT,
       userPrompt,
-      maxTokens:      1000,
+      maxTokens:      OPENAI.maxTokens.claimExtraction,
       responseFormat: 'json',
     });
 
@@ -121,28 +83,6 @@ export class OpenAIClaimExtractor implements IClaimExtractor {
       durationMs:  Date.now() - startedAt,
     };
   }
-}
-
-// ─────────────────────────────────────────────────────────────
-// PROMPT BUILDER
-// ─────────────────────────────────────────────────────────────
-
-function buildExtractionPrompt(input: ClaimExtractionInput): string {
-  const contextNote = input.inputType === 'url'
-    ? 'The input is context fetched from a web page URL. Extract the main factual claim being made — not meta-claims about the URL or page existing.'
-    : input.inputType === 'social_post'
-    ? 'The input is a social media post or context about one. Extract the main substantive factual assertion — NEVER extract "there is a tweet/post by X" as the claim.'
-    : 'The input is a text claim or news headline.';
-
-  return [
-    contextNote,
-    `Language hint: ${input.language ?? 'auto-detect'}`,
-    '',
-    'Text to analyse:',
-    '---',
-    input.rawText.slice(0, 3000), // hard cap to avoid context overflow
-    '---',
-  ].join('\n');
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -187,7 +127,7 @@ function parseExtractionResponse(raw: string): Claim[] | null {
     if (!rawText || !normalizedText) continue;
 
     const entities: NamedEntity[] = Array.isArray(item.entities)
-      ? item.entities
+      ? (item.entities as unknown[])
           .filter((e: unknown): e is Record<string, unknown> =>
             typeof e === 'object' && e !== null,
           )

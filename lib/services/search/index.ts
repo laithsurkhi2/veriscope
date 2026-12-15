@@ -11,13 +11,14 @@
 import { SearchOrchestrator } from '../../search/orchestrator';
 import { TavilySearchProvider } from './tavily';
 import type { SearchOrchestratorConfig } from '../../search/types';
+import { SEARCH } from '../../config/pipeline';
 
 export { TavilySearchProvider } from './tavily';
 
 const DEFAULT_CONFIG: Omit<SearchOrchestratorConfig, 'providers'> = {
-  maxTotalResults:    20,
+  maxTotalResults:    SEARCH.maxTotalResults,
   deduplicate:        true,
-  providerTimeoutMs:  15_000,
+  providerTimeoutMs:  SEARCH.timeoutMs,
 };
 
 /**

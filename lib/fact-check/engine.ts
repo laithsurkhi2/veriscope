@@ -7,13 +7,13 @@
  *   3. LLM call (via ILLMClient interface)
  *   4. Response parsing and Verdict assembly
  *
- * The LLM client is injected — this module never imports
- * the Anthropic SDK directly. That lives in lib/services/anthropic.ts.
+ * The LLM client is injected — OpenAIClient (legacy) or
+ * OpenRouterLLMClient (LangGraph). Prompts live in lib/prompts/verdict.ts;
+ * all thresholds live in lib/config/scoring.ts.
  */
 
-import { randomUUID } from 'crypto';
 import { toConfidenceScore, toISODateString } from '../types/domain';
-import type { Verdict } from '../types/domain';
+import type { ClaimPartVerdict, Verdict, VerdictLabel } from '../types/domain';
 import type {
   IFactCheckEngine,
   FactCheckInput,
@@ -21,9 +21,11 @@ import type {
   VerdictBuilderInput,
   VerdictSourceContext,
 } from './types';
-import { computeBaseConfidence } from './types';
 import { crossReferenceSources } from './crossReference';
-import { buildVerdictPrompt, VERDICT_SYSTEM_PROMPT } from './promptBuilder';
+import { buildVerdictPrompt, VERDICT_SYSTEM_PROMPT } from '../prompts/verdict';
+import { VERDICT_MAX_TOKENS } from '../config/ai';
+import { VERDICT_MAX_SOURCES } from '../config/pipeline';
+import { aggregateUsefulness, applyPartRule, assessEvidence, explainParts, explainVerdict, finalizeEvidenceVerdict } from './finalVerdict';
 
 // ─────────────────────────────────────────────────────────────
 // LLM CLIENT INTERFACE
@@ -31,8 +33,8 @@ import { buildVerdictPrompt, VERDICT_SYSTEM_PROMPT } from './promptBuilder';
 
 /**
  * ILLMClient abstracts the AI model call.
- * The concrete implementation (AnthropicClient) lives in lib/services/
- * and is injected at startup.
+ * Implementations: OpenAIClient (lib/services/ai/openai.ts) and
+ * OpenRouterLLMClient (lib/agents/langgraph/openRouterLLMClient.ts).
  */
 export interface ILLMClient {
   complete(params: LLMCompletionParams): Promise<LLMCompletionResult>;
@@ -87,7 +89,7 @@ export class FactCheckEngine implements IFactCheckEngine {
 
     // Step 3: Build verdict prompt — only decisive sources
     const topSources: VerdictSourceContext[] = decisiveSources
-      .slice(0, 8)
+      .slice(0, VERDICT_MAX_SOURCES)
       .map((s) => ({
         domain:          s.domain,
         title:           s.title,
@@ -95,6 +97,7 @@ export class FactCheckEngine implements IFactCheckEngine {
         stance:          s.stance,
         credibilityScore: s.credibilityScore,
         publishedAt:     s.publishedAt,
+        evidenceExcerpt: s.evidenceExcerpt,
       }));
 
     const verdictInput: VerdictBuilderInput = {
@@ -102,6 +105,7 @@ export class FactCheckEngine implements IFactCheckEngine {
       claimType:      input.claim.type,
       crossReference,
       topSources,
+      claimParts: input.claim.parts,
     };
 
     const prompt = buildVerdictPrompt(verdictInput);
@@ -111,7 +115,7 @@ export class FactCheckEngine implements IFactCheckEngine {
       model:          input.modelId,
       system:         VERDICT_SYSTEM_PROMPT,
       userPrompt:     prompt,
-      maxTokens:      2048,
+      maxTokens:      VERDICT_MAX_TOKENS,
       responseFormat: 'json',
     });
 
@@ -125,7 +129,7 @@ export class FactCheckEngine implements IFactCheckEngine {
     }
 
     // Step 5: Parse response into Verdict
-    const verdict = parseVerdictResponse(llmResult.text, input, crossReference);
+    const verdict = parseVerdictResponse(llmResult.text, input);
     if (!verdict) {
       console.error('[FactCheckEngine] Failed to parse verdict. Raw LLM response:\n', llmResult.text);
       return {
@@ -156,7 +160,6 @@ const VALID_LABELS = new Set([
 function parseVerdictResponse(
   raw: string,
   input: FactCheckInput,
-  crossReference: import('../types/agent').CrossReferenceResult,
 ): Verdict | null {
   let parsed: Record<string, unknown>;
   try {
@@ -171,11 +174,13 @@ function parseVerdictResponse(
   if (typeof label !== 'string' || !VALID_LABELS.has(label.toUpperCase())) return null;
   const normalizedLabel = label.toUpperCase();
 
+  // How sure the AI is of its own label (0–100)
   const rawConfidence = parsed['confidence'];
-  const confidence = typeof rawConfidence === 'number'
+  const parsedConfidence = typeof rawConfidence === 'number'
     ? rawConfidence
-    : typeof rawConfidence === 'string' ? parseInt(rawConfidence, 10) : null;
-  if (confidence === null || isNaN(confidence)) return null;
+    : typeof rawConfidence === 'string' ? parseFloat(rawConfidence) : null;
+  const llmConfidence = parsedConfidence === null || !Number.isFinite(parsedConfidence) ? null : parsedConfidence;
+  if (llmConfidence === null && normalizedLabel !== 'UNVERIFIABLE') return null;
 
   const shortSummary = typeof parsed['shortSummary'] === 'string'
     ? parsed['shortSummary']
@@ -193,54 +198,51 @@ function parseVerdictResponse(
     ? rawNuances.filter((n): n is string => typeof n === 'string')
     : [];
 
-  // Anchor the LLM's confidence with our computed base to prevent
-  // the model from returning implausible scores (e.g. 99% on weak consensus)
-  const baseConfidence = computeBaseConfidence({
-    consensusStrength:       crossReference.consensusStrength,
-    supportingSourceCount:   crossReference.supportingCount,
-    contradictingSourceCount: crossReference.contradictingCount,
-    topSourceCredibility:    input.sources[0]?.credibilityScore ?? toConfidenceScore(50),
-    claimType:               input.claim.type,
-  });
+  // One calculation decides both the label and the % from the sources' strength
+  // (credibility × relevance) and the AI's confidence — lib/fact-check/finalVerdict.ts
+  const evidence = assessEvidence(input.sources);
+  const parts = parseParts(parsed['parts'], input.claim.parts);
+  // Multi-part claims: one FALSE part makes the claim false (applyPartRule)
+  const final = applyPartRule(finalizeEvidenceVerdict({
+    llmLabel: normalizedLabel as VerdictLabel,
+    llmConfidence,
+    evidence,
+    usefulness: aggregateUsefulness(input.sources),   // regression-derived source usefulness
+  }), parts, evidence);
 
-  // LLM weight 0.4 / structural base weight 0.6:
-  // The base is derived from source count + credibility, which are more reliable
-  // than the LLM's tendency to be overly conservative when sources are few.
-  const anchoredConfidence = Math.round(
-    rawConfidence * 0.4 + baseConfidence * 0.6,
-  );
+  // Keep the explanation consistent with the final label; a claim with a false
+  // part always explains which part is true and which is false
+  const labelChanged = final.label !== normalizedLabel;
+  const partRule = final.scoring.checks.some((c) => c.startsWith('part_false'));
+  const explanation = partRule && parts
+    ? explainParts(final.label, parts)
+    : labelChanged
+    ? explainVerdict(final.label, evidence, { label: normalizedLabel as VerdictLabel, short: shortSummary, long: longSummary })
+    : null;
 
-  // Safety override: UNVERIFIABLE must not be used when decisive sources exist.
-  // If the LLM still returned UNVERIFIABLE despite having supporting/contradicting sources,
-  // derive the correct label from anchored confidence and source direction.
-  let finalLabel = normalizedLabel as Verdict['label'];
-  const hasDecisiveSources = input.sources.some(
-    (s) => s.stance === 'supports' || s.stance === 'contradicts',
-  );
-  if (finalLabel === 'UNVERIFIABLE' && hasDecisiveSources) {
-    const onlySupporting = crossReference.supportingCount > 0 && crossReference.contradictingCount === 0;
-    const onlyContradicting = crossReference.contradictingCount > 0 && crossReference.supportingCount === 0;
-    if (anchoredConfidence >= 66) {
-      finalLabel = onlyContradicting ? 'LIKELY_FALSE' : 'LIKELY_TRUE';
-    } else {
-      finalLabel = onlySupporting ? 'LIKELY_TRUE' : onlyContradicting ? 'LIKELY_FALSE' : 'MIXED';
-    }
-  }
-
-  try {
-    return {
-      label:        finalLabel,
-      confidence:   toConfidenceScore(clamp(anchoredConfidence, 0, 100)),
-      shortSummary: shortSummary.slice(0, 160),
-      longSummary,
-      nuances,
-      determinedAt: toISODateString(new Date().toISOString()),
-    };
-  } catch {
-    return null;
-  }
+  return {
+    label:        final.label,
+    confidence:   final.confidence === null ? null : toConfidenceScore(final.confidence),
+    shortSummary: (explanation?.short ?? shortSummary).slice(0, 160),
+    longSummary:  explanation?.long ?? longSummary,
+    nuances,
+    determinedAt: toISODateString(new Date().toISOString()),
+    ...(parts ? { parts } : {}),
+    scoring: labelChanged || partRule
+      ? { ...final.scoring, llmSummary: { short: shortSummary, long: longSummary } }
+      : final.scoring,
+  };
 }
 
-function clamp(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
+/** The AI's per-part verdicts, only for claims with 2+ parts; undefined if missing or malformed. */
+function parseParts(raw: unknown, claimParts: readonly string[] | undefined): ClaimPartVerdict[] | undefined {
+  if (!claimParts || claimParts.length < 2 || !Array.isArray(raw)) return undefined;
+  const parts = raw.flatMap((p): ClaimPartVerdict[] => {
+    if (!p || typeof p !== 'object') return [];
+    const o = p as Record<string, unknown>;
+    const verdict = String(o['verdict'] ?? '').toUpperCase();
+    if (verdict !== 'TRUE' && verdict !== 'FALSE' && verdict !== 'UNVERIFIABLE') return [];
+    return [{ part: String(o['part'] ?? ''), verdict, reason: String(o['reason'] ?? '') }];
+  });
+  return parts.length >= 2 ? parts : undefined;
 }

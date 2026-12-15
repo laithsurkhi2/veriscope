@@ -1,0 +1,26 @@
+{
+  "ranAt": "2026-10-31T17:14:58.513Z",
+  "file": "ml/data/claims/hard_claims.jsonl",
+  "results": [
+    {
+      "case_id": "HC-23",
+      "category": "statistic",
+      "topic": "climate",
+      "claim": "China emits more carbon dioxide each year than the United States and the European Union combined.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "got": "UNVERIFIABLE",
+      "confidence": null,
+      "status": "unverifiable",
+      "labelOk": false,
+      "rangeOk": true,
+      "pass": false,
+      "sources": 0,
+      "aggregateUsefulness": null,
+      "evidenceScore": null,
+      "sourceBasedScore": null,
+      "llmConfidence": null,
+      "checks": [],
+      "seconds": 1.9
+    }
+  ]
+}

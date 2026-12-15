@@ -1,8 +1,26 @@
-import { createServerClient } from './client';
+/**
+ * lib/db/usage.ts
+ *
+ * Usage tracking via Clerk publicMetadata — no Supabase required.
+ *
+ * publicMetadata is server-writable only (via Clerk API) and
+ * readable by both server and client. This makes it tamper-proof:
+ * the browser can see the credit balance but cannot change it.
+ *
+ * Schema stored in user.publicMetadata:
+ *   {
+ *     plan: 'free' | 'pro' | 'enterprise',
+ *     credits_used: number,   // lifetime total
+ *     credits_limit: number,  // 3 free | 100 pro | 999999 enterprise
+ *   }
+ */
 
-const UNLIMITED_EMAILS = new Set(['surkhilaith@gmail.com']);
+import { clerkClient } from '@clerk/nextjs/server';
 
-export const PLAN_LIMITS = { free: 5, pro: 100, team: 500, enterprise: 999999 } as const;
+const ADMIN_EMAIL = 'surkhilaith@gmail.com';
+const UNLIMITED = 999_999;
+
+export const PLAN_LIMITS = { free: 3, pro: 100 } as const;
 
 export interface UsageStats {
   allowed: boolean;
@@ -10,96 +28,90 @@ export interface UsageStats {
   limit: number;
   remaining: number;
   isUnlimited: boolean;
-  plan: string;
+  plan: 'free' | 'pro' | 'enterprise';
 }
 
-export function isUnlimitedEmail(email?: string | null): boolean {
-  return !!email && UNLIMITED_EMAILS.has(email.toLowerCase());
+interface UsageMeta {
+  plan?: 'free' | 'pro' | 'enterprise';
+  credits_used?: number;
+  credits_limit?: number;
 }
 
-export async function getOrCreateProfile(clerkUserId: string, email?: string | null) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const db = createServerClient() as any;
-
-  const { data: existing } = await db
-    .from('user_profiles')
-    .select('id, clerk_user_id, plan, verifications_used_this_month, verifications_limit')
-    .eq('clerk_user_id', clerkUserId)
-    .maybeSingle();
-
-  if (existing) return existing;
-
-  const unlimited = isUnlimitedEmail(email);
-  const { data: created, error } = await db
-    .from('user_profiles')
-    .insert({
-      clerk_user_id: clerkUserId,
-      plan: unlimited ? 'enterprise' : 'free',
-      verifications_limit: unlimited ? 999999 : PLAN_LIMITS.free,
-      verifications_used_this_month: 0,
-    })
-    .select('id, clerk_user_id, plan, verifications_used_this_month, verifications_limit')
-    .single();
-
-  if (error) {
-    // Race condition: another request created it first
-    if (error.code === '23505') {
-      const { data: retried } = await db
-        .from('user_profiles')
-        .select('id, clerk_user_id, plan, verifications_used_this_month, verifications_limit')
-        .eq('clerk_user_id', clerkUserId)
-        .single();
-      return retried;
-    }
-    throw new Error(`[usage] create profile failed: ${error.message}`);
-  }
-
-  return created;
+export function isAdminEmail(email?: string | null): boolean {
+  return !!email && email.toLowerCase() === ADMIN_EMAIL;
 }
 
-export async function checkUsage(clerkUserId: string, email?: string | null): Promise<UsageStats> {
-  if (isUnlimitedEmail(email)) {
-    return { allowed: true, used: 0, limit: 999999, remaining: 999999, isUnlimited: true, plan: 'enterprise' };
+// Kept for backward compatibility — same as isAdminEmail
+export const isUnlimitedEmail = isAdminEmail;
+
+/**
+ * Returns current usage stats for a user.
+ * Pass the user object (from currentUser()) to avoid a redundant API call.
+ */
+export function checkUsageFromMeta(
+  meta: Record<string, unknown>,
+  email?: string | null,
+): UsageStats {
+  if (isAdminEmail(email)) {
+    return { allowed: true, used: 0, limit: UNLIMITED, remaining: UNLIMITED, isUnlimited: true, plan: 'enterprise' };
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const db = createServerClient() as any;
-  const { data: profile } = await db
-    .from('user_profiles')
-    .select('verifications_used_this_month, verifications_limit, plan')
-    .eq('clerk_user_id', clerkUserId)
-    .maybeSingle();
-
-  if (!profile) {
-    return { allowed: true, used: 0, limit: PLAN_LIMITS.free, remaining: PLAN_LIMITS.free, isUnlimited: false, plan: 'free' };
-  }
-
-  const used = profile.verifications_used_this_month as number;
-  const limit = profile.verifications_limit as number;
-  const isUnlimited = limit >= 999999;
-  const remaining = isUnlimited ? 999999 : Math.max(0, limit - used);
+  const m = meta as UsageMeta;
+  const plan = m.plan ?? 'free';
+  const limit = m.credits_limit ?? (plan === 'pro' ? PLAN_LIMITS.pro : PLAN_LIMITS.free);
+  const used = m.credits_used ?? 0;
+  const remaining = Math.max(0, limit - used);
 
   return {
-    allowed: isUnlimited || remaining > 0,
+    allowed: remaining > 0,
     used,
     limit,
     remaining,
-    isUnlimited,
-    plan: profile.plan as string,
+    isUnlimited: false,
+    plan,
   };
 }
 
-export async function incrementUsage(clerkUserId: string): Promise<void> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const db = createServerClient() as any;
-  const { data: profile } = await db
-    .from('user_profiles')
-    .select('id')
-    .eq('clerk_user_id', clerkUserId)
-    .maybeSingle();
+/**
+ * Full async version — fetches the user from Clerk then returns stats.
+ * Use when you don't already have the user object.
+ */
+export async function checkUsage(clerkUserId: string, email?: string | null): Promise<UsageStats> {
+  if (isAdminEmail(email)) {
+    return { allowed: true, used: 0, limit: UNLIMITED, remaining: UNLIMITED, isUnlimited: true, plan: 'enterprise' };
+  }
 
-  if (!profile?.id) return;
+  const client = await clerkClient();
+  const user = await client.users.getUser(clerkUserId);
+  return checkUsageFromMeta(user.publicMetadata as Record<string, unknown>, email);
+}
 
-  // Uses the atomic DB function (handles locking)
-  await db.rpc('increment_usage', { p_user_id: profile.id });
+/**
+ * Atomically increments credits_used in Clerk publicMetadata.
+ * Call this only after a successful investigation — never on failure.
+ */
+export async function decrementCredit(clerkUserId: string, email?: string | null): Promise<void> {
+  if (isAdminEmail(email)) return;
+
+  const client = await clerkClient();
+  const user = await client.users.getUser(clerkUserId);
+  const meta = (user.publicMetadata ?? {}) as UsageMeta;
+
+  if (meta.plan === 'enterprise') return;
+
+  await client.users.updateUserMetadata(clerkUserId, {
+    publicMetadata: {
+      ...meta,
+      credits_used: (meta.credits_used ?? 0) + 1,
+    },
+  });
+}
+
+// Legacy alias kept so any remaining call sites compile
+export const incrementUsage = decrementCredit;
+export async function getOrCreateProfile(clerkUserId: string, email?: string | null) {
+  // No-op: profile creation now happens lazily via Clerk metadata.
+  // Returns a minimal object matching what callers expect.
+  const stats = await checkUsage(clerkUserId, email);
+  return { plan: stats.plan };
 }

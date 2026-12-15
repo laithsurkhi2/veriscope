@@ -1,0 +1,570 @@
+{
+  "run": {
+    "model": "openai/gpt-4o-mini",
+    "embeddings": "openai/text-embedding-3-small",
+    "ranAt": "2026-11-20",
+    "lenient": false,
+    "total": 172,
+    "completed": 172,
+    "system_failures": 0,
+    "failure_messages": [],
+    "correct": 115,
+    "incorrect": 57,
+    "unverifiable_results": 1,
+    "accuracy": 0.6686,
+    "accepted_label_rate": 0.8023,
+    "per_class": {
+      "TRUE-side": {
+        "precision": 0.7966,
+        "recall": 0.9216,
+        "f1": 0.8545,
+        "support": 51
+      },
+      "FALSE-side": {
+        "precision": 0.8,
+        "recall": 0.7273,
+        "f1": 0.7619,
+        "support": 88
+      },
+      "MIXED": {
+        "precision": 0.0938,
+        "recall": 0.5,
+        "f1": 0.1579,
+        "support": 6
+      },
+      "UNVERIFIABLE": {
+        "precision": 1.0,
+        "recall": 0.037,
+        "f1": 0.0714,
+        "support": 27
+      }
+    },
+    "macro": {
+      "precision": 0.6726,
+      "recall": 0.5465,
+      "f1": 0.4614
+    },
+    "weighted": {
+      "precision": 0.8058,
+      "recall": 0.6686,
+      "f1": 0.6599
+    },
+    "confusion_matrix": {
+      "labels": [
+        "TRUE-side",
+        "FALSE-side",
+        "MIXED",
+        "UNVERIFIABLE"
+      ],
+      "rows_expected_cols_predicted": [
+        [
+          47,
+          2,
+          2,
+          0
+        ],
+        [
+          4,
+          64,
+          20,
+          0
+        ],
+        [
+          0,
+          3,
+          3,
+          0
+        ],
+        [
+          8,
+          11,
+          7,
+          1
+        ]
+      ]
+    },
+    "by_category": {
+      "economics": {
+        "n": 25,
+        "correct": 20,
+        "failed": 0,
+        "accuracy": 0.8
+      },
+      "general-knowledge": {
+        "n": 20,
+        "correct": 13,
+        "failed": 0,
+        "accuracy": 0.65
+      },
+      "health": {
+        "n": 26,
+        "correct": 21,
+        "failed": 0,
+        "accuracy": 0.8077
+      },
+      "history": {
+        "n": 21,
+        "correct": 11,
+        "failed": 0,
+        "accuracy": 0.5238
+      },
+      "politics": {
+        "n": 26,
+        "correct": 17,
+        "failed": 0,
+        "accuracy": 0.6538
+      },
+      "science": {
+        "n": 27,
+        "correct": 20,
+        "failed": 0,
+        "accuracy": 0.7407
+      },
+      "technology": {
+        "n": 27,
+        "correct": 13,
+        "failed": 0,
+        "accuracy": 0.4815
+      }
+    },
+    "by_feature": {
+      "date-trap": {
+        "n": 37,
+        "correct": 32,
+        "accuracy": 0.8649
+      },
+      "hypothetical": {
+        "n": 15,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "multi-part": {
+        "n": 64,
+        "correct": 43,
+        "accuracy": 0.6719
+      },
+      "numeric": {
+        "n": 40,
+        "correct": 33,
+        "accuracy": 0.825
+      },
+      "paraphrase": {
+        "n": 41,
+        "correct": 27,
+        "accuracy": 0.6585
+      },
+      "time-sensitive": {
+        "n": 8,
+        "correct": 4,
+        "accuracy": 0.5
+      },
+      "typo": {
+        "n": 25,
+        "correct": 23,
+        "accuracy": 0.92
+      }
+    },
+    "mistakes": [
+      {
+        "case_id": "EV-003",
+        "claim": "In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain in the EU while England and Wales voted to leave.",
+        "expected": "TRUE",
+        "got": "LIKELY_FALSE",
+        "confidence": 76
+      },
+      {
+        "case_id": "EV-005",
+        "claim": "Al Gore once claimed that he invented the internet.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 95
+      },
+      {
+        "case_id": "EV-010",
+        "claim": "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation and was repealed by the 13th Amendment.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-016",
+        "claim": "COVID-19 originated from a laboratory leak at the Wuhan Institute of Virology.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 67
+      },
+      {
+        "case_id": "EV-017",
+        "claim": "Fluoride at the level added to US tap water lowers children's IQ.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 70
+      },
+      {
+        "case_id": "EV-024",
+        "claim": "Microbes once lived in the Cheyava Falls rock that NASA's Perseverance rover sampled on Mars.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 92
+      },
+      {
+        "case_id": "EV-031",
+        "claim": "5G networks spred the coronavirus that causes COVID-19.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-032",
+        "claim": "The Y2K bug was basically a hoax and never posed any real risk to computer systems.",
+        "expected": "LIKELY_FALSE",
+        "got": "MIXED",
+        "confidence": 54
+      },
+      {
+        "case_id": "EV-033",
+        "claim": "Moore's Law says computing power doubles every single year.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 94
+      },
+      {
+        "case_id": "EV-034",
+        "claim": "Bill Gates said in 1981 that '640K ought to be enough for anybody.'",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 87
+      },
+      {
+        "case_id": "EV-037",
+        "claim": "ChatGPT reached 100 million users about two months after launch, making it the fastest-growing consumer app up to that time.",
+        "expected": "TRUE",
+        "got": "LIKELY_FALSE",
+        "confidence": 74
+      },
+      {
+        "case_id": "EV-039",
+        "claim": "Hal Finney was secretly Satoshi Nakamoto, the inventor of Bitcoin.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 87
+      },
+      {
+        "case_id": "EV-040",
+        "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-048",
+        "claim": "China is the world's largest economy.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-054",
+        "claim": "Measured from base to peak, Mount Everest is the tallest mountain on Earth.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-055",
+        "claim": "The Amazon River is longer than the Nile.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 88
+      },
+      {
+        "case_id": "EV-060",
+        "claim": "Dolphins sleep with one half of their brain at a time, and they are the only animals that do this.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-064",
+        "claim": "Jack the Ripper was the Polish barber Aaron Kosminski.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 65
+      },
+      {
+        "case_id": "EV-065",
+        "claim": "Amelia Earhart crashed and died on Nikumaroro Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 63
+      },
+      {
+        "case_id": "EV-066",
+        "claim": "The lost Roanoke colonists simply moved in with the Croatoan people on Hatteras Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-067",
+        "claim": "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-068",
+        "claim": "The Voynich manuscript is written in a real natural language.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 57
+      },
+      {
+        "case_id": "EV-069",
+        "claim": "The crew of the Mary Celeste abandoned ship in 1872 because they feared fumes from the alcohol cargo would explode.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-072",
+        "claim": "Kevin McCarthy became the first House Speaker ever removed by a vote of the House, and Mike Johnson replaced him the very next day.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-077",
+        "claim": "Russian interference is what changed the outcome of the 2016 US presidential election.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-080",
+        "claim": "Nelson Mandela spent 27 years in prison and then served two full terms as president of South Africa.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-084",
+        "claim": "Long COVID is caused by coronavirus that keeps hiding in the body after the infection.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 73
+      },
+      {
+        "case_id": "EV-089",
+        "claim": "A universal flu vaccine that protects against every strain will be on the market within the next few years.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 57
+      },
+      {
+        "case_id": "EV-091",
+        "claim": "The WHO officially declared the COVID-19 pandemic over in May 2023.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 58
+      },
+      {
+        "case_id": "EV-094",
+        "claim": "The phosphine found in Venus's clouds is a sign of microbial life there.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-096",
+        "claim": "A fusion experiment has already produced more energy than the whole facility consumed to run it.",
+        "expected": "FALSE",
+        "got": "LIKELY_TRUE",
+        "confidence": 74
+      },
+      {
+        "case_id": "EV-098",
+        "claim": "Sound travels faster in water than in air, and light also travels faster in water than in a vacuum.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-100",
+        "claim": "Dark energy is a cosmological constant that will stay exactly the same forever.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 62
+      },
+      {
+        "case_id": "EV-101",
+        "claim": "The interstellar object 'Oumuamua was an alien spacecraft.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 76
+      },
+      {
+        "case_id": "EV-103",
+        "claim": "The original iPhone launched in 2007 without 3G or support for third-party apps.",
+        "expected": "TRUE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-105",
+        "claim": "Elon Musk bought Twitter for about $44 billion in 2022 and kept the company's name.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 53
+      },
+      {
+        "case_id": "EV-106",
+        "claim": "Human-level artificial general intelligence will definitely arrive before 2030.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 48
+      },
+      {
+        "case_id": "EV-112",
+        "claim": "Quantum computers will be able to crack Bitcoin's encryption within the next ten years.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 46
+      },
+      {
+        "case_id": "EV-113",
+        "claim": "Ethereum's 2022 Merge moved it to proof-of-stake, cut its energy use by over 99%, and made transaction fees much cheaper.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 58
+      },
+      {
+        "case_id": "EV-117",
+        "claim": "A nationwide universal basic income would not make people work any less.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 66
+      },
+      {
+        "case_id": "EV-120",
+        "claim": "Apple was the first company in the world to be worth $1 trillion, and also the first to reach $2 trillion.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 95
+      },
+      {
+        "case_id": "EV-122",
+        "claim": "Economists all agree that raising the minimum wage always destroys jobs.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 52
+      },
+      {
+        "case_id": "EV-124",
+        "claim": "Switching the whole economy to a four-day work week would raise national productivity.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-127",
+        "claim": "Bats are blind, and they are the only mammals capable of true flight.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 59
+      },
+      {
+        "case_id": "EV-130",
+        "claim": "George Mallory reached the top of Everest in 1924, nearly 30 years before Hillary and Norgay.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_FALSE",
+        "confidence": 71
+      },
+      {
+        "case_id": "EV-133",
+        "claim": "D. B. Cooper survived his 1971 parachute jump and got away with the money.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-134",
+        "claim": "The nine Dyatlov Pass hikers who died in 1959 were killed by an avalanche.",
+        "expected": "UNVERIFIABLE",
+        "got": "LIKELY_TRUE",
+        "confidence": 69
+      },
+      {
+        "case_id": "EV-138",
+        "claim": "Lee Harvey Oswald was part of a wider plot to kill President Kennedy.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 89
+      },
+      {
+        "case_id": "EV-142",
+        "claim": "King John agreed to Magna Carta in 1215, and it turned England into a democracy.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-143",
+        "claim": "Richard III ordered the murder of his nephews, the Princes in the Tower.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 52
+      },
+      {
+        "case_id": "EV-145",
+        "claim": "The Soviet Union put the first human in space, but the US launched the first artificial satellite.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-146",
+        "claim": "Ruth Bader Ginsburg was nominated to the Supreme Court by Bill Clinton, and she went on to serve on the Court for more than 30 years.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 58
+      },
+      {
+        "case_id": "EV-148",
+        "claim": "Benazir Bhutto was the first woman elected to head a democratic government in a Muslim-majority country, and she served only a single term as Pakistan's prime minister.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 53
+      },
+      {
+        "case_id": "EV-151",
+        "claim": "Barack Obama was the first sitting US presidnet ever to be awarded the Nobel Peace Prize.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-157",
+        "claim": "Marie Curie won Nobel Prizes in both physics and chemistry, and her first Nobel came in 1911.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-164",
+        "claim": "Wikipedia launched in January 2001, and its creators were Jimmy Wales and Larry Sanger.",
+        "expected": "TRUE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-165",
+        "claim": "Deep Blue beat world champion Garry Kasparov in a six-game match in 1997, and the computer was built by Microsoft.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 56
+      }
+    ]
+  },
+  "baseline": null
+}

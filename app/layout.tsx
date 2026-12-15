@@ -7,10 +7,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight', weight: ['800', '900'] });
 
 export const metadata: Metadata = {
-  title: 'TRUTH.AI — Separate Facts From Fiction',
+  title: 'Veriscope — Separate Facts From Fiction',
   description: 'The world\'s most trustworthy AI fact-checking platform. Verify breaking news, viral posts, and images in real time.',
   openGraph: {
-    title: 'TRUTH.AI',
+    title: 'Veriscope',
     description: 'AI-powered fact-checking. Real-time. Trustworthy.',
     type: 'website',
   },

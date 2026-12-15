@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { auth, currentUser } from '@clerk/nextjs/server';
-import { getOrCreateProfile, checkUsage } from '@/lib/db/usage';
+import { checkUsageFromMeta, isAdminEmail } from '@/lib/db/usage';
 
 export async function GET() {
   const { userId } = await auth();
@@ -13,12 +13,14 @@ export async function GET() {
     const user = await currentUser();
     const email = user?.emailAddresses[0]?.emailAddress ?? null;
 
-    const profile = await getOrCreateProfile(userId, email);
-    const usage = await checkUsage(userId, email);
+    const usage = checkUsageFromMeta(
+      (user?.publicMetadata ?? {}) as Record<string, unknown>,
+      email,
+    );
 
     return NextResponse.json({
       authenticated: true,
-      plan: profile?.plan ?? 'free',
+      plan: usage.plan,
       usage,
     });
   } catch (e) {

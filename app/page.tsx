@@ -5,14 +5,15 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   Shield, ArrowRight, Zap, Globe, Image as ImageIcon,
   FileText, Share2, CheckCircle, ExternalLink,
-  TrendingUp, Lock, Sparkles, Upload, X,
+  TrendingUp, Lock, Sparkles, Upload, X, Video,
+  Eye, Cpu,
 } from 'lucide-react';
 import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 
 // ─── Types ────────────────────────────────────────────────────
-type InputMode = 'text' | 'url' | 'social' | 'image';
+type InputMode = 'text' | 'url' | 'social' | 'image' | 'video';
 const API_INPUT_TYPE: Record<InputMode, string> = {
-  text: 'text', url: 'url', social: 'social_post', image: 'image',
+  text: 'text', url: 'url', social: 'social_post', image: 'image', video: 'video',
 };
 type Verdict = 'TRUE' | 'LIKELY_TRUE' | 'MIXED' | 'LIKELY_FALSE' | 'FALSE' | 'UNVERIFIABLE';
 
@@ -22,7 +23,7 @@ interface UsageStats {
   limit: number;
   remaining: number;
   isUnlimited: boolean;
-  plan: string;
+  plan: 'free' | 'pro' | 'enterprise';
 }
 interface UsageData {
   authenticated: boolean;
@@ -45,6 +46,7 @@ const MODES: { id: InputMode; label: string; Icon: typeof FileText; placeholder:
   { id: 'url',    label: 'URL',         Icon: Globe,      placeholder: 'Paste a news article or web page URL…' },
   { id: 'social', label: 'Social post', Icon: Share2,     placeholder: 'Paste a tweet, caption, or social link…' },
   { id: 'image',  label: 'Image',       Icon: ImageIcon,  placeholder: 'Paste an image URL or drop a file…' },
+  { id: 'video',  label: 'Video',       Icon: Video,      placeholder: 'Drop a video file to analyse…' },
 ];
 
 const SUGGESTIONS = [
@@ -52,6 +54,18 @@ const SUGGESTIONS = [
   '"mRNA vaccines alter DNA permanently"',
   '"NASA faked the moon landing"',
 ];
+
+// ─── Image analysis pipeline steps ───────────────────────────
+const PIPELINE_STEPS = [
+  { label: 'Uploading image',              Icon: Upload   },
+  { label: 'Analyzing visual content',     Icon: Eye      },
+  { label: 'Detecting AI generation',      Icon: Cpu      },
+  { label: 'Checking for manipulation',    Icon: Zap      },
+  { label: 'Searching trusted sources',    Icon: Globe    },
+  { label: 'Verifying the depicted event', Icon: FileText },
+  { label: 'Preparing final verdict',      Icon: Shield   },
+];
+const STEP_DELAYS_MS = [0, 2200, 5000, 7800, 11000, 15000, 19000];
 
 const DEMO = {
   claim: '"mRNA vaccines permanently alter your DNA"',
@@ -153,7 +167,7 @@ function Nav() {
           <Shield className="w-3.5 h-3.5 text-white" />
         </div>
         <span className="font-semibold tracking-tight text-white text-sm">
-          TRUTH<span className="text-indigo-400">.AI</span>
+          Veri<span className="text-indigo-400">scope</span>
         </span>
       </div>
 
@@ -191,59 +205,313 @@ function Nav() {
   );
 }
 
-function UpgradeModal({ onClose }: { onClose: () => void }) {
+function UpgradeModal({ plan, onClose }: { plan?: string; onClose: () => void }) {
+  const isFree = !plan || plan === 'free';
+
+  // Close on Escape
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      {/* Clickable backdrop */}
+      <div
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm cursor-pointer"
+        onClick={onClose}
+        aria-hidden
+      />
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 16 }}
-        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        className="relative glass rounded-3xl p-8 max-w-sm w-full text-center overflow-hidden"
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="relative glass rounded-3xl p-8 max-w-md w-full text-center overflow-hidden"
+        style={{ border: '1px solid rgba(99,102,241,0.25)' }}
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute inset-0 pointer-events-none opacity-15"
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-600 hover:text-slate-300 hover:bg-white/8 transition-all"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="absolute inset-0 pointer-events-none opacity-20"
           style={{ background: 'radial-gradient(ellipse at 50% 110%, #6366f1, transparent 70%)' }} />
         <div className="relative z-10">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/20 flex items-center justify-center mx-auto mb-5">
-            <Lock className="w-5 h-5 text-indigo-400" />
+          <div className="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/20 flex items-center justify-center mx-auto mb-5">
+            <Lock className="w-6 h-6 text-indigo-400" />
           </div>
-          <h2 className="text-xl font-black tracking-tight mb-2">Monthly limit reached</h2>
-          <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-            You've used all your free investigations this month.<br />
-            Upgrade to Pro for 100 investigations/month.
+          <h2 className="text-2xl font-black tracking-tight mb-2">Free plan limit reached.</h2>
+          <p className="text-slate-400 text-sm mb-1">
+            {isFree
+              ? 'You have used all 3 free investigations.'
+              : 'You have used all 100 Pro investigations.'}
           </p>
-          <button
-            onClick={onClose}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all text-sm mb-3 shadow-lg shadow-indigo-900/40"
-          >
+          <p className="text-slate-400 text-sm mb-8">Upgrade to Pro to continue investigating.</p>
+
+          <div className="glass rounded-2xl p-5 mb-6 text-left space-y-2.5">
+            {['100 investigations total', 'All input types (text, URL, image, social)', 'Advanced image forensics', 'Priority processing', 'Saved investigation history'].map((f) => (
+              <div key={f} className="flex items-center gap-2.5 text-sm text-slate-300">
+                <CheckCircle className="w-4 h-4 text-indigo-400 shrink-0" />
+                {f}
+              </div>
+            ))}
+          </div>
+
+          <button className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all text-sm shadow-lg shadow-indigo-900/40">
             Upgrade to Pro — $15.99/month <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <button
-            onClick={onClose}
-            className="text-xs text-slate-500 hover:text-slate-400 transition-colors"
-          >
-            Maybe later
-          </button>
+
+          <p className="text-xs text-slate-600 mt-4">
+            Press Esc or click outside to close
+          </p>
         </div>
       </motion.div>
     </div>
   );
 }
 
-function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null; onLimitExceeded: () => void }) {
+function ImageAnalysisOverlay({ thumbnail }: { thumbnail: string | null }) {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const timers = STEP_DELAYS_MS.slice(1).map((ms, i) =>
+      window.setTimeout(() => setStep(i + 1), ms)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  const progress = Math.round(((step + 1) / PIPELINE_STEPS.length) * 100);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07070f]/96 backdrop-blur-xl overflow-y-auto py-10"
+    >
+      {/* Ambient glows */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute rounded-full opacity-[0.14] blur-[140px]"
+          style={{ width: 700, height: 700, background: 'radial-gradient(circle, #6366f1, transparent 70%)', top: '-20%', left: '-15%' }} />
+        <div className="absolute rounded-full opacity-[0.07] blur-[120px]"
+          style={{ width: 500, height: 500, background: 'radial-gradient(circle, #22d3ee, transparent 70%)', bottom: '0%', right: '-5%' }} />
+      </div>
+
+      {/* Top progress rail */}
+      <div className="fixed top-0 left-0 right-0 h-[2px] bg-white/[0.04]">
+        <motion.div
+          className="h-full"
+          style={{ background: 'linear-gradient(90deg, #6366f1, #a78bfa 60%, #22d3ee)' }}
+          initial={{ width: '4%' }}
+          animate={{ width: `${Math.max(6, progress)}%` }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </div>
+
+      <div className="relative z-10 w-full max-w-sm mx-auto px-5">
+        {/* Logo */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.4 }}
+          className="flex items-center justify-center gap-2 mb-7"
+        >
+          <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-600 shadow-lg shadow-indigo-900/50">
+            <Shield className="w-3.5 h-3.5 text-white" />
+          </div>
+          <span className="font-semibold tracking-tight text-white text-sm">
+            Veri<span className="text-indigo-400">scope</span>
+          </span>
+        </motion.div>
+
+        {/* Main investigation card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="glass rounded-2xl overflow-hidden"
+          style={{ border: '1px solid rgba(99,102,241,0.22)' }}
+        >
+          {/* Card header */}
+          <div
+            className="px-5 py-3.5 flex items-center gap-3 border-b border-white/[0.05]"
+            style={{ background: 'rgba(99,102,241,0.07)' }}
+          >
+            <motion.div
+              className="w-2 h-2 rounded-full bg-indigo-400 shrink-0"
+              animate={{ opacity: [1, 0.3, 1] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
+            />
+            <span className="text-xs font-semibold text-white uppercase tracking-widest">Investigating</span>
+            <span className="ml-auto text-[10px] text-slate-500 font-mono tabular-nums">{progress}%</span>
+          </div>
+
+          {/* Steps list */}
+          <div className="p-5 space-y-3">
+            {PIPELINE_STEPS.map(({ label, Icon: StepIcon }, i) => {
+              const isDone   = i < step;
+              const isActive = i === step;
+              return (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.04, duration: 0.3 }}
+                  className={`flex items-center gap-3 transition-opacity ${
+                    isDone ? 'opacity-40' : isActive ? 'opacity-100' : 'opacity-15'
+                  }`}
+                >
+                  <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                    isDone   ? 'bg-emerald-500/15 border border-emerald-500/35' :
+                    isActive ? 'bg-indigo-500/20 border border-indigo-500/40' :
+                               'bg-white/[0.04] border border-white/[0.08]'
+                  }`}>
+                    {isDone ? (
+                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : isActive ? (
+                      <motion.div
+                        className="w-2 h-2 rounded-full bg-indigo-400"
+                        animate={{ scale: [1, 1.5, 1] }}
+                        transition={{ repeat: Infinity, duration: 1, ease: 'easeInOut' }}
+                      />
+                    ) : (
+                      <StepIcon className="w-3 h-3 text-slate-700" />
+                    )}
+                  </div>
+
+                  <span className={`text-sm transition-all ${
+                    isDone   ? 'text-slate-600' :
+                    isActive ? 'text-white font-medium' :
+                               'text-slate-700'
+                  }`}>
+                    {label}
+                  </span>
+
+                  {isDone && (
+                    <motion.span
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="ml-auto text-[10px] font-semibold text-emerald-500"
+                    >
+                      ✓
+                    </motion.span>
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Progress bar */}
+          <div className="px-5 pb-5">
+            <div className="h-[3px] rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)' }}>
+              <motion.div
+                className="h-full rounded-full"
+                style={{ background: 'linear-gradient(90deg, #6366f1, #a78bfa)' }}
+                initial={{ width: '4%' }}
+                animate={{ width: `${Math.max(6, progress)}%` }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Thumbnail preview */}
+        {thumbnail && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="relative mt-3 glass rounded-xl overflow-hidden"
+            style={{ border: '1px solid rgba(255,255,255,0.06)' }}
+          >
+            <img
+              src={thumbnail}
+              alt="Image being analyzed"
+              className="w-full object-cover max-h-44"
+              style={{ filter: 'brightness(0.5) saturate(0.65)' }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(to bottom, transparent 35%, rgba(7,7,15,0.85))' }}
+            />
+            <div className="absolute bottom-2.5 left-3.5 flex items-center gap-1.5">
+              <motion.div
+                className="w-1.5 h-1.5 rounded-full bg-indigo-400"
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ repeat: Infinity, duration: 1.2 }}
+              />
+              <span className="text-[10px] text-slate-400 font-medium">Scanning image</span>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Skeleton result placeholders */}
+        <div className="mt-3 space-y-3">
+          {[0, 1].map((i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.45 + i * 0.12, duration: 0.4 }}
+              className="glass rounded-2xl p-5"
+              style={{ border: '1px solid rgba(255,255,255,0.04)' }}
+            >
+              <div className="space-y-3">
+                <div className="h-2 rounded-full bg-white/[0.06] animate-pulse w-1/3" />
+                <div className="h-2 rounded-full bg-white/[0.04] animate-pulse w-full" />
+                <div className="h-2 rounded-full bg-white/[0.04] animate-pulse" style={{ width: '78%' }} />
+                {i === 0 && (
+                  <div className="flex gap-2 pt-0.5">
+                    <div className="h-6 w-24 rounded-lg bg-white/[0.04] animate-pulse" />
+                    <div className="h-6 w-16 rounded-lg bg-white/[0.04] animate-pulse" />
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="text-center text-[10px] text-slate-700 mt-4 font-medium"
+        >
+          Analysis may take up to 30 seconds
+        </motion.p>
+      </div>
+    </motion.div>
+  );
+}
+
+function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null; onUpgradeClick?: () => void }) {
   const [mode, setMode] = useState<InputMode>('text');
   const [query, setQuery] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageQuestion, setImageQuestion] = useState('');
+  /** Image mode: analyse the picture itself, or read the claim written in it and check that like text. */
+  const [imageAction, setImageAction] = useState<'analyse' | 'text'>('analyse');
+  const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [currentThumbnail, setCurrentThumbnail] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
   const activeMode = MODES.find((m) => m.id === mode)!;
 
-  const isLimitExceeded = usageData?.authenticated && usageData.usage
-    && !usageData.usage.isUnlimited && !usageData.usage.allowed;
+  const isLimitExceeded = usageData?.authenticated
+    && usageData.usage != null
+    && !usageData.usage.isUnlimited
+    && !usageData.usage.allowed;
 
   const handleFileSelect = (file: File) => {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
@@ -258,35 +526,84 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
     setImageFile(file);
   };
 
+  const handleVideoSelect = (file: File) => {
+    const allowed = ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-msvideo', 'video/mpeg'];
+    if (!allowed.includes(file.type) && !file.name.match(/\.(mp4|mov|webm|avi|mpeg|mpg)$/i)) {
+      setUploadError('Supported formats: MP4, MOV, WEBM, AVI.');
+      return;
+    }
+    if (file.size > 200 * 1024 * 1024) {
+      setUploadError('Video must be under 200 MB.');
+      return;
+    }
+    setUploadError(null);
+    setVideoFile(file);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (isLimitExceeded) {
-      onLimitExceeded();
+    if (isLimitExceeded) return;
+
+    if (mode === 'image' && imageAction === 'text') {
+      if (!imageFile || isUploading) return;
+      setUploadError(null);
+      setIsUploading(true);
+      try {
+        const formData = new FormData();
+        formData.append('file', imageFile);
+        const res = await fetch('/api/extract-text', { method: 'POST', body: formData });
+        const json = await res.json();
+        if (!json.ok) {
+          setUploadError(json.error?.message ?? 'Could not read the text in this image.');
+          setIsUploading(false);
+          return;
+        }
+        // The claim from the image is checked exactly like typed text
+        window.location.href = `/verify?q=${encodeURIComponent(json.claim)}&type=text&source=image`;
+      } catch {
+        setUploadError('Network error. Try again.');
+        setIsUploading(false);
+      }
       return;
     }
 
     if (mode === 'image') {
-      if (!imageFile) return;
-      setIsUploading(true);
+      if (!imageFile || isUploading) return;
       setUploadError(null);
+
+      // Generate thumbnail first (fast, client-side) so it's ready for the overlay immediately
+      const thumb = await createThumbnail(imageFile).catch(() => null);
+      setCurrentThumbnail(thumb);
+      setIsUploading(true);
+
       try {
         const formData = new FormData();
         formData.append('file', imageFile);
         if (imageQuestion.trim()) formData.append('question', imageQuestion.trim());
+
         const res = await fetch('/api/image', { method: 'POST', body: formData });
         const json = await res.json();
+
         if (!json.ok) {
           setUploadError(json.error?.message ?? 'Analysis failed.');
+          setIsUploading(false);
           return;
         }
+        if (thumb) sessionStorage.setItem('imagePreview', thumb);
         sessionStorage.setItem('imageAnalysisResult', JSON.stringify(json));
         window.location.href = '/verify/image';
       } catch {
         setUploadError('Network error. Try again.');
-      } finally {
         setIsUploading(false);
       }
+      return;
+    }
+
+    if (mode === 'video') {
+      if (!videoFile) return;
+      sessionStorage.setItem('videoPending', JSON.stringify({ name: videoFile.name, size: videoFile.size }));
+      window.location.href = '/verify/video';
       return;
     }
 
@@ -294,22 +611,81 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
     window.location.href = `/verify?q=${encodeURIComponent(query)}&type=${API_INPUT_TYPE[mode]}`;
   };
 
-  const canSubmit = isLimitExceeded
-    ? true // allow click so we can show modal
-    : mode === 'image' ? !!imageFile && !isUploading : !!query.trim();
+  const canSubmit = !isLimitExceeded && (
+    mode === 'image' ? !!imageFile && !isUploading
+    : mode === 'video' ? !!videoFile
+    : !!query.trim()
+  );
 
   const usage = usageData?.usage;
-  const showUsage = usageData?.authenticated && usage && !usage.isUnlimited;
+  const showUsage = usageData?.authenticated && usage;
+  const isFree = !usage?.plan || usage.plan === 'free';
+
+  // ── Locked state — render a read-only placeholder instead of the input form
+  if (isLimitExceeded) {
+    return (
+      <div className="w-full max-w-2xl mx-auto">
+        {/* Mode tabs — visible but non-interactive to show context */}
+        <div className="flex items-center gap-1 mb-2 px-1 opacity-35 pointer-events-none select-none">
+          {MODES.map(({ id, label, Icon }) => (
+            <div
+              key={id}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium ${
+                mode === id ? 'bg-white/10 text-white border border-white/10' : 'text-slate-500'
+              }`}
+            >
+              <Icon className="w-3 h-3" />
+              {label}
+            </div>
+          ))}
+        </div>
+
+        {/* Locked input area */}
+        <div className="gradient-border rounded-2xl">
+          <div className="glass rounded-2xl px-6 py-7 text-center">
+            <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-slate-800/80 border border-white/8 mx-auto mb-4">
+              <Lock className="w-4.5 h-4.5 text-slate-400" />
+            </div>
+            <p className="text-sm font-semibold text-white mb-1">Free plan limit reached.</p>
+            <p className="text-xs text-slate-400 mb-0.5">
+              {isFree ? 'You have used all 3 free investigations.' : 'You have used all 100 Pro investigations.'}
+            </p>
+            <p className="text-xs text-slate-500 mb-6">Upgrade to Pro to continue investigating.</p>
+            <button
+              type="button"
+              onClick={onUpgradeClick}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-900/40"
+            >
+              Upgrade to Pro <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Credits counter */}
+        <div className="flex justify-center mt-3">
+          <div className="flex items-center gap-2 text-xs px-3.5 py-1.5 glass rounded-full border border-red-500/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+            <span className="text-red-400">0 credits left</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <>
+      <AnimatePresence>
+        {isUploading && <ImageAnalysisOverlay thumbnail={currentThumbnail} />}
+      </AnimatePresence>
+
+      <div className="w-full max-w-2xl mx-auto">
       {/* Mode tabs */}
       <div className="flex items-center gap-1 mb-2 px-1">
         {MODES.map(({ id, label, Icon }) => (
           <button
             key={id}
             type="button"
-            onClick={() => { setMode(id); setImageFile(null); setUploadError(null); }}
+            onClick={() => { setMode(id); setImageFile(null); setVideoFile(null); setUploadError(null); }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               mode === id
                 ? 'bg-white/10 text-white border border-white/10'
@@ -326,8 +702,78 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
       <form onSubmit={handleSubmit}>
         <div className="gradient-border rounded-2xl">
           <div className="glass rounded-2xl p-1.5">
-            {mode === 'image' ? (
+            {mode === 'video' ? (
               <>
+                <input
+                  ref={videoInputRef}
+                  type="file"
+                  accept="video/mp4,video/quicktime,video/webm,video/x-msvideo,.mp4,.mov,.webm,.avi"
+                  className="hidden"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) handleVideoSelect(f); }}
+                />
+                <div
+                  className={`flex items-center gap-3 px-4 py-4 cursor-pointer transition-all rounded-xl ${
+                    isDragging ? 'bg-indigo-500/10 border border-indigo-500/30' : ''
+                  }`}
+                  onClick={() => videoInputRef.current?.click()}
+                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDragging(false);
+                    const f = e.dataTransfer.files[0];
+                    if (f) handleVideoSelect(f);
+                  }}
+                >
+                  <Video className="w-4 h-4 text-slate-500 shrink-0" />
+                  {videoFile ? (
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <span className="text-sm text-white truncate">{videoFile.name}</span>
+                      <span className="text-xs text-slate-500 shrink-0">({(videoFile.size / (1024 * 1024)).toFixed(1)} MB)</span>
+                    </div>
+                  ) : (
+                    <span className="flex-1 text-sm text-slate-600">
+                      Drop video here or <span className="text-indigo-400">browse</span> — MP4, MOV, WEBM, AVI
+                    </span>
+                  )}
+                  {videoFile && (
+                    <button
+                      type="button"
+                      className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
+                      onClick={(e) => { e.stopPropagation(); setVideoFile(null); setUploadError(null); }}
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <div className="flex justify-end px-2 pb-1 mt-1">
+                  <button
+                    type="submit"
+                    disabled={!canSubmit}
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-medium transition-all"
+                  >
+                    Analyse video <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </>
+            ) : mode === 'image' ? (
+              <>
+                <div className="flex gap-1 px-3 pt-3" role="radiogroup" aria-label="What to do with the image">
+                  {([['analyse', 'Analyse the image'], ['text', 'Check the text in it']] as const).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={imageAction === id}
+                      onClick={() => setImageAction(id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        imageAction === id ? 'bg-white/10 text-white border border-white/10' : 'text-slate-500 hover:text-slate-300'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -370,7 +816,7 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
                     </button>
                   )}
                 </div>
-                {imageFile && (
+                {imageFile && imageAction === 'analyse' && (
                   <div className="flex items-center gap-2 px-4 pb-2 border-t border-white/5 mt-1 pt-2">
                     <FileText className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                     <input
@@ -388,8 +834,9 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
                     disabled={!canSubmit}
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-medium transition-all"
                   >
-                    {isUploading ? 'Analysing…' : 'Analyse image'}
-                    {!isUploading && <ArrowRight className="w-3.5 h-3.5" />}
+                    {imageAction === 'text'
+                      ? (isUploading ? 'Reading text…' : 'Read text & verify')
+                      : 'Analyse image'} <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </>
@@ -428,7 +875,7 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
       </form>
 
       {/* Suggestions */}
-      {mode !== 'image' && (
+      {mode !== 'image' && mode !== 'video' && (
         <div className="flex flex-wrap items-center gap-2 mt-3 justify-center">
           <span className="text-xs text-slate-600">Try:</span>
           {SUGGESTIONS.map((s) => (
@@ -444,35 +891,28 @@ function SearchBar({ usageData, onLimitExceeded }: { usageData: UsageData | null
         </div>
       )}
 
-      {/* Usage counter */}
-      {showUsage && (
+      {/* Credits counter */}
+      {showUsage && !usage!.isUnlimited && (
         <div className="flex justify-center mt-3">
-          <div className="flex items-center gap-2 text-xs px-3.5 py-1.5 glass rounded-full">
+          <div className={`flex items-center gap-2 text-xs px-3.5 py-1.5 glass rounded-full ${usage!.remaining === 0 ? 'border border-red-500/20' : ''}`}>
             {usage!.remaining > 0 ? (
               <>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 <span className="text-slate-400">
-                  {usage!.remaining} of {usage!.limit} investigations remaining this month
+                  {usage!.remaining} credit{usage!.remaining !== 1 ? 's' : ''} left
                 </span>
               </>
             ) : (
               <>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                <span className="text-red-400">0 investigations remaining</span>
-                <span className="text-slate-600">·</span>
-                <button
-                  type="button"
-                  onClick={onLimitExceeded}
-                  className="text-indigo-400 hover:text-indigo-300 transition-colors"
-                >
-                  upgrade to Pro
-                </button>
+                <span className="text-red-400">0 credits left</span>
               </>
             )}
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -773,6 +1213,28 @@ function CTA() {
   );
 }
 
+// Resize image to a 700px-wide thumbnail and encode as JPEG for sessionStorage
+function createThumbnail(file: File, maxPx = 700): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxPx / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width  = Math.round(img.width  * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject;
+      img.src = e.target?.result as string;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 function Footer() {
   return (
     <footer className="border-t border-white/5 py-8 px-6">
@@ -781,14 +1243,14 @@ function Footer() {
           <div className="flex items-center justify-center w-6 h-6 rounded-md bg-indigo-600/80">
             <Shield className="w-3 h-3 text-white" />
           </div>
-          <span className="text-sm text-slate-500 font-medium">TRUTH.AI</span>
+          <span className="text-sm text-slate-500 font-medium">Veriscope</span>
         </div>
         <div className="flex items-center gap-6 text-xs text-slate-600">
           {['Privacy', 'Terms', 'API', 'Status'].map((item) => (
             <a key={item} href="#" className="hover:text-slate-400 transition-colors">{item}</a>
           ))}
         </div>
-        <p className="text-xs text-slate-700">© 2025 TRUTH.AI. All rights reserved.</p>
+        <p className="text-xs text-slate-700">© 2025 Veriscope. All rights reserved.</p>
       </div>
     </footer>
   );
@@ -802,17 +1264,33 @@ export default function HomePage() {
   useEffect(() => {
     fetch('/api/usage')
       .then((r) => r.json())
-      .then(setUsageData)
+      .then((data: UsageData) => {
+        setUsageData(data);
+        // Auto-open the modal the first time we detect the limit is hit
+        if (data.authenticated && data.usage && !data.usage.isUnlimited && !data.usage.allowed) {
+          setShowUpgradeModal(true);
+        }
+      })
       .catch(() => {});
   }, []);
+
+  const isLimitExceeded =
+    usageData?.authenticated === true &&
+    usageData.usage != null &&
+    !usageData.usage.isUnlimited &&
+    !usageData.usage.allowed;
 
   return (
     <div className="min-h-screen bg-[#07070f] text-[#f1f5f9] overflow-x-hidden">
       <Aurora />
 
+      {/* Modal — dismissible. Closing returns user to locked read-only state. */}
       <AnimatePresence>
-        {showUpgradeModal && (
-          <UpgradeModal onClose={() => setShowUpgradeModal(false)} />
+        {showUpgradeModal && isLimitExceeded && (
+          <UpgradeModal
+            plan={usageData?.usage?.plan}
+            onClose={() => setShowUpgradeModal(false)}
+          />
         )}
       </AnimatePresence>
 
@@ -843,16 +1321,16 @@ export default function HomePage() {
                 aria-hidden
                 style={{ background: 'linear-gradient(135deg, #6366f1, #a78bfa, #22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
               >
-                TRUTH.AI
+                Veriscope
               </motion.span>
-              <span className="relative text-white">TRUTH</span>
+              <span className="relative text-white">Veri</span>
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
                 className="relative gradient-text"
               >
-                .AI
+                scope
               </motion.span>
             </motion.h1>
 
@@ -867,7 +1345,10 @@ export default function HomePage() {
             </motion.p>
 
             <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="w-full">
-              <SearchBar usageData={usageData} onLimitExceeded={() => setShowUpgradeModal(true)} />
+              <SearchBar
+                usageData={usageData}
+                onUpgradeClick={() => setShowUpgradeModal(true)}
+              />
             </motion.div>
 
             <DemoCard />

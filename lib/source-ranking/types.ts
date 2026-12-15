@@ -2,13 +2,8 @@
  * lib/source-ranking/types.ts
  */
 
-import type {
-  Source,
-  RankedSource,
-  SourceType,
-  ConfidenceScore,
-  RankingFactorBreakdown,
-} from '../types/domain';
+import type { Source, RankedSource, SourceType, ClaimType, ConfidenceScore } from '../types/domain';
+import type { VerificationCategory } from './factors';
 
 // ─────────────────────────────────────────────────────────────
 // RANKER INTERFACE
@@ -24,12 +19,18 @@ export interface ISourceRanker {
 }
 
 export interface RankingContext {
-  /** The normalised claim text — used for relevance scoring */
+  /** The normalised claim text */
   readonly claimText: string;
-  /** Keywords extracted from the claim */
-  readonly claimKeywords: string[];
-  /** Preferred source types for this claim (ordered by preference) */
-  readonly preferredTypes: SourceType[];
+  /** Keywords extracted from the claim — used for relevance */
+  readonly claimKeywords: readonly string[];
+  /** Claim type from claim analysis — used for topic expertise in authority */
+  readonly claimType?: ClaimType;
+  /** LangGraph "needs a web search?" category — decides how much recency matters */
+  readonly verificationType?: VerificationCategory | null;
+  /** Named organisations/people/places in the claim — first-party detection */
+  readonly claimEntities?: readonly string[];
+  /** YYYY-MM-DD the scores are computed for. Defaults to today (UTC). */
+  readonly referenceDate?: string;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -54,6 +55,8 @@ export interface DomainAuthorityRecord {
   /** Alexa/SimilarWeb-derived traffic tier */
   readonly trafficTier: 'high' | 'medium' | 'low' | 'unknown';
   readonly lastUpdated: import('../types/domain').ISODateString;
+  /** Where the score came from, shown in ranking explanations. */
+  readonly ratingSource?: string;
 }
 
 export type BiasRating =
@@ -76,52 +79,3 @@ export interface IDomainAuthorityRegistry {
   /** Returns a safe default for unrecognised domains */
   getDefault(): DomainAuthorityRecord;
 }
-
-// ─────────────────────────────────────────────────────────────
-// SCORING BREAKDOWN
-// ─────────────────────────────────────────────────────────────
-
-/**
- * Intermediate scoring object produced before final RankedSource
- * is assembled. Allows inspection of individual factor weights.
- */
-export interface ScoredSource {
-  readonly source: Source;
-  readonly factors: RankingFactorBreakdown;
-  readonly compositeScore: ConfidenceScore;
-}
-
-export interface RankingWeights {
-  readonly domainAuthority: number;  // 0–1, must sum to 1 across all
-  readonly contentRelevance: number;
-  readonly recency: number;
-  readonly citationDepth: number;
-  readonly editorialStandards: number;
-}
-
-/** Default production weights — can be overridden per claim type */
-export const DEFAULT_RANKING_WEIGHTS: RankingWeights = {
-  domainAuthority:    0.30,
-  contentRelevance:   0.35,
-  recency:            0.15,
-  citationDepth:      0.10,
-  editorialStandards: 0.10,
-};
-
-/** Weights for scientific/medical claims — emphasise peer-review signals */
-export const SCIENTIFIC_RANKING_WEIGHTS: RankingWeights = {
-  domainAuthority:    0.25,
-  contentRelevance:   0.30,
-  recency:            0.10,
-  citationDepth:      0.20,
-  editorialStandards: 0.15,
-};
-
-/** Weights for breaking news — emphasise recency */
-export const BREAKING_NEWS_RANKING_WEIGHTS: RankingWeights = {
-  domainAuthority:    0.30,
-  contentRelevance:   0.30,
-  recency:            0.30,
-  citationDepth:      0.05,
-  editorialStandards: 0.05,
-};

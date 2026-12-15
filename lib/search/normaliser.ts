@@ -10,7 +10,6 @@
  *  - Apply blocklist filtering
  */
 
-import { randomUUID } from 'crypto';
 import type { SourceType, URLString } from '../types/domain';
 import { toURLString, toISODateString } from '../types/domain';
 import type { RawSearchResult, NormalisedSearchResult } from './types';

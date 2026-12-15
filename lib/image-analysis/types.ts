@@ -20,7 +20,7 @@ import type {
 
 export interface IImageAnalyzer {
   readonly name: string;
-  analyze(image: ImageInput): Promise<UnifiedImageAnalysisResult>;
+  analyze(image: ImageInput, userQuestion?: string): Promise<UnifiedImageAnalysisResult>;
 }
 
 export interface CombinedVisualAnalysis {
@@ -67,6 +67,7 @@ export interface ImageClaimExtraction {
     readonly impliedEvent?: string;
   };
   readonly claims: string[];
+  readonly questionAnswer?: string;
 }
 
 export interface ImageEventVerification {

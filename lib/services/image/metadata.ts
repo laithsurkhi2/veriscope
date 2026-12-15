@@ -157,14 +157,13 @@ export class BufferMetadataExtractor implements IMetadataExtractor {
       const ifdOffset = 6 + read32(10);
       const tagCount  = read16(ifdOffset);
 
-      const exifData: Partial<ExifData> = {};
+      const exifData: { -readonly [K in keyof ExifData]?: ExifData[K] } = {};
 
       for (let i = 0; i < tagCount; i++) {
         const tagOffset = ifdOffset + 2 + i * 12;
         if (tagOffset + 12 > exifBuf.length) break;
 
         const tag    = read16(tagOffset);
-        const type   = read16(tagOffset + 2);
         const offset = tagOffset + 8;
 
         switch (tag) {

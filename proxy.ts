@@ -8,6 +8,7 @@ const isPublicRoute = createRouteMatcher([
   '/api/verify(.*)',
   '/api/usage(.*)',
   '/api/image(.*)',
+  '/api/extract-text(.*)',
   '/api/webhook(.*)',
   '/.well-known(.*)',
 ]);

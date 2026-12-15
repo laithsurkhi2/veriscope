@@ -1,0 +1,17 @@
+{
+  "dataset": "TRUTH.AI source usefulness \u2014 synthetic illustrative data",
+  "synthetic": true,
+  "human_labelled": false,
+  "seed": 20261015,
+  "generator": "ml/generate_synthetic_data.py",
+  "label_rubric": "v2: gate(relevance) \u00d7 (0.40\u00b7rr + 0.35\u00b7eq + 0.30\u00b7au + 0.10\u00b7tr)/1.15 (\u00d70.6 if au<30; +4 if eq\u226570 and 30\u2264au<60) + N(0, 5), clamped 0\u2013100",
+  "files": {
+    "train": "source_usefulness_train.synthetic.csv",
+    "test": "source_usefulness_test.synthetic.csv"
+  },
+  "rows": {
+    "train": 134,
+    "test": 50
+  },
+  "warning": "Labels come from a rubric, not from people judging real sources. Metrics on this data do not show real-world accuracy."
+}

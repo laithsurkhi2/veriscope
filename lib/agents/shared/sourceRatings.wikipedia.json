@@ -1,0 +1,3852 @@
+{
+  "source": "https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources",
+  "licence": "CC BY-SA 4.0 — ratings by Wikipedia editors; attribution required",
+  "meaning": "Consensus on using each outlet as a source on Wikipedia. Not a TRUTH.AI judgement.",
+  "scoreMapping": {
+    "generally reliable": 80,
+    "no consensus": 55,
+    "marginally reliable": 55,
+    "generally unreliable": 30,
+    "deprecated": 10,
+    "blacklisted": 0
+  },
+  "fetchedAt": "2026-10-16",
+  "domainCount": 744,
+  "ratings": {
+    "112.international": {
+      "name": "112 Ukraine",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "112.ua": {
+      "name": "112 Ukraine",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "aa.com.tr": {
+      "name": "Anadolu Agency",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "controversial topics": "generally unreliable"
+      }
+    },
+    "abcnews.com": {
+      "name": "ABC News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "abcnews.go.com": {
+      "name": "ABC News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "about.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "academia.edu": {
+      "name": "Academic repositories",
+      "status": "no consensus",
+      "score": 55
+    },
+    "acclaimedmusic.net": {
+      "name": "Acclaimed Music",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "actualidad-rt.com": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "adfontesmedia.com": {
+      "name": "Ad Fontes Media",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "adl.org": {
+      "name": "Anti-Defamation League",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "antisemitism": "no consensus",
+        "Israel/Palestine conflict": "generally unreliable"
+      }
+    },
+    "afp.com": {
+      "name": "Agence France-Presse",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "alarabiya.net": {
+      "name": "Al Arabiya",
+      "status": "no consensus",
+      "score": 55
+    },
+    "alexa.com": {
+      "name": "Alexa Internet",
+      "status": "no consensus",
+      "score": 55
+    },
+    "aljazeera.com": {
+      "name": "Al Jazeera",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "aljazeera.net": {
+      "name": "Al Jazeera",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "allgame.com": {
+      "name": "RhythmOne",
+      "status": "no consensus",
+      "score": 55
+    },
+    "allmovie.com": {
+      "name": "AllMovie",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "allmusic.com": {
+      "name": "RhythmOne",
+      "status": "no consensus",
+      "score": 55
+    },
+    "allsides.com": {
+      "name": "AllSides",
+      "status": "no consensus",
+      "score": 55
+    },
+    "almanar.com.lb": {
+      "name": "Al-Manar",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "controversial topics": "generally unreliable"
+      }
+    },
+    "almayadeen.net": {
+      "name": "Al Mayadeen",
+      "status": "deprecated",
+      "score": 10
+    },
+    "almayadeen.tv": {
+      "name": "Al Mayadeen",
+      "status": "deprecated",
+      "score": 10
+    },
+    "alternet.org": {
+      "name": "AlterNet",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.ca": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.cn": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.co.jp": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.co.uk": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com.au": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com.br": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com.mx": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com.sg": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.com.tr": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.de": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.es": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.fr": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.in": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.it": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amazon.nl": {
+      "name": "Amazon",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "amnesty.org": {
+      "name": "Amnesty International",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ancestry.com": {
+      "name": "Ancestry.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "aninews.in": {
+      "name": "Asian News International",
+      "status": "no consensus",
+      "score": 55
+    },
+    "anna-news.info": {
+      "name": "ANNA News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "anphoblacht.com": {
+      "name": "An Phoblacht",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "answers.com": {
+      "name": "Answers.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "antiwar.com": {
+      "name": "Antiwar.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "antiwar.org": {
+      "name": "Antiwar.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "antwerpen-indymedia.be": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "aon.com": {
+      "name": "Aon",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ap.org": {
+      "name": "Associated Press",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "apnews.com": {
+      "name": "Associated Press",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "arabnews.com": {
+      "name": "Arab News",
+      "status": "no consensus",
+      "score": 55
+    },
+    "armeniasputnik.am": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "armyrecognition.com": {
+      "name": "Army Recognition",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "arstechnica.co.uk": {
+      "name": "Ars Technica",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "arstechnica.com": {
+      "name": "Ars Technica",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "arxiv.org": {
+      "name": "Preprints",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "askmen.com": {
+      "name": "AskMen",
+      "status": "no consensus",
+      "score": 55
+    },
+    "askubuntu.com": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "aspi.org.au": {
+      "name": "Asian News International",
+      "status": "no consensus",
+      "score": 55
+    },
+    "astronautix.com": {
+      "name": "Encyclopedia Astronautica",
+      "status": "no consensus",
+      "score": 55
+    },
+    "avclub.com": {
+      "name": "The A.V. Club",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "avn.com": {
+      "name": "AVN",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "axios.com": {
+      "name": "Axios",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "b.baidu.com": {
+      "name": "Baidu Baike",
+      "status": "deprecated",
+      "score": 10
+    },
+    "baike.baidu.com": {
+      "name": "Baidu Baike",
+      "status": "deprecated",
+      "score": 10
+    },
+    "baike.baidu.hk": {
+      "name": "Baidu Baike",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ballotpedia.org": {
+      "name": "Ballotpedia",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "banned.video": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "bariweiss.substack.com": {
+      "name": "The Free Press",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "Bari Weiss": "no consensus"
+      }
+    },
+    "bbc.co.uk": {
+      "name": "BBC",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "bbc.com": {
+      "name": "BBC",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "behindthevoiceactors.com": {
+      "name": "Behind the Voice Actors",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "bellingcat.com": {
+      "name": "Bellingcat",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "benzinga.com": {
+      "name": "Benzinga",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "bestgore.com": {
+      "name": "Best Gore",
+      "status": "deprecated",
+      "score": 10
+    },
+    "biggovernment.com": {
+      "name": "Breitbart News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "bigmuddyimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "bild.de": {
+      "name": "Bild",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "biorxiv.org": {
+      "name": "Preprints",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "bitterwinter.org": {
+      "name": "CESNUR",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "blogspot.com": {
+      "name": "Blogger",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "bloomberg.com": {
+      "name": "Bloomberg",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "boingboing.net": {
+      "name": "Boing Boing",
+      "status": "no consensus",
+      "score": 55
+    },
+    "breitbart.com": {
+      "name": "Breitbart News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "britannica.com": {
+      "name": "Encyclopædia Britannica",
+      "status": "no consensus",
+      "score": 55
+    },
+    "broadwayworld.com": {
+      "name": "BroadwayWorld",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "burkespeerage.com": {
+      "name": "Burke's Peerage",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "businessinsider.com": {
+      "name": "Business Insider",
+      "status": "no consensus",
+      "score": 55
+    },
+    "businessweek.com": {
+      "name": "Bloomberg",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "bustle.com": {
+      "name": "Bustle",
+      "status": "no consensus",
+      "score": 55
+    },
+    "buzzfeed.com": {
+      "name": "BuzzFeed",
+      "status": "no consensus",
+      "score": 55
+    },
+    "buzzfeednews.com": {
+      "name": "BuzzFeed News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "catalyst-journal.com": {
+      "name": "Jacobin",
+      "status": "no consensus",
+      "score": 55
+    },
+    "catholic-hierarchy.org": {
+      "name": "Catholic-Hierarchy.org",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cato.org": {
+      "name": "Cato Institute",
+      "status": "no consensus",
+      "score": 55
+    },
+    "cbn.com": {
+      "name": "Christian Broadcasting Network",
+      "status": "no consensus",
+      "score": 55
+    },
+    "celebritynetworth.com": {
+      "name": "CelebrityNetWorth",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cepr.net": {
+      "name": "Center for Economic and Policy Research",
+      "status": "no consensus",
+      "score": 55
+    },
+    "cesnur.net": {
+      "name": "CESNUR",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cesnur.org": {
+      "name": "CESNUR",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cgtn.com": {
+      "name": "China Global Television Network",
+      "status": "deprecated",
+      "score": 10
+    },
+    "change.org": {
+      "name": "Change.org",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "channelnewsasia.com": {
+      "name": "CNA",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "checkyourfact.com": {
+      "name": "Check Your Fact",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "chinadaily.com.cn": {
+      "name": "China Daily",
+      "status": "no consensus",
+      "score": 55
+    },
+    "chinadailyasia.com": {
+      "name": "China Daily",
+      "status": "no consensus",
+      "score": 55
+    },
+    "chinadailyhk.com": {
+      "name": "China Daily",
+      "status": "no consensus",
+      "score": 55
+    },
+    "cinemos.com": {
+      "name": "Rate Your Music",
+      "status": "deprecated",
+      "score": 10
+    },
+    "climatefeedback.org": {
+      "name": "Climate Feedback",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "cnet.com": {
+      "name": "CNET",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "pre-October 2020": "generally reliable",
+        "October 2020–October 2022": "no consensus",
+        "November 2022–present": "generally unreliable"
+      }
+    },
+    "cnn.com": {
+      "name": "CNN",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "cnsnews.com": {
+      "name": "Media Research Center",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "codastory.com": {
+      "name": "Coda Media",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "coindesk.com": {
+      "name": "CoinDesk",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "commonsensemedia.org": {
+      "name": "Common Sense Media",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "company-histories.com": {
+      "name": "Advameg",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "conservativereview.com": {
+      "name": "Blaze Media",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "consortiumnews.com": {
+      "name": "Consortium News",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "correodelorinoco.gob.ve": {
+      "name": "Correo del Orinoco",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cosmopolitan.com": {
+      "name": "Cosmopolitan",
+      "status": "no consensus",
+      "score": 55
+    },
+    "council.rollingstone.com": {
+      "name": "Rolling Stone",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "Culture Council": "generally unreliable"
+      }
+    },
+    "counterpunch.com": {
+      "name": "CounterPunch",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "counterpunch.org": {
+      "name": "CounterPunch",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "cracked.com": {
+      "name": "Cracked.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "crunchbase.com": {
+      "name": "Crunchbase",
+      "status": "deprecated",
+      "score": 10
+    },
+    "csmonitor.com": {
+      "name": "The Christian Science Monitor",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "dailycaller.com": {
+      "name": "The Daily Caller",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailycallernewsfoundation.org": {
+      "name": "The Daily Caller",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailydot.com": {
+      "name": "The Daily Dot",
+      "status": "no consensus",
+      "score": 55
+    },
+    "dailykos.com": {
+      "name": "Daily Kos",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "dailym.ai": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailymail.co.uk": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailymail.com": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailymail.com.au": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailysabah.com": {
+      "name": "Daily_Sabah",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "dailystar.co.uk": {
+      "name": "Daily Star",
+      "status": "deprecated",
+      "score": 10
+    },
+    "dailywire.com": {
+      "name": "The Daily Wire",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "deadline.com": {
+      "name": "Deadline Hollywood",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "deadlinehollywooddaily.com": {
+      "name": "Deadline Hollywood",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "debretts.com": {
+      "name": "Debrett's",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "decider.com": {
+      "name": "New York Post Entertainment",
+      "status": "no consensus",
+      "score": 55
+    },
+    "democracynow.org": {
+      "name": "Democracy Now!",
+      "status": "no consensus",
+      "score": 55
+    },
+    "denofgeek.com": {
+      "name": "Den of Geek",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "deseret.com": {
+      "name": "Deseret News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "deseretnews.com": {
+      "name": "Deseret News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "destructoid.com": {
+      "name": "Destructoid",
+      "status": "no consensus",
+      "score": 55
+    },
+    "deviantart.com": {
+      "name": "DeviantArt",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "dexerto.com": {
+      "name": "Dexerto",
+      "status": "no consensus",
+      "score": 55
+    },
+    "dexerto.es": {
+      "name": "Dexerto",
+      "status": "no consensus",
+      "score": 55
+    },
+    "dexerto.fr": {
+      "name": "Dexerto",
+      "status": "no consensus",
+      "score": 55
+    },
+    "digitalspy.co.uk": {
+      "name": "Digital Spy",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "digitalspy.com": {
+      "name": "Digital Spy",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "digitaltrends.com": {
+      "name": "Digital Trends",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "discogs.com": {
+      "name": "Discogs",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "distractify.com": {
+      "name": "Distractify",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "dorchesterreview.ca": {
+      "name": "The Dorchester Review",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "dreamteamfc.com": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "eadaily.com": {
+      "name": "EurAsia Daily",
+      "status": "deprecated",
+      "score": 10
+    },
+    "economist.com": {
+      "name": "The Economist",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "electronicintifada.net": {
+      "name": "The Electronic Intifada",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "encyclopedia.com": {
+      "name": "Encyclopedia.com",
+      "status": "no consensus",
+      "score": 55
+    },
+    "engadget.com": {
+      "name": "Engadget",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "entrepreneur.com": {
+      "name": "Entrepreneur",
+      "status": "no consensus",
+      "score": 55
+    },
+    "epoch-archive.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epoch.org.il": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes-romania.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.co.il": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.co.kr": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.cz": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.de": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.fr": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.it": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.ru": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "epochtimes.se": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ethnicelebs.com": {
+      "name": "Ethnicity of Celebs",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "etindonesia.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "eurasiantimes.com": {
+      "name": "The EurAsian Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "eurogamer.cz": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.de": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.es": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.net": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.nl": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.pl": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "eurogamer.pt": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "euromedmonitor.org": {
+      "name": "Euro-Med",
+      "status": "no consensus",
+      "score": 55
+    },
+    "ew.com": {
+      "name": "Entertainment Weekly",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "examiner.com": {
+      "name": "Examiner.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "express.co.uk": {
+      "name": "Daily Express",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "facebook.com": {
+      "name": "Facebook",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "fair.org": {
+      "name": "Fairness and Accuracy in Reporting",
+      "status": "no consensus",
+      "score": 55
+    },
+    "familysearch.org": {
+      "name": "FamilySearch",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "famousbirthdays.com": {
+      "name": "Famous Birthdays",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "fandom.com": {
+      "name": "Fandom",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "faroutmagazine.co.uk": {
+      "name": "Far Out",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "filmaffinity.com": {
+      "name": "FilmAffinity",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "findagrave.com": {
+      "name": "Find a Grave",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "findmypast.co.uk": {
+      "name": "Findmypast",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "findmypast.com": {
+      "name": "Findmypast",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "flickr.com": {
+      "name": "Flickr",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "forbes.com": {
+      "name": "Forbes",
+      "status": "no consensus",
+      "score": 55
+    },
+    "fotw.info": {
+      "name": "Flags of the World",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "foxbusiness.com": {
+      "name": "Fox News",
+      "status": "no consensus",
+      "score": 55
+    },
+    "foxnews.com": {
+      "name": "Fox News",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "politics and science": "generally unreliable",
+        "talk shows": "generally unreliable"
+      }
+    },
+    "freebeacon.com": {
+      "name": "The Washington Free Beacon 2012-2018",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "frontpagemag.com": {
+      "name": "FrontPage Magazine",
+      "status": "deprecated",
+      "score": 10
+    },
+    "frontpagemagazine.com": {
+      "name": "FrontPage Magazine",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ft.com": {
+      "name": "Financial Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "fundinguniverse.com": {
+      "name": "Advameg",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gamasutra.com": {
+      "name": "Game Developer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gamedeveloper.com": {
+      "name": "Game Developer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gameinformer.com": {
+      "name": "Game Informer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gamepedia.com": {
+      "name": "Fandom",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gamerankings.com": {
+      "name": "Metacritic",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gamespot.co.uk": {
+      "name": "GameSpot",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gamespot.com": {
+      "name": "GameSpot",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gawker.com": {
+      "name": "Gawker",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gbnews.com": {
+      "name": "GB News",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gbnews.uk": {
+      "name": "GB News",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "genealogy.eu": {
+      "name": "Genealogy.eu",
+      "status": "deprecated",
+      "score": 10
+    },
+    "genealogy.euweb.cz": {
+      "name": "Genealogy.eu",
+      "status": "deprecated",
+      "score": 10
+    },
+    "geni.com": {
+      "name": "Geni.com",
+      "status": "deprecated",
+      "score": 10
+    },
+    "genius.com": {
+      "name": "Genius",
+      "status": "no consensus",
+      "score": 55
+    },
+    "geonames.nga.mil": {
+      "name": "gns-class",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "geonames.usgs.gov": {
+      "name": "gnis-class",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gizmodo.com": {
+      "name": "Gizmodo",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "glaad.org": {
+      "name": "GLAAD",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "glitchwave.com": {
+      "name": "Rate Your Music",
+      "status": "deprecated",
+      "score": 10
+    },
+    "globalreligiousfutures.org": {
+      "name": "Association of Religion Data Archives",
+      "status": "no consensus",
+      "score": 55
+    },
+    "globalresearch.ca": {
+      "name": "Centre for Research on Globalization",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "globalresearch.org": {
+      "name": "Centre for Research on Globalization",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "globalsecurity.org": {
+      "name": "GlobalSecurity.org",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "globaltimes.cn": {
+      "name": "Global Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "gofundme.com": {
+      "name": "GoFundMe",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "goodreads.com": {
+      "name": "Goodreads",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "gordonconwell.edu": {
+      "name": "Association of Religion Data Archives",
+      "status": "no consensus",
+      "score": 55
+    },
+    "gq-magazine.co.uk": {
+      "name": "GQ",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "gq.com": {
+      "name": "GQ",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "grubstreet.com": {
+      "name": "New York",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "guardian.co.uk": {
+      "name": "The Guardian",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "guinnessworldrecords.com": {
+      "name": "Guinness World Records",
+      "status": "no consensus",
+      "score": 55
+    },
+    "haaretz.co.il": {
+      "name": "Haaretz",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "haaretz.com": {
+      "name": "Haaretz",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "hansard.millbanksystems.com": {
+      "name": "Hansard",
+      "status": "no consensus",
+      "score": 55
+    },
+    "hansard.parliament.uk": {
+      "name": "Hansard",
+      "status": "no consensus",
+      "score": 55
+    },
+    "hardcoregaming101.net": {
+      "name": "Hardcore Gaming 101",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "healthline.com": {
+      "name": "Healthline",
+      "status": "deprecated",
+      "score": 10
+    },
+    "heatst.com": {
+      "name": "Heat Street",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "heavy.com": {
+      "name": "Heavy.com",
+      "status": "no consensus",
+      "score": 55
+    },
+    "heritage.org": {
+      "name": "The Heritage Foundation",
+      "status": "deprecated",
+      "score": 10
+    },
+    "hispantv.com": {
+      "name": "HispanTV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "hispantv.ir": {
+      "name": "HispanTV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "history.com": {
+      "name": "History",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "hk.appledaily.com": {
+      "name": "Apple Daily",
+      "status": "no consensus",
+      "score": 55
+    },
+    "hollywoodreporter.com": {
+      "name": "The Hollywood Reporter",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "hopenothate.org.uk": {
+      "name": "Hope not Hate",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "huanqiu.com": {
+      "name": "Global Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "huffingtonpost.ca": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.co.uk": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.com": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.com.au": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.com.mx": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.de": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.es": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.fr": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.gr": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.in": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.it": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.jp": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffingtonpost.kr": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffpost.com": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffpostbrasil.com": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "huffpostmaghreb.com": {
+      "name": "HuffPost",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "no consensus"
+      }
+    },
+    "humanevents.com": {
+      "name": "Human Events",
+      "status": "no consensus",
+      "score": 55
+    },
+    "ibtimes.co.in": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ibtimes.co.uk": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ibtimes.com": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ibtimes.com.au": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ibtimes.com.cn": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ibtimes.sg": {
+      "name": "International Business Times",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "idolator.com": {
+      "name": "Idolator",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ifcncodeofprinciples.poynter.org": {
+      "name": "International Fact-Checking Network",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ign.com": {
+      "name": "IGN",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ijr.com": {
+      "name": "Independent Journal Review",
+      "status": "no consensus",
+      "score": 55
+    },
+    "imc-africa.mayfirst.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "imdb.com": {
+      "name": "IMDb",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "inaturalist.org": {
+      "name": "iNaturalist",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "independent.co.uk": {
+      "name": "The Independent",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "indianexpress.com": {
+      "name": "The Indian Express",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "indiegogo.com": {
+      "name": "Indiegogo",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indybay.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.ie": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.nl": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.no": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.org.uk": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymedia.us": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "indymediapr.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "infowars.com": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "infowars.net": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "infowars.tv": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "inquisitr.com": {
+      "name": "Inquisitr",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "insider.com": {
+      "name": "Business Insider",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "culture": "generally reliable"
+      }
+    },
+    "instagram.com": {
+      "name": "Instagram",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "investopedia.com": {
+      "name": "Investopedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ipscuba.net": {
+      "name": "Inter Press Service",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ipsnews.net": {
+      "name": "Inter Press Service",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ipsnoticias.net": {
+      "name": "Inter Press Service",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "iranicaonline.org": {
+      "name": "Encyclopædia Iranica",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "islamqa.info": {
+      "name": "IslamQA.info",
+      "status": "no consensus",
+      "score": 55
+    },
+    "jacobinmag.com": {
+      "name": "Jacobin",
+      "status": "no consensus",
+      "score": 55
+    },
+    "jamanetwork.com": {
+      "name": "JAMA",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "jewishvirtuallibrary.org": {
+      "name": "Jewish Virtual Library",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "jezebel.com": {
+      "name": "Jezebel",
+      "status": "no consensus",
+      "score": 55
+    },
+    "jihadwatch.org": {
+      "name": "Jihad Watch",
+      "status": "deprecated",
+      "score": 10
+    },
+    "joshuaproject.net": {
+      "name": "Joshua Project",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "journal-neo.org": {
+      "name": "New Eastern Outlook",
+      "status": "deprecated",
+      "score": 10
+    },
+    "journalism.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "journalofscientificexploration.org": {
+      "name": "Journal of Scientific Exploration",
+      "status": "deprecated",
+      "score": 10
+    },
+    "jpost.com": {
+      "name": "The Jerusalem Post",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "jrank.org": {
+      "name": "JRank",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "kickstarter.com": {
+      "name": "Kickstarter",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "kirkusreviews.com": {
+      "name": "Kirkus Reviews",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "knowyourmeme.com": {
+      "name": "Know Your Meme",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "kommersant.com": {
+      "name": "Kommersant",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "kommersant.ru": {
+      "name": "Kommersant",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "kommersant.uk": {
+      "name": "Kommersant",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ladbible.com": {
+      "name": "LADbible",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "landtransportguru.net": {
+      "name": "Land Transport Guru",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "lapatilla.com": {
+      "name": "La Patilla",
+      "status": "no consensus",
+      "score": 55
+    },
+    "last.fm": {
+      "name": "Last.fm",
+      "status": "deprecated",
+      "score": 10
+    },
+    "latamnews.lat": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "latimes.com": {
+      "name": "Los Angeles Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "lenta.ru": {
+      "name": "Lenta.ru",
+      "status": "deprecated",
+      "score": 10
+    },
+    "lifesite.net": {
+      "name": "LifeSiteNews",
+      "status": "deprecated",
+      "score": 10
+    },
+    "lifesitenews.com": {
+      "name": "LifeSiteNews",
+      "status": "deprecated",
+      "score": 10
+    },
+    "lifewire.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "linkedin.com": {
+      "name": "LinkedIn",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "lionheartv.net": {
+      "name": "LionhearTV",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "livejournal.com": {
+      "name": "LiveJournal",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "liveleak.com": {
+      "name": "LiveLeak",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "lulu.com": {
+      "name": "Lulu.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "lwn.net": {
+      "name": "LWN.net",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "mailonline.pressreader.com": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mailonsunday.co.uk": {
+      "name": "The Mail on Sunday",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mailonsunday.com": {
+      "name": "The Mail on Sunday",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mailplus.co.uk": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "maps.google.com": {
+      "name": "Google Maps",
+      "status": "no consensus",
+      "score": 55
+    },
+    "marquiswhoswho.com": {
+      "name": "Marquis Who's Who",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "martinoticias.com": {
+      "name": "Office of Cuba Broadcasting",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mashable.com": {
+      "name": "Mashable",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "sponsored content": "generally unreliable"
+      }
+    },
+    "mathoverflow.net": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mdpi.com": {
+      "name": "MDPI",
+      "status": "no consensus",
+      "score": 55
+    },
+    "meaww.com": {
+      "name": "MEAWW",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mediabiasfactcheck.com": {
+      "name": "Media Bias/Fact Check",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mediaite.com": {
+      "name": "Mediaite",
+      "status": "no consensus",
+      "score": 55
+    },
+    "mediamatters.org": {
+      "name": "Media Matters for America",
+      "status": "no consensus",
+      "score": 55
+    },
+    "medium.com": {
+      "name": "Medium",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "medrxiv.org": {
+      "name": "Preprints",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "meduza.io": {
+      "name": "Meduza",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "memri.org": {
+      "name": "Middle East Media Research Institute",
+      "status": "no consensus",
+      "score": 55
+    },
+    "memritv.org": {
+      "name": "Middle East Media Research Institute",
+      "status": "no consensus",
+      "score": 55
+    },
+    "metacritic.com": {
+      "name": "Metacritic",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "metal-archives.com": {
+      "name": "Encyclopaedia Metallum",
+      "status": "deprecated",
+      "score": 10
+    },
+    "metal-experience.com": {
+      "name": "metal-experience",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "metalsucks.net": {
+      "name": "MetalSucks",
+      "status": "no consensus",
+      "score": 55
+    },
+    "metro.co.uk": {
+      "name": "Metro",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "soap operas": "generally reliable"
+      }
+    },
+    "metro.news": {
+      "name": "Metro",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "soap operas": "generally reliable"
+      }
+    },
+    "mg.co.za": {
+      "name": "Mail & Guardian",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "michiganimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "middleeastmonitor.com": {
+      "name": "Middle East Monitor",
+      "status": "no consensus",
+      "score": 55
+    },
+    "midiaindependente.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mintpressnews.cn": {
+      "name": "MintPress News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mintpressnews.com": {
+      "name": "MintPress News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mintpressnews.es": {
+      "name": "MintPress News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mintpressnews.ru": {
+      "name": "MintPress News",
+      "status": "deprecated",
+      "score": 10
+    },
+    "mirror.co.uk": {
+      "name": "Daily Mirror",
+      "status": "no consensus",
+      "score": 55
+    },
+    "monde-diplomatique.fr": {
+      "name": "Le Monde diplomatique",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "mondediplo.com": {
+      "name": "Le Monde diplomatique",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "mondialisation.ca": {
+      "name": "Centre for Research on Globalization",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mondoweiss.net": {
+      "name": "Mondoweiss",
+      "status": "no consensus",
+      "score": 55
+    },
+    "morningstaronline.co.uk": {
+      "name": "Morning Star",
+      "status": "no consensus",
+      "score": 55
+    },
+    "motherjones.com": {
+      "name": "Mother Jones",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "mrc.org": {
+      "name": "Media Research Center",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "mrctv.org": {
+      "name": "Media Research Center",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "msnbc.com": {
+      "name": "MS NOW",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "mylife.com": {
+      "name": "MyLife",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "nationalenquirer.com": {
+      "name": "National Enquirer",
+      "status": "deprecated",
+      "score": 10
+    },
+    "nationalfile.com": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "nationalgeographic.com": {
+      "name": "National Geographic",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nationalpost.com": {
+      "name": "National Post",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nationalreview.com": {
+      "name": "National Review",
+      "status": "no consensus",
+      "score": 55
+    },
+    "naturalnews.com": {
+      "name": "Natural News",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "navyrecognition.com": {
+      "name": "Army Recognition",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "nbcnews.com": {
+      "name": "NBC News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "newrepublic.com": {
+      "name": "The New Republic",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "news-front.info": {
+      "name": "NewsFront",
+      "status": "deprecated",
+      "score": 10
+    },
+    "news-front.su": {
+      "name": "NewsFront",
+      "status": "deprecated",
+      "score": 10
+    },
+    "news.cn": {
+      "name": "Xinhua News Agency",
+      "status": "no consensus",
+      "score": 55
+    },
+    "news.sky.com": {
+      "name": "Sky News UK",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "news.yahoo.com": {
+      "name": "Yahoo News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "newsblaze.com": {
+      "name": "NewsBlaze",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsblaze.com.au": {
+      "name": "NewsBlaze",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsbreak.com": {
+      "name": "NewsBreak",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsbusters.org": {
+      "name": "Media Research Center",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "newslaundry.com": {
+      "name": "Newslaundry",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "newsmax.com": {
+      "name": "Newsmax",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsmaxtv.com": {
+      "name": "Newsmax",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsnationnow.com": {
+      "name": "NewsNation",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "newsoftheworld.co.uk": {
+      "name": "News of the World",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsoftheworld.com": {
+      "name": "News of the World",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newstarget.com": {
+      "name": "Natural News",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "newswars.com": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "newsweek.com": {
+      "name": "Newsweek",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "pre–2013": "generally reliable",
+        "2013–present": "no consensus"
+      }
+    },
+    "newyorker.com": {
+      "name": "The New Yorker",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "ngo-monitor.org": {
+      "name": "NGO Monitor",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "nme.com": {
+      "name": "NME",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nndb.com": {
+      "name": "NNDB",
+      "status": "deprecated",
+      "score": 10
+    },
+    "npr.org": {
+      "name": "NPR",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nspirement.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ntd.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ntdtv.ca": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ntdtv.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ntdtv.com.tw": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "nydailynews.com": {
+      "name": "New York Daily News",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nymag.com": {
+      "name": "New York",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nypost.com": {
+      "name": "New York Post",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "nytimes.com": {
+      "name": "The New York Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "nzherald.co.nz": {
+      "name": "The New Zealand Herald",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "oann.com": {
+      "name": "One America News Network",
+      "status": "deprecated",
+      "score": 10
+    },
+    "occupydemocrats.com": {
+      "name": "Occupy Democrats",
+      "status": "deprecated",
+      "score": 10
+    },
+    "okeefemediagroup.com": {
+      "name": "Project Veritas",
+      "status": "deprecated",
+      "score": 10
+    },
+    "oko.press": {
+      "name": "OKO.press",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "opindia.com": {
+      "name": "OpIndia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "opindia.in": {
+      "name": "OpIndia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "order-order.com": {
+      "name": "Guido Fawkes",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ourcampaigns.com": {
+      "name": "Our Campaigns",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "page3.com": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "pagesix.com": {
+      "name": "New York Post",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "panampost.com": {
+      "name": "PanAm Post",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "parliament.uk": {
+      "name": "Hansard",
+      "status": "no consensus",
+      "score": 55
+    },
+    "patheos.com": {
+      "name": "Patheos",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "pbs.org": {
+      "name": "Public Broadcasting Service",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "people-press.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "people.com": {
+      "name": "People",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewforum.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewglobal.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewhispanic.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewinternet.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewresearch.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pewsocialtrends.org": {
+      "name": "Pew Research Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "phillyimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "pinknews.co.uk": {
+      "name": "PinkNews",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "pinkvilla.com": {
+      "name": "Pinkvilla",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "planespotters.net": {
+      "name": "Planespotters",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "playboy.com": {
+      "name": "Playboy",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "politico.com": {
+      "name": "Politico",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "politifact.com": {
+      "name": "PolitiFact",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "polygon.com": {
+      "name": "Polygon",
+      "status": "marginally reliable",
+      "score": 55,
+      "topics": {
+        "pre–May 2025": "generally reliable"
+      }
+    },
+    "popularmechanics.com": {
+      "name": "Popular Mechanics",
+      "status": "no consensus",
+      "score": 55
+    },
+    "presstv.co.uk": {
+      "name": "Press TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "presstv.com": {
+      "name": "Press TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "presstv.ir": {
+      "name": "Press TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "presstv.tv": {
+      "name": "Press TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "pride.com": {
+      "name": "Pride.com",
+      "status": "no consensus",
+      "score": 55
+    },
+    "prisonplanet.com": {
+      "name": "Infowars",
+      "status": "deprecated",
+      "score": 10
+    },
+    "prnewswire.co.uk": {
+      "name": "PR Newswire",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "prnewswire.com": {
+      "name": "PR Newswire",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "projectveritas.com": {
+      "name": "Project Veritas",
+      "status": "deprecated",
+      "score": 10
+    },
+    "propublica.org": {
+      "name": "ProPublica",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "quackwatch.org": {
+      "name": "Quackwatch",
+      "status": "no consensus",
+      "score": 55
+    },
+    "quadrant.org.au": {
+      "name": "Quadrant",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "quillette.com": {
+      "name": "Quillette",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "quora.com": {
+      "name": "Quora",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "radiosputnik.ria.ru": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "rapgenius.com": {
+      "name": "Genius",
+      "status": "no consensus",
+      "score": 55
+    },
+    "rappler.com": {
+      "name": "Rappler",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "rateyourmusic.com": {
+      "name": "Rate Your Music",
+      "status": "deprecated",
+      "score": 10
+    },
+    "rawstory.com": {
+      "name": "Raw Story",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "realclearinvestigations.com": {
+      "name": "RealClearPolitics",
+      "status": "no consensus",
+      "score": 55
+    },
+    "realclearpolitics.com": {
+      "name": "RealClearPolitics",
+      "status": "no consensus",
+      "score": 55
+    },
+    "reason.com": {
+      "name": "Reason",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "reddit.com": {
+      "name": "Reddit",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "redfish.media": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "redstate.com": {
+      "name": "RedState",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "refinery29.com": {
+      "name": "Vice Media",
+      "status": "no consensus",
+      "score": 55
+    },
+    "republicbharat.com": {
+      "name": "Republic TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "republicworld.com": {
+      "name": "Republic TV",
+      "status": "deprecated",
+      "score": 10
+    },
+    "researchgate.net": {
+      "name": "Academic repositories",
+      "status": "no consensus",
+      "score": 55
+    },
+    "reunion.com": {
+      "name": "MyLife",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "reuters.com": {
+      "name": "Reuters",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "rfa.org": {
+      "name": "Radio Free Asia",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "rferl.org": {
+      "name": "Radio Free Europe/Radio Liberty",
+      "status": "no consensus",
+      "score": 55
+    },
+    "rian.com.ua": {
+      "name": "RIA Novosti",
+      "status": "no consensus",
+      "score": 55
+    },
+    "rian.ru": {
+      "name": "RIA Novosti",
+      "status": "no consensus",
+      "score": 55
+    },
+    "rogueimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "rollingstone.com": {
+      "name": "Rolling Stone",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "rottentomatoes.com": {
+      "name": "Rotten Tomatoes",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "royalcentral.co.uk": {
+      "name": "Royal Central",
+      "status": "deprecated",
+      "score": 10
+    },
+    "rt.com": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "rt.rs": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "ruptly.tv": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "russiatoday.com": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "russiatoday.ru": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "salon.com": {
+      "name": "Salon",
+      "status": "no consensus",
+      "score": 55
+    },
+    "sarabic.ae": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sciencebasedmedicine.org": {
+      "name": "Science-Based Medicine",
+      "status": "no consensus",
+      "score": 55
+    },
+    "scienceblogs.com": {
+      "name": "ScienceBlogs",
+      "status": "no consensus",
+      "score": 55
+    },
+    "scientificamerican.com": {
+      "name": "Scientific American",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "scientificexploration.org": {
+      "name": "Journal of Scientific Exploration",
+      "status": "deprecated",
+      "score": 10
+    },
+    "scmp.com": {
+      "name": "SCMP",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "scotusblog.com": {
+      "name": "SCOTUSblog",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "screenrant.com": {
+      "name": "Screen Rant",
+      "status": "no consensus",
+      "score": 55
+    },
+    "scribd.com": {
+      "name": "Scribd",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "searchlightmagazine.com": {
+      "name": "Hope not Hate",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "secretchina.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "serverfault.com": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "sherdog.com": {
+      "name": "Sherdog",
+      "status": "no consensus",
+      "score": 55
+    },
+    "si.com": {
+      "name": "Sports Illustrated",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "pre-June 2019": "generally reliable",
+        "June 2019–present": "no consensus"
+      }
+    },
+    "simpleflying.com": {
+      "name": "Simple Flying",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sixthtone.com": {
+      "name": "Sixth Tone",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "politics": "generally unreliable"
+      }
+    },
+    "skepdic.com": {
+      "name": "The Skeptic's Dictionary",
+      "status": "no consensus",
+      "score": 55
+    },
+    "skepticalinquirer.org": {
+      "name": "Skeptical Inquirer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "skwawkbox.org": {
+      "name": "The Skwawkbox",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "skynews.com.au": {
+      "name": "Sky News Australia",
+      "status": "no consensus",
+      "score": 55
+    },
+    "smh.com.au": {
+      "name": "The Sydney Morning Herald",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "snopes.com": {
+      "name": "Snopes",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "socialblade.com": {
+      "name": "Social Blade",
+      "status": "no consensus",
+      "score": 55
+    },
+    "sonemic.com": {
+      "name": "Rate Your Music",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sourcewatch.org": {
+      "name": "SourceWatch",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "southfront.org": {
+      "name": "SouthFront",
+      "status": "deprecated",
+      "score": 10
+    },
+    "southfront.press": {
+      "name": "SouthFront",
+      "status": "deprecated",
+      "score": 10
+    },
+    "space.com": {
+      "name": "Space.com",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "sparknotes.com": {
+      "name": "SparkNotes",
+      "status": "no consensus",
+      "score": 55
+    },
+    "spectator.co.uk": {
+      "name": "The Spectator",
+      "status": "no consensus",
+      "score": 55
+    },
+    "spectator.us": {
+      "name": "The Spectator",
+      "status": "no consensus",
+      "score": 55
+    },
+    "spiegel.de": {
+      "name": "Der Spiegel",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "spirit-of-metal.com": {
+      "name": "Spirit of Metal",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "splcenter.org": {
+      "name": "Southern Poverty Law Center",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "sportskeeda.com": {
+      "name": "Sportskeeda",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "sputnik-abkhazia.info": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-abkhazia.ru": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-georgia.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-georgia.ru": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-ossetia.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-ossetia.ru": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik-tj.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik.az": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik.by": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik.kg": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik.kz": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnik.md": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnikglobe.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnikmediabank.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews-uz.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.africa": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.cn": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.gr": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.in": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.lat": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.lt": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.ru": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknews.uz": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputniknewslv.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "sputnikportal.rs": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "stackexchange.com": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "stackoverflow.com": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "standard.co.uk": {
+      "name": "Evening Standard",
+      "status": "no consensus",
+      "score": 55
+    },
+    "starsunfolded.com": {
+      "name": "starsunfolded.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "statista.com": {
+      "name": "Statista",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "straitstimes.com": {
+      "name": "The Straits Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "sunnation.co.uk": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "superuser.com": {
+      "name": "Stack Exchange",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "swarajyamag.com": {
+      "name": "Swarajya",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "swentr.site": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "takimag.com": {
+      "name": "Taki's Magazine",
+      "status": "deprecated",
+      "score": 10
+    },
+    "tasnimnews.com": {
+      "name": "Tasnim News Agency",
+      "status": "deprecated",
+      "score": 10
+    },
+    "tasnimnews.ir": {
+      "name": "Tasnim News Agency",
+      "status": "deprecated",
+      "score": 10
+    },
+    "tass.com": {
+      "name": "TASS",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "tass.ru": {
+      "name": "TASS",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "techcrunch.com": {
+      "name": "TechCrunch",
+      "status": "no consensus",
+      "score": 55
+    },
+    "ted.com": {
+      "name": "TED",
+      "status": "no consensus",
+      "score": 55
+    },
+    "telegraph.co.uk": {
+      "name": "The Daily Telegraph",
+      "status": "generally reliable",
+      "score": 80,
+      "topics": {
+        "trans issues": "no consensus"
+      }
+    },
+    "telesurenglish.net": {
+      "name": "Telesur",
+      "status": "deprecated",
+      "score": 10
+    },
+    "telesurtv.net": {
+      "name": "Telesur",
+      "status": "deprecated",
+      "score": 10
+    },
+    "the-sun.com": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "theage.com.au": {
+      "name": "The Age",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theamericanconservative.com": {
+      "name": "The American Conservative",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thearda.com": {
+      "name": "Association of Religion Data Archives",
+      "status": "no consensus",
+      "score": 55
+    },
+    "theatlantic.com": {
+      "name": "The Atlantic",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theaustralian.com.au": {
+      "name": "The Australian",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thebalance.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "theblaze.com": {
+      "name": "Blaze Media",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "theconversation.com": {
+      "name": "The Conversation",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thecradle.co": {
+      "name": "The Cradle",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thecut.com": {
+      "name": "New York",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thedailybeast.com": {
+      "name": "The Daily Beast",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thedebrief.org": {
+      "name": "The Debrief",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thediplomat.com": {
+      "name": "The Diplomat",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theepochtimes.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thefederalist.com": {
+      "name": "The Federalist",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "thefp.com": {
+      "name": "The Free Press",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "Bari Weiss": "no consensus"
+      }
+    },
+    "thegatewaypundit.com": {
+      "name": "The Gateway Pundit",
+      "status": "deprecated",
+      "score": 10
+    },
+    "theglobeandmail.com": {
+      "name": "The Globe and Mail",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thegrayzone.com": {
+      "name": "The Grayzone",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thegreenpapers.com": {
+      "name": "The Green Papers",
+      "status": "no consensus",
+      "score": 55
+    },
+    "theguardian.co.uk": {
+      "name": "The Guardian",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theguardian.com": {
+      "name": "The Guardian",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thehill.com": {
+      "name": "The Hill",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thehindu.com": {
+      "name": "The Hindu",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theintercept.com": {
+      "name": "The Intercept",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thejc.com": {
+      "name": "The Jewish Chronicle",
+      "status": "no consensus",
+      "score": 55
+    },
+    "themarysue.com": {
+      "name": "The Mary Sue",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thenation.com": {
+      "name": "The Nation",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theneedledrop.com": {
+      "name": "The Needle Drop",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thenewamerican.com": {
+      "name": "The New American",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "thenextweb.com": {
+      "name": "The Next Web",
+      "status": "no consensus",
+      "score": 55
+    },
+    "theonion.com": {
+      "name": "The Onion",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "thepointsguy.com": {
+      "name": "The Points Guy",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thepostmillennial.com": {
+      "name": "The Post Millennial",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "theregister.co.uk": {
+      "name": "The Register",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "theregister.com": {
+      "name": "The Register",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thescottishsun.co.uk": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thesouthafrican.com": {
+      "name": "The South African",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thespruce.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thestar.ie": {
+      "name": "Daily Star",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thesun.co.uk": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thesun.ie": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thesun.mobi": {
+      "name": "The Sun",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thesundaytimes.co.uk": {
+      "name": "The Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thetimes.co.uk": {
+      "name": "The Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thetimes.com": {
+      "name": "The Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thetruthaboutguns.com": {
+      "name": "The Truth About Guns",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "theverge.com": {
+      "name": "The Verge",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thewire.in": {
+      "name": "The Wire India",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thewirehindi.com": {
+      "name": "The Wire India",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thewireurdu.com": {
+      "name": "The Wire India",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thewrap.com": {
+      "name": "TheWrap",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "thinkprogress.org": {
+      "name": "ThinkProgress",
+      "status": "no consensus",
+      "score": 55
+    },
+    "thisisinsider.com": {
+      "name": "Business Insider",
+      "status": "no consensus",
+      "score": 55,
+      "topics": {
+        "culture": "generally reliable"
+      }
+    },
+    "thisismoney.co.uk": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "thoughtco.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "tiktok.com": {
+      "name": "TikTok",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "time.com": {
+      "name": "Time",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "timesnow.com": {
+      "name": "Times Now",
+      "status": "no consensus",
+      "score": 55
+    },
+    "timesofindia.com": {
+      "name": "The Times of India",
+      "status": "no consensus",
+      "score": 55
+    },
+    "timesofindia.indiatimes.com": {
+      "name": "The Times of India",
+      "status": "no consensus",
+      "score": 55
+    },
+    "timesofisrael.com": {
+      "name": "The Times of Israel",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "timesonline.co.uk": {
+      "name": "The Times",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "tmz.com": {
+      "name": "TMZ",
+      "status": "no consensus",
+      "score": 55
+    },
+    "tn.ai": {
+      "name": "Tasnim News Agency",
+      "status": "deprecated",
+      "score": 10
+    },
+    "tnimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "torrentfreak.com": {
+      "name": "TorrentFreak",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "townhall.com": {
+      "name": "Townhall",
+      "status": "no consensus",
+      "score": 55
+    },
+    "travelmail.co.uk": {
+      "name": "Daily Mail",
+      "status": "deprecated",
+      "score": 10
+    },
+    "tripsavvy.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "trithucvn.net": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "trtworld.com": {
+      "name": "TRT World",
+      "status": "no consensus",
+      "score": 55
+    },
+    "tv.com": {
+      "name": "TV.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "tvguide.com": {
+      "name": "TV Guide",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "tvguidemagazine.com": {
+      "name": "TV Guide",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "tvtropes.org": {
+      "name": "TV Tropes",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "twitter.com": {
+      "name": "X",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ucimc.org": {
+      "name": "Indymedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "ukwhoswho.com": {
+      "name": "Who's Who",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "UK": "generally unreliable"
+      }
+    },
+    "universeguide.com": {
+      "name": "Universe Guide",
+      "status": "deprecated",
+      "score": 10
+    },
+    "unz.com": {
+      "name": "The Unz Review",
+      "status": "deprecated",
+      "score": 10
+    },
+    "unz.org": {
+      "name": "The Unz Review",
+      "status": "deprecated",
+      "score": 10
+    },
+    "urbandictionary.com": {
+      "name": "Urban Dictionary",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "usatoday.com": {
+      "name": "USA Today",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "usgamer.net": {
+      "name": "Eurogamer",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "usmagazine.com": {
+      "name": "US Weekly",
+      "status": "no consensus",
+      "score": 55
+    },
+    "usnews.com": {
+      "name": "U.S. News & World Report",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "vanityfair.com": {
+      "name": "Vanity Fair",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "variety.com": {
+      "name": "Variety",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "vdare.com": {
+      "name": "VDARE",
+      "status": "deprecated",
+      "score": 10
+    },
+    "venezuelanalysis.com": {
+      "name": "Venezuelanalysis",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "venturebeat.com": {
+      "name": "VentureBeat",
+      "status": "no consensus",
+      "score": 55
+    },
+    "verywell.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "verywellfamily.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "verywellhealth.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "verywellmind.com": {
+      "name": "Dotdash Meredith",
+      "status": "no consensus",
+      "score": 55
+    },
+    "veteranstoday.com": {
+      "name": "Veterans Today",
+      "status": "deprecated",
+      "score": 10
+    },
+    "vgchartz.com": {
+      "name": "VGChartz",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "vibrantdot.co": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "vice.com": {
+      "name": "Vice Media",
+      "status": "no consensus",
+      "score": 55
+    },
+    "vicetv.com": {
+      "name": "Vice Media",
+      "status": "no consensus",
+      "score": 55
+    },
+    "victimsofcommunism.org": {
+      "name": "VoC",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "villagevoice.com": {
+      "name": "The Village Voice",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "viory.video": {
+      "name": "RT",
+      "status": "deprecated",
+      "score": 10
+    },
+    "visiontimes.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "visiontimes.com.au": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "visiontimes.fr": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "visiontimesjp.com": {
+      "name": "The Epoch Times",
+      "status": "deprecated",
+      "score": 10
+    },
+    "voanews.com": {
+      "name": "Voice of America",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "vogue.com": {
+      "name": "Vogue",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "voiceofrussia.com": {
+      "name": "Sputnik",
+      "status": "deprecated",
+      "score": 10
+    },
+    "voltairenet.org": {
+      "name": "Voltaire Network",
+      "status": "deprecated",
+      "score": 10
+    },
+    "vox.com": {
+      "name": "Vox",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "vtforeignpolicy.com": {
+      "name": "Veterans Today",
+      "status": "deprecated",
+      "score": 10
+    },
+    "vulture.com": {
+      "name": "New York",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "wapbaike.baidu.com": {
+      "name": "Baidu Baike",
+      "status": "deprecated",
+      "score": 10
+    },
+    "washingtonexaminer.com": {
+      "name": "Washington Examiner",
+      "status": "no consensus",
+      "score": 55
+    },
+    "washingtonpost.com": {
+      "name": "The Washington Post",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "washingtonpress.com": {
+      "name": "Occupy Democrats",
+      "status": "deprecated",
+      "score": 10
+    },
+    "washingtontimes.com": {
+      "name": "The Washington Times",
+      "status": "no consensus",
+      "score": 55
+    },
+    "watchmojo.com": {
+      "name": "WatchMojo",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "weather2travel.com": {
+      "name": "Weather2Travel",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "weeklystandard.com": {
+      "name": "The Weekly Standard",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "wegotthiscovered.com": {
+      "name": "We Got This Covered",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wenweipo.com": {
+      "name": "Wen Wei Po",
+      "status": "deprecated",
+      "score": 10
+    },
+    "westernjournal.com": {
+      "name": "The Western Journal",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "whatculture.com": {
+      "name": "WhatCulture",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "whosampled.com": {
+      "name": "WhoSampled",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "whoswhoinamerica.com": {
+      "name": "Marquis Who's Who",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikia.com": {
+      "name": "Fandom",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikia.org": {
+      "name": "Fandom",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikicities.com": {
+      "name": "Fandom",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikidata.org": {
+      "name": "Wikidata",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikileaks.org": {
+      "name": "WikiLeaks",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikinews.org": {
+      "name": "Wikinews",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wikipedia.org": {
+      "name": "Wikipedia",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "wired.co.uk": {
+      "name": "Wired",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "wired.com": {
+      "name": "Wired",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "wnd.com": {
+      "name": "WorldNetDaily",
+      "status": "deprecated",
+      "score": 10
+    },
+    "wordpress.com": {
+      "name": "WordPress.com",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "worldchristiandatabase.org": {
+      "name": "WCD-WCE-WRD",
+      "status": "no consensus",
+      "score": 55
+    },
+    "worldnetdaily.com": {
+      "name": "WorldNetDaily",
+      "status": "deprecated",
+      "score": 10
+    },
+    "worldometers.info": {
+      "name": "Worldometer",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "worldreligiondatabase.org": {
+      "name": "WCD-WCE-WRD",
+      "status": "no consensus",
+      "score": 55
+    },
+    "wsj.com": {
+      "name": "The Wall Street Journal",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "wsws.org": {
+      "name": "World Socialist Web Site",
+      "status": "no consensus",
+      "score": 55
+    },
+    "wyborcza.pl": {
+      "name": "Gazeta Wyborcza",
+      "status": "generally reliable",
+      "score": 80
+    },
+    "xbiz.com": {
+      "name": "XBIZ",
+      "status": "no consensus",
+      "score": 55
+    },
+    "xinhuanet.com": {
+      "name": "Xinhua News Agency",
+      "status": "no consensus",
+      "score": 55
+    },
+    "youcaring.com": {
+      "name": "GoFundMe",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "youtube.com": {
+      "name": "YouTube",
+      "status": "generally unreliable",
+      "score": 30
+    },
+    "zdnet.com": {
+      "name": "ZDNet",
+      "status": "generally unreliable",
+      "score": 30,
+      "topics": {
+        "pre–October 2020": "generally reliable",
+        "October 2020–present": "generally unreliable"
+      }
+    },
+    "zenodo.org": {
+      "name": "Academic repositories",
+      "status": "no consensus",
+      "score": 55
+    },
+    "zerohedge.com": {
+      "name": "Zero Hedge",
+      "status": "deprecated",
+      "score": 10
+    },
+    "zoominfo.com": {
+      "name": "ZoomInfo",
+      "status": "generally unreliable",
+      "score": 30
+    }
+  }
+}

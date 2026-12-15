@@ -37,7 +37,7 @@ export default function SignUpPage() {
             <Shield className="w-3.5 h-3.5 text-white" />
           </div>
           <span className="font-semibold tracking-tight text-white text-sm">
-            TRUTH<span className="text-indigo-400">.AI</span>
+            Veri<span className="text-indigo-400">scope</span>
           </span>
         </Link>
       </nav>

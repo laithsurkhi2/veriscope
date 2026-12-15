@@ -14,14 +14,15 @@ import { ImageAnalysisPipeline } from '../../image-analysis/pipeline';
 import { GeminiUnifiedAnalyzer } from './gemini';
 import { BufferMetadataExtractor } from './metadata';
 import { TavilyReverseImageProvider } from './reverseSearch';
+import { IMAGE } from '../../config/pipeline';
 
 export function createImageAnalysisPipeline(): ImageAnalysisPipeline {
   return new ImageAnalysisPipeline({
     imageAnalyzer:       new GeminiUnifiedAnalyzer(),
     reverseImageProvider: new TavilyReverseImageProvider(),
     metadataExtractor:   new BufferMetadataExtractor(),
-    timeoutMs:           90_000,
-    maxSizeBytes:        20 * 1024 * 1024,
-    minDimensionPx:      50,
+    timeoutMs:           IMAGE.timeoutMs,
+    maxSizeBytes:        IMAGE.maxSizeBytes,
+    minDimensionPx:      IMAGE.minDimensionPx,
   });
 }

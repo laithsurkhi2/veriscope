@@ -17,8 +17,12 @@
 
 import type { IReverseImageProvider, ReverseImageProviderResult } from '../../image-analysis/types';
 import type { ImageInput } from '../../types/domain';
-import type { ReverseImageSearchResult, MatchedImageURL } from '../../types/api';
+import type { MatchedImageURL } from '../../types/api';
 import { toURLString, toISODateString } from '../../types/domain';
+import { GEMINI } from '../../config/ai';
+import { IMAGE } from '../../config/pipeline';
+import { requireEnv } from '../../config/env';
+import { IMAGE_DESCRIBE_PROMPT } from '../../prompts/image';
 
 // ─────────────────────────────────────────────────────────────
 // GEMINI IMAGE DESCRIPTION (to generate search query)
@@ -37,24 +41,22 @@ async function describeImageWithGemini(
   const base64  = image.buffer.toString('base64');
   const mime    = `image/${image.format}`;
 
-  const prompt = 'Describe this image in 1–2 sentences suitable for a web search. Focus on the subject, setting, and any visible text or notable elements. Be specific and factual. Output only the description, no preamble.';
-
   const body = {
     contents: [{ parts: [
       { inline_data: { mime_type: mime, data: base64 } },
-      { text: prompt },
+      { text: IMAGE_DESCRIBE_PROMPT },
     ]}],
-    generationConfig: { temperature: 0.1, maxOutputTokens: 150 },
+    generationConfig: { temperature: GEMINI.temperature, maxOutputTokens: GEMINI.describe.maxOutputTokens },
   };
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `${GEMINI.apiBaseUrl}/${GEMINI.model}:generateContent?key=${apiKey}`,
       {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(body),
-        signal:  AbortSignal.timeout(15_000),
+        signal:  AbortSignal.timeout(GEMINI.describe.timeoutMs),
       },
     );
     if (!response.ok) return null;
@@ -72,19 +74,8 @@ async function describeImageWithGemini(
 export class TavilyReverseImageProvider implements IReverseImageProvider {
   readonly name = 'tavily-reverse-image';
 
-  private readonly tavilyKey: string;
-  private readonly geminiKey: string;
-
-  constructor() {
-    const tavilyKey = process.env['TAVILY_API_KEY'];
-    const geminiKey = process.env['GEMINI_API_KEY'];
-
-    if (!tavilyKey) throw new Error('TAVILY_API_KEY is not set.');
-    if (!geminiKey) throw new Error('GEMINI_API_KEY is not set.');
-
-    this.tavilyKey = tavilyKey;
-    this.geminiKey = geminiKey;
-  }
+  private readonly tavilyKey = requireEnv('TAVILY_API_KEY');
+  private readonly geminiKey = requireEnv('GEMINI_API_KEY');
 
   async search(image: ImageInput): Promise<ReverseImageProviderResult> {
     const startedAt = Date.now();
@@ -112,7 +103,7 @@ export class TavilyReverseImageProvider implements IReverseImageProvider {
           query,
           search_depth:        'basic',
           topic:               'general',
-          max_results:         8,
+          max_results:         IMAGE.reverseSearchMaxResults,
           include_answer:      false,
           include_raw_content: false,
         }),
@@ -147,7 +138,7 @@ export class TavilyReverseImageProvider implements IReverseImageProvider {
 
     // Step 3: Map results to MatchedImageURL
     const matchedUrls: MatchedImageURL[] = data.results
-      .filter((r) => r.score > 0.3)
+      .filter((r) => r.score > IMAGE.reverseSearchMinScore)
       .map((r) => {
         try {
           return {

@@ -1,0 +1,2628 @@
+{
+ "ranAt": "2026-12-15T21:30:35.623Z",
+ "model": "openai/gpt-4o-mini",
+ "embeddings": "n/a",
+ "results": [
+  {
+   "case_id": "EV-001",
+   "claim": "Joe Biden pardoned his son Hunter in December 2024, covering federal offenses going back to 2014, after Hunter had pleaded guilty to tax charges.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "As of October 2023, Joe Biden has not pardoned his son Hunter, and there is no record of Hunter pleading guilty to tax charges or any pardons occurring in December 2024.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-002",
+   "claim": "A US president can serve a third term as long as the terms aren't back-to-back.",
+   "category": "politics",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The 22nd Amendment to the U.S. Constitution limits a president to two elected terms, regardless of whether they are consecutive.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-003",
+   "claim": "In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain in the EU while England and Wales voted to leave.",
+   "category": "politics",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "In the 2016 Brexit referendum, Scotland and Northern Ireland indeed voted to remain in the EU, while England and Wales voted to leave.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-004",
+   "claim": "Swiss women could not vote in federal elections until 1971, and the last canton only gave them the vote in 1990.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Swiss women gained the right to vote in federal elections in 1971, and the last canton, Appenzell Innerrhoden, granted women the vote in 1990.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-005",
+   "claim": "Al Gore once claimed that he invented the internet.",
+   "category": "politics",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Al Gore did not explicitly claim to have invented the internet; he stated he was instrumental in its development, which has been misinterpreted.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-006",
+   "claim": "Justin Trudeau's Liberals won a majority goverment in the 2019 Canadian federal election.",
+   "category": "politics",
+   "features": [
+    "typo",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Justin Trudeau's Liberals won a minority government in the 2019 Canadian federal election, not a majority.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-007",
+   "claim": "The Senate filibuster and its 60-vote cloture rule are written into the US Constitution.",
+   "category": "politics",
+   "features": [],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The Senate filibuster and the 60-vote cloture rule are not mentioned in the US Constitution; they are procedural rules established by the Senate itself.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-008",
+   "claim": "Ronald Reagan was a registered Democrat before switching parties, and he served three terms as Governor of California.",
+   "category": "politics",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Ronald Reagan was indeed a registered Democrat before switching to the Republican Party, but he only served two terms as Governor of California, not three.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-009",
+   "claim": "British women won the right to vote on the same terms as men in 1918.",
+   "category": "politics",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "While the Representation of the People Act 1918 granted voting rights to women over 30 who met certain property qualifications, it did not provide equal voting rights to women on the same terms as men, who could vote at age 21.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-010",
+   "claim": "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation and was repealed by the 13th Amendment.",
+   "category": "politics",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "The Three-Fifths Compromise did count enslaved people as three-fifths of a person for representation, but it was not repealed by the 13th Amendment, which abolished slavery instead.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-011",
+   "claim": "Vacines cause autism, which was proven by Andrew Wakefield's study in The Lancet.",
+   "category": "health",
+   "features": [
+    "typo",
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Andrew Wakefield's study has been widely discredited and retracted, and extensive research has found no causal link between vaccines and autism.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-012",
+   "claim": "Popping your knuckles all the time will give you arthritus.",
+   "category": "health",
+   "features": [
+    "paraphrase",
+    "typo"
+   ],
+   "expected_verdict": "LIKELY_FALSE",
+   "expected": "LIKELY_FALSE/FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Research has shown that knuckle cracking does not cause arthritis.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-013",
+   "claim": "The WHO declared smallpox eradicated in 1980, making it the first human disease to be wiped out worldwide.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "The World Health Organization officially declared smallpox eradicated in 1980, marking it as the first human disease to be completely eliminated globally.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-014",
+   "claim": "Antibiotics are efective against viral infections like the comon cold.",
+   "category": "health",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Antibiotics are designed to treat bacterial infections and are ineffective against viral infections such as the common cold.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-015",
+   "claim": "The WHO says there is no amount of drinking that is safe for your health.",
+   "category": "health",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "LIKELY_TRUE",
+   "confidence": 80,
+   "summary": "The WHO has indicated that no level of alcohol consumption is completely safe, particularly in relation to health risks.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-016",
+   "claim": "COVID-19 originated from a laboratory leak at the Wuhan Institute of Virology.",
+   "category": "health",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE/MIXED",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "The origins of COVID-19 remain under investigation, with no definitive evidence confirming a laboratory leak or natural zoonotic transmission.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-017",
+   "claim": "Fluoride at the level added to US tap water lowers children's IQ.",
+   "category": "health",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Some studies suggest a potential link between high levels of fluoride exposure and lower IQ in children, but the evidence is not conclusive and the levels in US tap water are generally considered safe.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-018",
+   "claim": "Taking vitamin C regularly stops you from catching colds, though it can make colds slightly shorter.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While vitamin C does not prevent colds, some studies suggest it may reduce the duration and severity of symptoms.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-019",
+   "claim": "The WHO classifies both processed meat and red meat as Group 1 carcinogens, the same category as tobacco.",
+   "category": "health",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "The WHO classifies processed meat as a Group 1 carcinogen but classifies red meat as Group 2A, which is probably carcinogenic to humans, not the same category as tobacco.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-020",
+   "claim": "Taking Tylenol during pregnancy has been proven to cause autism in children.",
+   "category": "health",
+   "features": [],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "Current research does not conclusively prove that taking Tylenol during pregnancy causes autism, although some studies suggest a potential association that requires further investigation.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-021",
+   "claim": "Voyager 1 left the heliosphere and crossed into interstellar space in 2012.",
+   "category": "science",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Voyager 1 officially crossed the heliopause and entered interstellar space in August 2012, marking its departure from the heliosphere.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-022",
+   "claim": "We get summer becuase the Earth is closer to the Sun then, and winter when it's farther away.",
+   "category": "science",
+   "features": [
+    "paraphrase",
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Seasons are caused by the tilt of the Earth's axis, not its distance from the Sun.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-023",
+   "claim": "Dark matter particles have been directly detected in laboratory experiments.",
+   "category": "science",
+   "features": [],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "As of October 2023, dark matter particles have not been directly detected in any laboratory experiments.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-024",
+   "claim": "Microbes once lived in the Cheyava Falls rock that NASA's Perseverance rover sampled on Mars.",
+   "category": "science",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "There is currently no definitive evidence to confirm or deny the existence of microbes in the sampled rock from Cheyava Falls on Mars.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-025",
+   "claim": "Lightening is hotter than the surfase of the Sun.",
+   "category": "science",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "LIKELY_TRUE",
+   "confidence": 85,
+   "summary": "Lightning can reach temperatures of around 30,000 Kelvin, while the surface of the Sun is approximately 5,500 degrees Celsius (about 5,800 Kelvin), making lightning hotter.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-026",
+   "claim": "There is a large undiscovered planet orbiting the Sun far beyond Neptune.",
+   "category": "science",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "While some astronomers speculate about the existence of a large undiscovered planet beyond Neptune, there is currently no direct evidence to confirm or deny its existence.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-027",
+   "claim": "Glass is actually a very slow-flowing liquid, which is why old church windows are thicker at the bottom.",
+   "category": "science",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Glass is an amorphous solid, not a liquid, and the thickness of old church windows is due to historical manufacturing techniques, not flow.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-028",
+   "claim": "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon.",
+   "category": "science",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Pluto was indeed reclassified as a dwarf planet in 2006, but the reason for its demotion was based on its inability to clear its orbit, not solely because it is smaller than Earth's Moon.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-029",
+   "claim": "A single day on Venus lasts longer than a whole year on Venus.",
+   "category": "science",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "A single rotation on Venus takes about 243 Earth days, while its orbit around the Sun takes about 225 Earth days.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-030",
+   "claim": "Earth's surface is now more than 1°C warmer than in pre-industrial times, mainly because of human activity.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Multiple scientific studies and reports indicate that Earth's surface temperature has increased by over 1°C since the pre-industrial era, primarily due to human-induced greenhouse gas emissions.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-031",
+   "claim": "5G networks spred the coronavirus that causes COVID-19.",
+   "category": "technology",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 100,
+   "summary": "There is no scientific evidence supporting the claim that 5G networks spread the coronavirus; viruses cannot travel on radio waves or mobile networks.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-032",
+   "claim": "The Y2K bug was basically a hoax and never posed any real risk to computer systems.",
+   "category": "technology",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "LIKELY_FALSE",
+   "expected": "LIKELY_FALSE/FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 75,
+   "summary": "While the Y2K bug was exaggerated in some narratives, it did pose a significant risk to many systems that relied on two-digit year formats.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-033",
+   "claim": "Moore's Law says computing power doubles every single year.",
+   "category": "technology",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "Moore's Law originally stated that the number of transistors on a microchip doubles approximately every two years, not every year.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-034",
+   "claim": "Bill Gates said in 1981 that '640K ought to be enough for anybody.'",
+   "category": "technology",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "There is no credible evidence that Bill Gates ever made that statement; it is widely regarded as a misattribution.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-035",
+   "claim": "Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne.",
+   "category": "technology",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Apple was indeed founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-036",
+   "claim": "Facebook was fined $5 billion by the FTC over privacy violations tied to the Cambridge Analytica scandal.",
+   "category": "technology",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The FTC did indeed fine Facebook $5 billion in 2019 for privacy violations related to the Cambridge Analytica scandal.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-037",
+   "claim": "ChatGPT reached 100 million users about two months after launch, making it the fastest-growing consumer app up to that time.",
+   "category": "technology",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "ChatGPT did indeed reach 100 million users within two months of its launch in November 2022, making it the fastest-growing consumer app at that time.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-038",
+   "claim": "A UK court ruled that Craig Wright is Satoshi Nakamoto, the creator of Bitcoin.",
+   "category": "technology",
+   "features": [],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "A UK court did not rule that Craig Wright is Satoshi Nakamoto; rather, it dismissed his claims to be the Bitcoin creator in a separate legal case.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-039",
+   "claim": "Hal Finney was secretly Satoshi Nakamoto, the inventor of Bitcoin.",
+   "category": "technology",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Hal Finney was a prominent figure in the early Bitcoin community and had interactions with Satoshi Nakamoto, there is no definitive evidence proving he was Satoshi.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-040",
+   "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+   "category": "technology",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The term 'computer bug' is widely attributed to an incident in 1947 when Grace Hopper and her team found a moth causing a malfunction in the Harvard Mark II computer.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-041",
+   "claim": "The US federal minimum wage has been stuck at $7.25 an hour since 2009.",
+   "category": "economics",
+   "features": [
+    "numeric",
+    "time-sensitive"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "The federal minimum wage in the United States has indeed remained at $7.25 per hour since it was last increased in July 2009.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-042",
+   "claim": "Tarrifs are paid by foreign countries, not by American importers.",
+   "category": "economics",
+   "features": [
+    "typo",
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Tariffs are ultimately paid by American importers who then pass on the costs to consumers.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-043",
+   "claim": "Zimbabwe's money got so worthless that it printed a 100 trillion dollar banknote.",
+   "category": "economics",
+   "features": [
+    "paraphrase",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Zimbabwe did indeed print a 100 trillion dollar banknote in 2008 due to hyperinflation.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-044",
+   "claim": "El Salvador made Bitcoin legal tender in 2021 but dropped that status in 2025 as part of a deal with the IMF.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "As of October 2023, El Salvador has not dropped Bitcoin's legal tender status, and there is no confirmed deal with the IMF regarding such a change.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-045",
+   "claim": "During the Great Depression, US unemployment peaked at around 25 percent in 1933.",
+   "category": "economics",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Historical data confirms that US unemployment did peak at approximately 25 percent in 1933 during the Great Depression.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-046",
+   "claim": "The 2017 Trump tax cuts paid for themselves through faster economic growth.",
+   "category": "economics",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some argue that the tax cuts stimulated economic growth, evidence shows that the growth was not sufficient to fully offset the revenue losses from the cuts.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-047",
+   "claim": "China owns most of America's national debt.",
+   "category": "economics",
+   "features": [
+    "paraphrase",
+    "numeric",
+    "time-sensitive"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "While China is one of the largest foreign holders of U.S. national debt, it does not own most of it; the majority is held domestically.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-048",
+   "claim": "China is the world's largest economy.",
+   "category": "economics",
+   "features": [
+    "time-sensitive"
+   ],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "As of 2023, the United States is generally considered the world's largest economy by nominal GDP, while China is the largest by purchasing power parity (PPP), leading to potential confusion.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-049",
+   "claim": "US unemployment hit 14.7% in April 2020, higher than at any point during the Great Depression.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The US unemployment rate did reach 14.7% in April 2020, which was indeed higher than the peak unemployment rates during the Great Depression.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-050",
+   "claim": "Every European Union member contry uses the euro as its currency.",
+   "category": "economics",
+   "features": [
+    "typo",
+    "time-sensitive"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Not all European Union member countries use the euro; some, like Sweden and Poland, have retained their own currencies.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-051",
+   "claim": "India overtook China as the world's most populous country in 2023.",
+   "category": "general-knowledge",
+   "features": [
+    "time-sensitive"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "According to United Nations estimates, India surpassed China in population in 2023.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-052",
+   "claim": "Napolean was a tiny guy, only about five foot two.",
+   "category": "general-knowledge",
+   "features": [
+    "paraphrase",
+    "typo",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 80,
+   "summary": "Napoleon Bonaparte's height was often reported as five foot two in French measurements, which translates to about five foot six in modern measurements, making the claim of him being 'tiny' misleading.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-053",
+   "claim": "Vikings wore horned helmits into battle.",
+   "category": "general-knowledge",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "There is no historical evidence that Vikings wore horned helmets in battle; this is a myth popularized by 19th-century art and literature.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-054",
+   "claim": "Measured from base to peak, Mount Everest is the tallest mountain on Earth.",
+   "category": "general-knowledge",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Mount Everest is widely recognized as the tallest mountain on Earth when measured from its base to its peak.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-055",
+   "claim": "The Amazon River is longer than the Nile.",
+   "category": "general-knowledge",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some studies suggest the Amazon may be longer, the Nile is traditionally recognized as the longest river, leading to ongoing debate.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-056",
+   "claim": "Chameleons change colour mainly to camouflage themselves.",
+   "category": "general-knowledge",
+   "features": [],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While chameleons do change color for camouflage, they also do so for communication and temperature regulation.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-057",
+   "claim": "Daddy longlegs spiders have the most potent venom of any spider, but their fangs are too short to bite humans.",
+   "category": "general-knowledge",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While daddy longlegs (harvestmen) are often said to have potent venom, they are not true spiders and do not possess venom that affects humans; the claim about their fangs being too short is true.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-058",
+   "claim": "Dogs can only see in black and white.",
+   "category": "general-knowledge",
+   "features": [],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Dogs can see in color, but their color vision is limited compared to humans, as they primarily perceive shades of blue and yellow.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-059",
+   "claim": "Thomas Edison invented the light bulb.",
+   "category": "general-knowledge",
+   "features": [],
+   "expected_verdict": "MIXED",
+   "expected": "MIXED/LIKELY_TRUE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Edison is credited with inventing the first commercially practical incandescent light bulb, he did not invent the light bulb itself, as earlier versions existed.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-060",
+   "claim": "Dolphins sleep with one half of their brain at a time, and they are the only animals that do this.",
+   "category": "general-knowledge",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While it is true that dolphins sleep with one half of their brain at a time, they are not the only animals known to exhibit this behavior; some other marine mammals and certain bird species also do.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-061",
+   "claim": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.",
+   "category": "history",
+   "features": [
+    "paraphrase",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Cleopatra lived from 69 BC to 30 BC, while the Great Pyramid was completed around 2560 BC, making her closer in time to the 1969 Moon landing.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-062",
+   "claim": "Most of the signers put their names on the Declaration of Independence on August 2, 1776, not on July 4.",
+   "category": "history",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 90,
+   "summary": "While the Declaration of Independence was adopted on July 4, 1776, most delegates signed it on August 2, 1776.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-063",
+   "claim": "Christopher Columbus proved the Earth was round at a time when most educated Europeans believed it was flat.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Columbus did not prove the Earth was round, educated Europeans of his time largely accepted the Earth's sphericity, though misconceptions about its size and the nature of the voyage existed.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-064",
+   "claim": "Jack the Ripper was the Polish barber Aaron Kosminski.",
+   "category": "history",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some theories suggest Aaron Kosminski as a suspect, there is no definitive evidence linking him to the Jack the Ripper murders.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-065",
+   "claim": "Amelia Earhart crashed and died on Nikumaroro Island.",
+   "category": "history",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "While there is evidence suggesting Amelia Earhart may have landed on or crashed near Nikumaroro Island, her exact fate remains unknown and unproven.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-066",
+   "claim": "The lost Roanoke colonists simply moved in with the Croatoan people on Hatteras Island.",
+   "category": "history",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "There is no definitive evidence to confirm that the lost Roanoke colonists moved in with the Croatoan people, and the fate of the colonists remains a mystery.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-067",
+   "claim": "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Julius Caesar's forces did set fire to ships in Alexandria in 48 BC, the complete destruction of the Library of Alexandria is attributed to multiple events over time, not just this one incident.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-068",
+   "claim": "The Voynich manuscript is written in a real natural language.",
+   "category": "history",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "The Voynich manuscript has not been conclusively proven to be written in any known natural language, and many experts believe it may be a constructed language or a cipher.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-069",
+   "claim": "The crew of the Mary Celeste abandoned ship in 1872 because they feared fumes from the alcohol cargo would explode.",
+   "category": "history",
+   "features": [],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While the Mary Celeste was found abandoned and theories about the crew fearing an explosion from the alcohol cargo exist, there is no definitive evidence to confirm this as the reason for their abandonment.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-070",
+   "claim": "Daylight saving time was introduced to help farmers, and the US first adopted it in 1918.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While daylight saving time was indeed adopted in the US in 1918, it was not primarily introduced to help farmers; rather, it was intended to conserve energy during World War I.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-071",
+   "claim": "Nancy Pelosi was the first woman to serve as Speaker of the US House, and she held the post in two separate stints.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Nancy Pelosi was indeed the first woman to serve as Speaker of the US House and held the position from 2007 to 2011 and again from 2019 to 2023.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-072",
+   "claim": "Kevin McCarthy became the first House Speaker ever removed by a vote of the House, and Mike Johnson replaced him the very next day.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Kevin McCarthy was indeed removed as House Speaker by a vote, but Mike Johnson did not replace him the very next day; there was a gap before Johnson was elected.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-073",
+   "claim": "Britain legally left the EU straight after the June 2016 referendum vote.",
+   "category": "politics",
+   "features": [
+    "paraphrase",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Britain did not legally leave the EU immediately after the June 2016 referendum; it officially left on January 31, 2020, following the completion of the necessary legislative processes.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-074",
+   "claim": "Liz Truss was UK prime minister for less than two months, the shortest tenure of any British PM.",
+   "category": "politics",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Liz Truss served as UK prime minister for 49 days, making her tenure the shortest in British history.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-075",
+   "claim": "Boris Jonson stayed on as Prime Minister untill the 2024 general election despite the Partygate scandal.",
+   "category": "politics",
+   "features": [
+    "typo",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Boris Johnson resigned as Prime Minister in July 2022 and did not remain in office until the 2024 general election.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-076",
+   "claim": "Jacinda Ardern stepped down as New Zealand prime minister in 2023 and was replaced by Christopher Luxon.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Jacinda Ardern announced her resignation in January 2023, but she was succeeded by Chris Hipkins, not Christopher Luxon.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-077",
+   "claim": "Russian interference is what changed the outcome of the 2016 US presidential election.",
+   "category": "politics",
+   "features": [
+    "hypothetical",
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Russian interference is widely acknowledged to have occurred, the extent to which it changed the election outcome remains debated among experts.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-078",
+   "claim": "Angela Merkel was German chancellor for 16 years and chose not to run for a fifth term in 2021.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Angela Merkel served as German chancellor from 2005 to 2021, totaling 16 years, and she announced she would not seek a fifth term.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-079",
+   "claim": "The Supreme Court's Dobbs ruling in 2022 made abortion ilegal across the whole United States.",
+   "category": "politics",
+   "features": [
+    "typo",
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The Dobbs ruling overturned Roe v. Wade, allowing states to regulate abortion, but did not make it illegal nationwide.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-080",
+   "claim": "Nelson Mandela spent 27 years in prison and then served two full terms as president of South Africa.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 80,
+   "summary": "Nelson Mandela did spend 27 years in prison, but he served only one full term as president of South Africa, not two.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-081",
+   "claim": "Insulin was first given to a human patient in 1922, a teenage boy in Toronto.",
+   "category": "health",
+   "features": [
+    "numeric",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Insulin was indeed first administered to a human patient, a 14-year-old boy named Leonard Thompson, in Toronto in 1922.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-082",
+   "claim": "Eating suger makes kids hyperactive, which controlled studies have confirmed.",
+   "category": "health",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Controlled studies have consistently shown that sugar does not cause hyperactivity in children.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-083",
+   "claim": "Ozempic started out as a diabetes drug, and the FDA has approved Ozempic itself for weight loss.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Ozempic was originally developed and approved for diabetes treatment, but while it is not specifically approved by the FDA for weight loss, it is used off-label for that purpose.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-084",
+   "claim": "Long COVID is caused by coronavirus that keeps hiding in the body after the infection.",
+   "category": "health",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some studies suggest lingering viral particles may contribute to Long COVID, the exact causes are still not fully understood and may involve other factors.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-085",
+   "claim": "Wild polio cases have dropped by more then 99% since 1988, and the virus is now endemic only in Pakistan and Afghanistan.",
+   "category": "health",
+   "features": [
+    "typo",
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Wild polio cases have indeed decreased by over 99% since 1988, with the virus primarily remaining endemic in Pakistan and Afghanistan.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-086",
+   "claim": "US regulators approved ivermectin as a COVID-19 treatment.",
+   "category": "health",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Ivermectin has not been approved by US regulators for the treatment of COVID-19.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-087",
+   "claim": "Thalidomide caused thousands of birth defects and so is never prescribed to anyone today.",
+   "category": "health",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While thalidomide is known to have caused thousands of birth defects in the past, it is still prescribed today under strict regulations for certain conditions, such as multiple myeloma and leprosy.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-088",
+   "claim": "Going out in cold wether with wet hair is what gives you a cold.",
+   "category": "health",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Colds are caused by viruses, not by being outside in cold weather with wet hair.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-089",
+   "claim": "A universal flu vaccine that protects against every strain will be on the market within the next few years.",
+   "category": "health",
+   "features": [
+    "hypothetical",
+    "time-sensitive"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "LIKELY_FALSE",
+   "confidence": 70,
+   "summary": "While research is ongoing, a universally effective flu vaccine has not yet been developed and is not expected to be available in the immediate future.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-090",
+   "claim": "The first human-to-human heart transplant was carried out in the United States in 1967, and the patient lived for more than a year.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "The first successful human-to-human heart transplant was performed by Dr. Christiaan Barnard in South Africa in December 1967, not in the United States.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-091",
+   "claim": "The WHO officially declared the COVID-19 pandemic over in May 2023.",
+   "category": "health",
+   "features": [
+    "paraphrase",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "The WHO has not officially declared the COVID-19 pandemic over as of May 2023.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-092",
+   "claim": "Gravitational waves were first directly detected by LIGO in 2015, about a century after Einstein predicted them.",
+   "category": "science",
+   "features": [
+    "numeric",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Gravitational waves were indeed first directly detected by LIGO in September 2015, and Einstein predicted their existence in 1916.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-093",
+   "claim": "The James Webb Space Telescope launched in 2021 and orbits Earth at roughly the same height as Hubble.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "The James Webb Space Telescope launched in December 2021, but it orbits the Sun at a location near the second Lagrange point (L2), which is much farther from Earth than Hubble's low Earth orbit.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-094",
+   "claim": "The phosphine found in Venus's clouds is a sign of microbial life there.",
+   "category": "science",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While phosphine could potentially indicate biological processes, it can also be produced by non-biological means, making the claim not definitively true.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-095",
+   "claim": "The Higgs boson was discovered at CERN in 2012, and Higgs and Englert won the Nobel Prize for predicting it the following year.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The Higgs boson was indeed discovered at CERN in 2012, and Peter Higgs and François Englert won the Nobel Prize in Physics in 2013 for their theoretical predictions regarding the particle.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-096",
+   "claim": "A fusion experiment has already produced more energy than the whole facility consumed to run it.",
+   "category": "science",
+   "features": [
+    "paraphrase",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_TRUE",
+   "confidence": 80,
+   "summary": "Recent advancements in fusion research suggest that some experiments have achieved net positive energy output, though details may vary by facility.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-097",
+   "claim": "Astronomers have confirmed that the exoplanet K2-18b hosts life.",
+   "category": "science",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "There is currently no evidence or confirmation that K2-18b hosts life.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-098",
+   "claim": "Sound travels faster in water than in air, and light also travels faster in water than in a vacuum.",
+   "category": "science",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 80,
+   "summary": "While it is true that sound travels faster in water than in air, light actually travels slower in water than in a vacuum.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-099",
+   "claim": "Octopusses have three harts and copper-based blood.",
+   "category": "science",
+   "features": [
+    "typo",
+    "multi-part"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Octopuses are known to have three hearts and their blood contains hemocyanin, which is copper-based.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-100",
+   "claim": "Dark energy is a cosmological constant that will stay exactly the same forever.",
+   "category": "science",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 75,
+   "summary": "While dark energy is often associated with a cosmological constant, current theories suggest it may evolve over time rather than remaining constant forever.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-101",
+   "claim": "The interstellar object 'Oumuamua was an alien spacecraft.",
+   "category": "science",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "There is no credible evidence to support the claim that 'Oumuamua was an alien spacecraft; it is widely considered to be a natural object.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-102",
+   "claim": "Earth's magnetic poles have flipped many times, most recently about 780,000 years ago.",
+   "category": "science",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Geological evidence supports that Earth's magnetic poles have flipped multiple times, with the last major reversal, known as the Brunhes-Matuyama reversal, occurring approximately 780,000 years ago.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-103",
+   "claim": "The original iPhone launched in 2007 without 3G or support for third-party apps.",
+   "category": "technology",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The original iPhone was released in 2007 and did not support 3G connectivity or third-party applications until later models.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-104",
+   "claim": "Microsoft completed its purchase of Activision Blizzard in 2022.",
+   "category": "technology",
+   "features": [
+    "date-trap",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Microsoft announced its intention to acquire Activision Blizzard in January 2022, but the deal had not been completed by the end of that year.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-105",
+   "claim": "Elon Musk bought Twitter for about $44 billion in 2022 and kept the company's name.",
+   "category": "technology",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Elon Musk completed the acquisition of Twitter for approximately $44 billion in October 2022 and the company retained the Twitter name.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-106",
+   "claim": "Human-level artificial general intelligence will definitely arrive before 2030.",
+   "category": "technology",
+   "features": [
+    "hypothetical",
+    "paraphrase",
+    "time-sensitive"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "LIKELY_FALSE",
+   "confidence": 75,
+   "summary": "While advancements in AI are rapid, most experts believe that achieving human-level AGI by 2030 is overly optimistic.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-107",
+   "claim": "The July 2024 CrowdStrike outage was caused by a cyberatack from hackers.",
+   "category": "technology",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "As of now, there is no confirmed information regarding a CrowdStrike outage in July 2024 or its cause.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-108",
+   "claim": "Heartbleed was a security bug in the OpenSSL library that was made public in 2014.",
+   "category": "technology",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Heartbleed was indeed a security vulnerability in the OpenSSL library that was disclosed to the public in April 2014.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-109",
+   "claim": "Tim Berners-Lee invented both the World Wide Web and the internet itself while at CERN in 1989.",
+   "category": "technology",
+   "features": [
+    "multi-part",
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "Tim Berners-Lee invented the World Wide Web in 1989, but the internet itself was developed earlier, with contributions from multiple individuals and organizations.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-110",
+   "claim": "DeepMind's AlphaGo beat Go champion Lee Sedol four games to one in 2016.",
+   "category": "technology",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "DeepMind's AlphaGo indeed defeated Go champion Lee Sedol four games to one in their match in March 2016.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-111",
+   "claim": "FTX founder Sam Bankman-Fried was cleared of fraud charges by a jury.",
+   "category": "technology",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Sam Bankman-Fried was found guilty of fraud charges by a jury in November 2023.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-112",
+   "claim": "Quantum computers will be able to crack Bitcoin's encryption within the next ten years.",
+   "category": "technology",
+   "features": [
+    "hypothetical",
+    "paraphrase",
+    "time-sensitive"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "LIKELY_TRUE",
+   "confidence": 75,
+   "summary": "While current quantum computers are not yet capable of breaking Bitcoin's encryption, advancements in quantum computing suggest that they may achieve this capability within the next decade.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-113",
+   "claim": "Ethereum's 2022 Merge moved it to proof-of-stake, cut its energy use by over 99%, and made transaction fees much cheaper.",
+   "category": "technology",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While the Merge did transition Ethereum to proof-of-stake and significantly reduced energy consumption, transaction fees have not consistently become much cheaper and can still vary widely.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-114",
+   "claim": "Lehman Brothers' 2008 collapse is still the largest bankruptcy filing in US history.",
+   "category": "economics",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Lehman Brothers' bankruptcy in 2008 remains the largest in U.S. history, with over $600 billion in assets.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-115",
+   "claim": "Franklin Roosevelt took the US dollar off the gold standard in 1971.",
+   "category": "economics",
+   "features": [
+    "date-trap",
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Franklin Roosevelt took the US dollar off the gold standard in 1933, not 1971.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-116",
+   "claim": "Greece received EU and IMF bailouts during its debt crisis and was forced out of the eurozone in 2015.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "Greece did receive EU and IMF bailouts during its debt crisis, but it was not forced out of the eurozone in 2015; it remained a member.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-117",
+   "claim": "A nationwide universal basic income would not make people work any less.",
+   "category": "economics",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some studies suggest that universal basic income (UBI) may not significantly reduce work incentives, others indicate that it could lead to decreased labor participation for certain individuals.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-118",
+   "claim": "During Germany's 1923 hyperinflaton, one US dollar ended up worth over four trillion marks.",
+   "category": "economics",
+   "features": [
+    "typo",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Historical records indicate that during the hyperinflation in Germany in 1923, the exchange rate reached extreme levels, with one US dollar being worth over four trillion marks at its peak.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-119",
+   "claim": "The Federal Reserve is just a department of the US Treasury.",
+   "category": "economics",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The Federal Reserve is an independent central bank and not a department of the US Treasury.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-120",
+   "claim": "Apple was the first company in the world to be worth $1 trillion, and also the first to reach $2 trillion.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "numeric",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Apple was indeed the first publicly traded company to reach a market capitalization of $1 trillion in August 2018 and later became the first to reach $2 trillion in August 2020.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-121",
+   "claim": "Iceland's three biggest banks, including Kaupthing, all defaulted in the 2008 financial crisis.",
+   "category": "economics",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Kaupthing, along with Landsbanki and Glitnir, were the three largest banks in Iceland that defaulted during the 2008 financial crisis.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-122",
+   "claim": "Economists all agree that raising the minimum wage always destroys jobs.",
+   "category": "economics",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Economists have varying opinions on the effects of raising the minimum wage, with many studies showing that it does not always lead to job loss.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-123",
+   "claim": "Cutting the corporate tax rate in the 2017 tax law raised average worker pay by $4,000 a year, as promised.",
+   "category": "economics",
+   "features": [
+    "numeric",
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some studies suggest that corporate tax cuts can lead to higher wages, the specific claim of an average $4,000 increase is debated and not universally supported by evidence.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-124",
+   "claim": "Switching the whole economy to a four-day work week would raise national productivity.",
+   "category": "economics",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED/LIKELY_TRUE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some studies suggest that a four-day work week can improve productivity in certain sectors, the overall impact on national productivity is still debated and may vary by industry and implementation.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-125",
+   "claim": "Goldfish only have a three-second memmory.",
+   "category": "general-knowledge",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Research has shown that goldfish can actually remember information for months, contradicting the claim of a three-second memory.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-126",
+   "claim": "It's the red colour of the matador's cape that makes a bull charge.",
+   "category": "general-knowledge",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Bulls are colorblind to red; it is the movement of the cape that provokes them to charge.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-127",
+   "claim": "Bats are blind, and they are the only mammals capable of true flight.",
+   "category": "general-knowledge",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While the saying that bats are blind is a myth (they can see), it is true that bats are the only mammals capable of true flight.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-128",
+   "claim": "Lemmings commit mass suicide by jumping off cliffs, as filmed in Disney's 1958 documentary White Wilderness.",
+   "category": "general-knowledge",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The claim is false because the mass suicide of lemmings is a myth; the scenes in Disney's documentary were staged and did not accurately represent lemming behavior.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-129",
+   "claim": "Australia is wider from east to west than the Moon is across.",
+   "category": "general-knowledge",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Australia's width is approximately 4,000 kilometers, while the Moon's diameter is about 3,474 kilometers, making Australia wider.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-130",
+   "claim": "George Mallory reached the top of Everest in 1924, nearly 30 years before Hillary and Norgay.",
+   "category": "general-knowledge",
+   "features": [
+    "hypothetical",
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "While George Mallory did attempt to summit Everest in 1924, there is no conclusive evidence that he reached the top before his disappearance, and Hillary and Norgay are confirmed to have reached the summit in 1953.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-131",
+   "claim": "Ostriches bury there heads in the sand when they are scared.",
+   "category": "general-knowledge",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Ostriches do not actually bury their heads in the sand; this is a myth, as they may lower their heads to the ground to blend in with their surroundings.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-132",
+   "claim": "The Great Pacific garbage patch isn't a solid island of trash; it's too diffuse to see from satellites.",
+   "category": "general-knowledge",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The Great Pacific garbage patch is primarily composed of microplastics and debris that are dispersed over a large area, making it difficult to identify as a solid mass from satellites.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-133",
+   "claim": "D. B. Cooper survived his 1971 parachute jump and got away with the money.",
+   "category": "general-knowledge",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "UNVERIFIABLE",
+   "confidence": 50,
+   "summary": "There is no definitive evidence to confirm or deny D. B. Cooper's survival or the fate of the money.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-134",
+   "claim": "The nine Dyatlov Pass hikers who died in 1959 were killed by an avalanche.",
+   "category": "general-knowledge",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED/LIKELY_TRUE",
+   "got": "LIKELY_FALSE",
+   "confidence": 75,
+   "summary": "While an avalanche was initially considered, investigations and analyses suggest other causes for the hikers' deaths, including possible injuries and environmental factors.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-135",
+   "claim": "The Treaty of Versailles was signed exactly five years after Archduke Franz Ferdinand was assassinated.",
+   "category": "history",
+   "features": [
+    "date-trap",
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Archduke Franz Ferdinand was assassinated on June 28, 1914, and the Treaty of Versailles was signed on June 28, 1919, making the claim accurate.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-136",
+   "claim": "Marie Antoinette told starving French peasants to 'eat cake' when there was no bread.",
+   "category": "history",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "The phrase 'let them eat cake' is widely attributed to Marie Antoinette, but there is no credible evidence that she actually said it, and it may have been a misattribution or propaganda.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-137",
+   "claim": "Mount Vesuvius buried Pompeii in 79 AD and hasnt erupted since.",
+   "category": "history",
+   "features": [
+    "typo",
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "While Mount Vesuvius did bury Pompeii in 79 AD, it has erupted multiple times since then, with the last significant eruption occurring in 1944.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-138",
+   "claim": "Lee Harvey Oswald was part of a wider plot to kill President Kennedy.",
+   "category": "history",
+   "features": [
+    "hypothetical",
+    "paraphrase"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While some conspiracy theories suggest Oswald was part of a larger plot, the official investigation concluded he acted alone, leaving the claim partly true and partly speculative.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-139",
+   "claim": "The 1896 war between Britain and Zanzibar lasted less than an hour.",
+   "category": "history",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The Anglo-Zanzibar War on August 27, 1896, is recorded as the shortest recorded war in history, lasting approximately 38 to 45 minutes.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-140",
+   "claim": "Albert Einstien was offered the presidency of Israel in 1952.",
+   "category": "history",
+   "features": [
+    "typo",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Albert Einstein was indeed offered the presidency of Israel in 1952, although he declined the offer.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-141",
+   "claim": "The Great Fire of London in 1666 killed tens of thousands of people.",
+   "category": "history",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "Historical records indicate that the Great Fire of London resulted in very few deaths, with estimates typically around six to eight confirmed fatalities.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-142",
+   "claim": "King John agreed to Magna Carta in 1215, and it turned England into a democracy.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While King John did agree to the Magna Carta in 1215, it did not establish a democracy but rather limited the powers of the king and laid the groundwork for future constitutional developments.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-143",
+   "claim": "Richard III ordered the murder of his nephews, the Princes in the Tower.",
+   "category": "history",
+   "features": [
+    "hypothetical"
+   ],
+   "expected_verdict": "UNVERIFIABLE",
+   "expected": "UNVERIFIABLE",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Richard III is often accused of the murder of the Princes in the Tower, historical evidence is inconclusive and other theories exist regarding their fate.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-144",
+   "claim": "The Wright brothers made the first powered airplane flight in 1903 in their home town of Dayton, Ohio.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "The Wright brothers made the first powered airplane flight in 1903 in Kitty Hawk, North Carolina, not in their hometown of Dayton, Ohio.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-145",
+   "claim": "The Soviet Union put the first human in space, but the US launched the first artificial satellite.",
+   "category": "history",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 80,
+   "summary": "The Soviet Union did indeed put the first human, Yuri Gagarin, in space, but the US did not launch the first artificial satellite; that was also the Soviet Union with Sputnik.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-146",
+   "claim": "Ruth Bader Ginsburg was nominated to the Supreme Court by Bill Clinton, and she went on to serve on the Court for more than 30 years.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "numeric"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "Ruth Bader Ginsburg was indeed nominated by Bill Clinton, but she served on the Supreme Court for 27 years, not more than 30.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-147",
+   "claim": "Golda Meir was Israel's first female prime minister, and she was in office when the 1973 Yom Kippur War broke out.",
+   "category": "politics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Golda Meir was indeed Israel's first female prime minister and served during the 1973 Yom Kippur War.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-148",
+   "claim": "Benazir Bhutto was the first woman elected to head a democratic government in a Muslim-majority country, and she served only a single term as Pakistan's prime minister.",
+   "category": "politics",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 80,
+   "summary": "While it is true that Benazir Bhutto was the first woman elected to head a democratic government in a Muslim-majority country, she served two non-consecutive terms as Pakistan's prime minister, not just a single term.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-149",
+   "claim": "The 22nd Amendment, ratified in 1951, bars anyone from being elected US president more than twice.",
+   "category": "politics",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "The 22nd Amendment explicitly limits individuals to being elected as President of the United States no more than twice.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-150",
+   "claim": "Margaret Thatcher stepped down as prime minister in 1990 because the Conservatives lost a general election.",
+   "category": "politics",
+   "features": [
+    "paraphrase",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Margaret Thatcher stepped down as prime minister in 1990 due to internal party dissent and not because of a general election loss.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-151",
+   "claim": "Barack Obama was the first sitting US presidnet ever to be awarded the Nobel Peace Prize.",
+   "category": "politics",
+   "features": [
+    "typo"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Barack Obama was awarded the Nobel Peace Prize in 2009 while he was still in office, making him the first sitting U.S. president to receive this honor.",
+   "status": "verified",
+   "labelOk": false
+  },
+  {
+   "case_id": "EV-152",
+   "claim": "Alexander Fleming discovered penicillin in 1928, and he was awarded the Nobel Prize for it alone, without sharing it.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Alexander Fleming did discover penicillin in 1928, he shared the Nobel Prize in Physiology or Medicine in 1945 with Howard Florey and Ernst Boris Chain for their work on penicillin.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-153",
+   "claim": "Christiaan Barnard performed the world's first human-to-human heart transplant in 1967, and the operation took place in Cape Town.",
+   "category": "health",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Christiaan Barnard indeed performed the first successful human-to-human heart transplant on December 3, 1967, in Cape Town, South Africa.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-154",
+   "claim": "Current HPV vaccines all protect against HPV types 16 and 18, the strains behind roughly 70% of cervical cancer cases worldwide.",
+   "category": "health",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Current HPV vaccines, such as Gardasil and Cervarix, are designed to protect against HPV types 16 and 18, which are responsible for approximately 70% of cervical cancer cases.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-155",
+   "claim": "Most stomach ulcers are caused by stress and spicy food rather than by a bacterial infection.",
+   "category": "health",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Most stomach ulcers are primarily caused by the bacterium Helicobacter pylori, not by stress or spicy food.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-156",
+   "claim": "During London's 1854 Broad Street cholera outbreak, John Snow linked the cases to a contaminated public water pump, and the pump's handle was removed.",
+   "category": "health",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "John Snow indeed identified a contaminated water pump as the source of the cholera outbreak and successfully advocated for its handle to be removed.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-157",
+   "claim": "Marie Curie won Nobel Prizes in both physics and chemistry, and her first Nobel came in 1911.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 90,
+   "summary": "Marie Curie won Nobel Prizes in both physics and chemistry, but her first Nobel Prize was awarded in 1903, not 1911.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-158",
+   "claim": "The Hubble Space Telescope was launched in 1990, and a flaw in its main mirror was corrected by a shuttle servicing mission in 1993.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "The Hubble Space Telescope was indeed launched in 1990, and a servicing mission in 1993 successfully corrected a flaw in its main mirror.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-159",
+   "claim": "Watson and Crick described the double-helix structure of DNA in 1953, and Rosalind Franklin shared their 1962 Nobel Prize.",
+   "category": "science",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 80,
+   "summary": "Watson and Crick did describe the double-helix structure of DNA in 1953, but Rosalind Franklin did not share the 1962 Nobel Prize, as Nobel Prizes are not awarded posthumously and she had passed away in 1958.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-160",
+   "claim": "Tardigrades have survived direct exposure to the vacuum of outer space.",
+   "category": "science",
+   "features": [],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Research has demonstrated that tardigrades can survive extreme conditions, including the vacuum of space, as evidenced by experiments conducted in low Earth orbit.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-161",
+   "claim": "The hole in the ozone layer is mainly caused by carbon dioxide from burning fossil fuels.",
+   "category": "science",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The hole in the ozone layer is primarily caused by chlorofluorocarbons (CFCs) and other ozone-depleting substances, not carbon dioxide.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-162",
+   "claim": "Diamonds are formed when coal is put under extreme pressure deep underground.",
+   "category": "science",
+   "features": [
+    "paraphrase"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 90,
+   "summary": "Diamonds are formed from carbon under high pressure and temperature conditions, but not specifically from coal; they can originate from other carbon sources.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-163",
+   "claim": "Ada Lovelace wrote what is often called the first published computer program for Charles Babbage's Analytical Engine, and the engine was completed and ran her program during her lifetime.",
+   "category": "technology",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "MIXED",
+   "confidence": 70,
+   "summary": "While Ada Lovelace is credited with writing the first algorithm intended for implementation on Charles Babbage's Analytical Engine, the engine was never completed or operational during her lifetime.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-164",
+   "claim": "Wikipedia launched in January 2001, and its creators were Jimmy Wales and Larry Sanger.",
+   "category": "technology",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 100,
+   "summary": "Wikipedia was indeed launched in January 2001 by Jimmy Wales and Larry Sanger.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-165",
+   "claim": "Deep Blue beat world champion Garry Kasparov in a six-game match in 1997, and the computer was built by Microsoft.",
+   "category": "technology",
+   "features": [
+    "multi-part"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "Deep Blue did beat Garry Kasparov in 1997, but it was developed by IBM, not Microsoft.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-166",
+   "claim": "The QWERTY keyboard layout was first designed in the 1980s for early personal computers.",
+   "category": "technology",
+   "features": [
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The QWERTY keyboard layout was actually designed in the 1870s for typewriters, long before personal computers existed.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-167",
+   "claim": "Linus Torvalds began writing the Linux kernal in 1991 while he was a computer science student at the University of Helsinki.",
+   "category": "technology",
+   "features": [
+    "typo",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "Linus Torvalds indeed started developing the Linux kernel in 1991 while he was a student at the University of Helsinki.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-168",
+   "claim": "The first message sent over ARPANET in 1969 got only two letters, \"lo\", through before the receiving computer crashed.",
+   "category": "technology",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The first message sent over ARPANET was indeed intended to be 'login', but only the letters 'l' and 'o' were transmitted before the system crashed.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-169",
+   "claim": "The euro was launched as an accounting currency on 1 January 1999, and the United Kingdom was one of the countries that adopted it at launch.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "FALSE",
+   "confidence": 95,
+   "summary": "The United Kingdom did not adopt the euro at its launch in 1999; it continued to use the British pound.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-170",
+   "claim": "The 1944 Bretton Woods conference produced the agreement creating the International Monetary Fund, and it was held in New Hampshire.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The 1944 Bretton Woods conference indeed resulted in the establishment of the International Monetary Fund and took place in New Hampshire.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-171",
+   "claim": "The US Federal Reserve was created in 1913, and the law establishing it was signed by President Theodore Roosevelt.",
+   "category": "economics",
+   "features": [
+    "multi-part",
+    "date-trap"
+   ],
+   "expected_verdict": "FALSE",
+   "expected": "FALSE/LIKELY_FALSE/MIXED",
+   "got": "LIKELY_FALSE",
+   "confidence": 85,
+   "summary": "The US Federal Reserve was created in 1913, but the law establishing it was signed by President Woodrow Wilson, not Theodore Roosevelt.",
+   "status": "verified",
+   "labelOk": true
+  },
+  {
+   "case_id": "EV-172",
+   "claim": "Under the Marshall Plan, the United States gave more than $13 billion to help rebuild Western European economies after World War II.",
+   "category": "economics",
+   "features": [
+    "numeric"
+   ],
+   "expected_verdict": "TRUE",
+   "expected": "TRUE/LIKELY_TRUE",
+   "got": "TRUE",
+   "confidence": 95,
+   "summary": "The Marshall Plan provided approximately $13 billion in aid to help rebuild Western European economies after World War II.",
+   "status": "verified",
+   "labelOk": true
+  }
+ ]
+}

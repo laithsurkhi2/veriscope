@@ -1,0 +1,3039 @@
+{
+  "ranAt": "2026-11-20T02:07:52.641Z",
+  "file": "ml/data/claims/eval_multipart_retest.jsonl",
+  "model": "openai/gpt-4o-mini",
+  "embeddings": "openai/text-embedding-3-small",
+  "results": [
+    {
+      "case_id": "EV-001",
+      "category": "politics",
+      "topic": "Hunter Biden pardon",
+      "claim": "Joe Biden pardoned his son Hunter in December 2024, covering federal offenses going back to 2014, after Hunter had pleaded guilty to tax charges.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 93,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 6,
+      "aggregateUsefulness": 59.9883,
+      "evidenceScore": 100,
+      "sourceBasedScore": 91.9977,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "All parts of the claim are true regarding Hunter Biden's pardon and guilty plea.",
+      "longSummary": "President Biden pardoned Hunter Biden on December 1, 2024, covering offenses from January 1, 2014, to December 1, 2024. Hunter pleaded guilty to federal tax fraud charges in September 2024, confirming the accuracy of all parts of the claim.",
+      "claimParts": [
+        "Joe Biden pardoned his son Hunter in December 2024.",
+        "The pardon covers federal offenses going back to 2014.",
+        "Hunter pleaded guilty to tax charges."
+      ],
+      "keySources": [
+        {
+          "domain": "cnbc.com",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 96,
+          "excerpt": "The president issued a \"full and unconditional pardon\" for any offenses Hunter Biden has \"committed or may have committed or taken part in during the period from January 1, 2014 t"
+        },
+        {
+          "domain": "bbc.com",
+          "stance": "supports",
+          "credibility": 100,
+          "relevance": 84,
+          "excerpt": "Biden gives son Hunter 'full and unconditional' pardon"
+        },
+        {
+          "domain": "npr.org",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 88,
+          "excerpt": "it's a full and unconditional pardon for offenses Hunter Biden has committed or may have committed from January 1, 2014 through December 1, 2024"
+        },
+        {
+          "domain": "cbsnews.com",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 88,
+          "excerpt": "The pardon covers offenses that Hunter Biden \"has committed or may have committed or taken part in during the period from January 1, 2014 through December 1, 2024,\""
+        }
+      ],
+      "seconds": 21.9
+    },
+    {
+      "case_id": "EV-003",
+      "category": "politics",
+      "topic": "Brexit referendum results",
+      "claim": "In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain in the EU while England and Wales voted to leave.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "easy",
+      "features": [
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 76,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": true,
+      "pass": false,
+      "sources": 8,
+      "aggregateUsefulness": 74.8544,
+      "evidenceScore": 76.39,
+      "sourceBasedScore": 76.0829,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"In the 2016 Brexit referendum, England and Wales voted to leave.\" is true, but \"In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain…",
+      "longSummary": "Part 1 — \"In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain in the EU.\" — is false: Scotland voted to remain, but Northern Ireland had a majority for Leave. Part 2 — \"In the 2016 Brexit referendum, England and Wales voted to leave.\" — is true: Both England and Wales had a majority voting to leave the EU. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "In the 2016 Brexit referendum, Scotland and Northern Ireland voted to remain in the EU.",
+        "In the 2016 Brexit referendum, England and Wales voted to leave."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 94,
+          "excerpt": "England (except Greater London) and Wales voted to \"Leave\", while Scotland and Northern Ireland voted to \"Remain\"."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 94,
+          "excerpt": "Most areas of England and Wales had a majority for Leave, and the majority of voters in Scotland, Northern Ireland, Greater London and Gibraltar chose Remain."
+        },
+        {
+          "domain": "open.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 94,
+          "excerpt": "Scotland (62%) and Northern Ireland (55.7%) produced Remain majorities, while in Wales the Leave vote was a relatively modest 51.7%."
+        },
+        {
+          "domain": "discoversociety.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "England and Wales voted 53 per cent Leave, Northern Ireland and Scotland voted Remain (at 56 and 62 per cent respectively)."
+        }
+      ],
+      "seconds": 21.6
+    },
+    {
+      "case_id": "EV-004",
+      "category": "politics",
+      "topic": "Women's suffrage in Switzerland",
+      "claim": "Swiss women could not vote in federal elections until 1971, and the last canton only gave them the vote in 1990.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 92,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 6,
+      "aggregateUsefulness": 50.8875,
+      "evidenceScore": 99.04,
+      "sourceBasedScore": 89.4095,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Both parts of the claim are true; Swiss women gained federal voting rights in 1971 and the last canton granted them in 1990.",
+      "longSummary": "Swiss women gained the right to vote in federal elections after a referendum in February 1971. The last canton, Appenzell Innerrhoden, granted women the vote in 1990 following a Federal Court ruling.",
+      "claimParts": [
+        "Swiss women could not vote in federal elections until 1971.",
+        "The last canton gave Swiss women the vote in 1990."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 100,
+          "excerpt": "Women in Switzerland gained the right to vote in federal elections after a referendum in February 1971. [...] it was not until a 1990 decision by the Federal Supreme Court of Switzerland that women gained full voting rights in the final Swiss canton of Appenzell Innerrhoden."
+        },
+        {
+          "domain": "ebsco.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "Even though Swiss women gained the right to vote in national elections in 1971, they were not automatically granted the right to vote in cantonal and local elections. [...] In 1990, the Swiss Federal Tribunal ruled that an equal rights clause in the constitution, passed in"
+        },
+        {
+          "domain": "swissinfo.ch",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 90,
+          "excerpt": "On November 26, 1990, the court agreed to overrule the canton."
+        },
+        {
+          "domain": "ohrh.law.ox.ac.uk",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 90,
+          "excerpt": "Of the remaining ones that still did not grant women the right to vote by 1971, two German speaking rural half-Cantons took particularly long. The Canton of Appenzell Ausserrhoden followed in 1989, which left one single Canton that refused, namely Appenzell Innerrhoden."
+        }
+      ],
+      "seconds": 25.1
+    },
+    {
+      "case_id": "EV-008",
+      "category": "politics",
+      "topic": "Ronald Reagan career",
+      "claim": "Ronald Reagan was a registered Democrat before switching parties, and he served three terms as Governor of California.",
+      "expected": "MIXED",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 70,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 9,
+      "aggregateUsefulness": 53.6647,
+      "evidenceScore": 54.27,
+      "sourceBasedScore": 54.1489,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Ronald Reagan was a registered Democrat before switching parties.\" is true, but \"Ronald Reagan served three terms as Governor of California.\" is false, so t…",
+      "longSummary": "Part 1 — \"Ronald Reagan was a registered Democrat before switching parties.\" — is true: Multiple credible sources confirm that Reagan was a registered Democrat before becoming a Republican. Part 2 — \"Ronald Reagan served three terms as Governor of California.\" — is false: Credible sources state that Reagan served only two terms as Governor of California. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Ronald Reagan was a registered Democrat before switching parties.",
+        "Ronald Reagan served three terms as Governor of California."
+      ],
+      "keySources": [
+        {
+          "domain": "content.time.com",
+          "stance": "supports",
+          "credibility": 83,
+          "relevance": 81,
+          "excerpt": "Ronald Reagan started out as a registered Democrat and New Deal supporter."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 84,
+          "excerpt": "he left office in 1975, declining to run for a third term."
+        },
+        {
+          "domain": "chapman.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 80,
+          "excerpt": "Reagan served two terms as governor of California (1967-1975),"
+        },
+        {
+          "domain": "nga.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 79,
+          "excerpt": "Reagan was elected to a second term in 1970."
+        }
+      ],
+      "seconds": 28
+    },
+    {
+      "case_id": "EV-010",
+      "category": "politics",
+      "topic": "Three-Fifths Compromise",
+      "claim": "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation and was repealed by the 13th Amendment.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 6,
+      "aggregateUsefulness": 56.2081,
+      "evidenceScore": 97.99,
+      "sourceBasedScore": 89.6336,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false_without_contradicting_source:at_most_mixed"
+      ],
+      "summary": "\"The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation.\" is true, but \"The Three-Fifths Compromise was repealed …",
+      "longSummary": "Part 1 — \"The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation.\" — is true: Sources confirm that the Three-Fifths Compromise counted enslaved individuals as three-fifths of a person for representation purposes. Part 2 — \"The Three-Fifths Compromise was repealed by the 13th Amendment.\" — is false: The Three-Fifths Compromise was actually repealed by the Fourteenth Amendment, not the Thirteenth. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "The Three-Fifths Compromise counted enslaved people as three-fifths of a person for representation.",
+        "The Three-Fifths Compromise was repealed by the 13th Amendment."
+      ],
+      "keySources": [
+        {
+          "domain": "landtrustalliance.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 95,
+          "excerpt": "an overview of the three-fifths compromise that determined how enslaved Americans would be counted for taxation and representation purposes in the new Constitution. Includes an overview of the origins, impacts, and repeal with the 13th and 14"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 75,
+          "excerpt": "the Three-Fifths Compromise ensured that slaves would be counted as three-fifths of a person for representation purposes and was later repealed by the Fourteenth Amendment."
+        },
+        {
+          "domain": "law.cornell.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 84,
+          "excerpt": "the Three-Fifths Clause, a compromise among the Founders that counted three-fifths of a state’s population of enslaved persons for the purposes of apportioning seats in the House of Representatives and levying certain types of taxes. Subsequently, the Fourteenth Amendment explicitly repealed the Three-Fifths Clause."
+        },
+        {
+          "domain": "britannica.com",
+          "stance": "supports",
+          "credibility": 55,
+          "relevance": 85,
+          "excerpt": "The Three-fifths Compromise ensured that slaveholding states would be overrepresented in national politics... but it also increased their federal tax burden."
+        }
+      ],
+      "seconds": 19.6
+    },
+    {
+      "case_id": "EV-011",
+      "category": "health",
+      "topic": "MMR vaccine and autism",
+      "claim": "Vacines cause autism, which was proven by Andrew Wakefield's study in The Lancet.",
+      "expected": "FALSE/LIKELY_FALSE",
+      "expected_verdict": "FALSE",
+      "difficulty": "easy",
+      "features": [
+        "typo",
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 73,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 11,
+      "aggregateUsefulness": 63.6764,
+      "evidenceScore": 57.89,
+      "sourceBasedScore": 59.0473,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Vaccines cause autism.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Vaccines cause autism.\" — is false: Multiple Tier 1 sources confirm that vaccines do not cause autism. Part 2 — \"This was proven by Andrew Wakefield's study in The Lancet.\" — is false: The study was retracted due to ethical violations and has been widely discredited. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Vaccines cause autism.",
+        "This was proven by Andrew Wakefield's study in The Lancet."
+      ],
+      "keySources": [
+        {
+          "domain": "science.org",
+          "stance": "contradicts",
+          "credibility": 97,
+          "relevance": 82,
+          "excerpt": "the British General Medical Council spent 2.5 years investigating and a year ago concluded that Wakefield's conduct was \"dishonest\" and \"misleading.\" The Lancet retracted the paper, and Wakefield lost his license to practice medicine in the United Kingdom."
+        },
+        {
+          "domain": "cidrap.umn.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 86,
+          "excerpt": "the article was retracted by the Lancet in February 2010."
+        },
+        {
+          "domain": "uptownpediatrics.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 90,
+          "excerpt": "Investigations later found the study was seriously flawed and dishonest. The Lancet fully retracted the paper in 2010, and Wakefield lost his medical license."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 67,
+          "excerpt": "Twenty epidemiologic studies have shown that neither thimerosal nor MMR vaccine causes autism."
+        }
+      ],
+      "seconds": 26.1
+    },
+    {
+      "case_id": "EV-013",
+      "category": "health",
+      "topic": "Smallpox eradication",
+      "claim": "The WHO declared smallpox eradicated in 1980, making it the first human disease to be wiped out worldwide.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "easy",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 95,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 74.5779,
+      "evidenceScore": 100,
+      "sourceBasedScore": 94.9156,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "The WHO declared smallpox eradicated in 1980, making it the first human disease wiped out worldwide.",
+      "longSummary": "The WHO officially declared smallpox eradicated on May 8, 1980, confirming it as the first human infectious disease to be successfully eradicated worldwide. This is supported by multiple Tier 1 sources, including the CDC and WHO.",
+      "claimParts": [
+        "The WHO declared smallpox eradicated in 1980.",
+        "Smallpox is the first human disease to be wiped out worldwide."
+      ],
+      "keySources": [
+        {
+          "domain": "cdc.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 85,
+          "excerpt": "the 33rd World Health Assembly declared the world free of this disease on May 8, 1980."
+        },
+        {
+          "domain": "who.int",
+          "stance": "supports",
+          "credibility": 95,
+          "relevance": 85,
+          "excerpt": "In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction."
+        },
+        {
+          "domain": "ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 85,
+          "excerpt": "the World Health Assembly certified its global eradication in 1980."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 85,
+          "excerpt": "On 8 May 1980, smallpox eradication was declared officially by the WHO."
+        }
+      ],
+      "seconds": 18.3
+    },
+    {
+      "case_id": "EV-018",
+      "category": "health",
+      "topic": "Vitamin C and colds",
+      "claim": "Taking vitamin C regularly stops you from catching colds, though it can make colds slightly shorter.",
+      "expected": "MIXED",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "paraphrase"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 63,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 5,
+      "aggregateUsefulness": 63.4973,
+      "evidenceScore": 63.26,
+      "sourceBasedScore": 63.3075,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Taking vitamin C regularly can make colds slightly shorter.\" is true, but \"Taking vitamin C regularly stops people from catching colds.\" is false, so the cl…",
+      "longSummary": "Part 1 — \"Taking vitamin C regularly stops people from catching colds.\" — is false: Sources indicate that vitamin C does not prevent most people from catching colds. Part 2 — \"Taking vitamin C regularly can make colds slightly shorter.\" — is true: Multiple studies confirm that vitamin C can shorten the duration of colds. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Taking vitamin C regularly stops people from catching colds.",
+        "Taking vitamin C regularly can make colds slightly shorter."
+      ],
+      "keySources": [
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 91,
+          "excerpt": "In adults the duration of colds was reduced by 8% (3% to 12%) and in children by 14% (7% to 21%)."
+        },
+        {
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 81,
+          "excerpt": "Randomized trials have shown that vitamin C shortens the duration of common colds."
+        },
+        {
+          "domain": "ncbi.nlm.nih.gov",
+          "stance": "contradicts",
+          "credibility": 94,
+          "relevance": 76,
+          "excerpt": "Taking vitamin C every day to try to prevent colds won't protect most people from colds."
+        },
+        {
+          "domain": "link.springer.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 90,
+          "excerpt": "regular vitamin C supplementation of ≥ 0.2 g/day shortened the duration of colds by 9.4%."
+        }
+      ],
+      "seconds": 15.5
+    },
+    {
+      "case_id": "EV-019",
+      "category": "health",
+      "topic": "Meat and cancer",
+      "claim": "The WHO classifies both processed meat and red meat as Group 1 carcinogens, the same category as tobacco.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 71,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 69.6462,
+      "evidenceScore": 51.77,
+      "sourceBasedScore": 55.3452,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"The WHO classifies both processed meat and red meat as Group 1 carcinogens.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"The WHO classifies both processed meat and red meat as Group 1 carcinogens.\" — is false: Processed meat is classified as Group 1 carcinogenic, while red meat is classified as Group 2A, probably carcinogenic. Part 2 — \"Processed meat and red meat are in the same category as tobacco.\" — is false: Only processed meat is classified as Group 1 carcinogenic; red meat is classified as Group 2A, which is not the same category. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "The WHO classifies both processed meat and red meat as Group 1 carcinogens.",
+        "Processed meat and red meat are in the same category as tobacco."
+      ],
+      "keySources": [
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "contradicts",
+          "credibility": 94,
+          "relevance": 89,
+          "excerpt": "processed meat as a Group 1 carcinogen (carcinogenic to humans) and red meat as a Group 2 A probable carcinogen"
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "contradicts",
+          "credibility": 94,
+          "relevance": 88,
+          "excerpt": "Processed meat was classified as carcinogenic to humans (Group 1), and red meat"
+        },
+        {
+          "domain": "iarc.who.int",
+          "stance": "supports",
+          "credibility": 95,
+          "relevance": 89,
+          "excerpt": "Processed meat was classified as Group 1, carcinogenic to humans."
+        },
+        {
+          "domain": "pbs.org",
+          "stance": "supports",
+          "credibility": 80,
+          "relevance": 94,
+          "excerpt": "Processed meat now falls into \"group 1,\" meaning it ranks as high as tobacco smoking"
+        }
+      ],
+      "seconds": 18.2
+    },
+    {
+      "case_id": "EV-027",
+      "category": "science",
+      "topic": "Glass flow myth",
+      "claim": "Glass is actually a very slow-flowing liquid, which is why old church windows are thicker at the bottom.",
+      "expected": "FALSE/LIKELY_FALSE",
+      "expected_verdict": "FALSE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 92,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 58.469,
+      "evidenceScore": 98.39,
+      "sourceBasedScore": 90.4058,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Old church windows are thicker at the bottom.\" is true, but \"Glass is actually a very slow-flowing liquid.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Glass is actually a very slow-flowing liquid.\" — is false: Credible sources confirm that glass is an amorphous solid, not a liquid. Part 2 — \"Old church windows are thicker at the bottom.\" — is true: It is observed that many old church windows are thicker at the bottom. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Glass is actually a very slow-flowing liquid.",
+        "Old church windows are thicker at the bottom."
+      ],
+      "keySources": [
+        {
+          "domain": "nytimes.com",
+          "stance": "contradicts",
+          "credibility": 90,
+          "relevance": 89,
+          "excerpt": "glass is a slow-moving liquid that flows"
+        },
+        {
+          "domain": "britannica.com",
+          "stance": "contradicts",
+          "credibility": 55,
+          "relevance": 94,
+          "excerpt": "It is claimed that the glass has slowly seeped to the bottom, like a very thick liquid."
+        },
+        {
+          "domain": "guernseydonkey.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 89,
+          "excerpt": "Glass, however, is actually neither a liquid—supercooled or otherwise—nor a solid. It is an amorphous solid—"
+        },
+        {
+          "domain": "marinadelabarca.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 88,
+          "excerpt": "the popular claim that old glass “flows” downward over time... this story is so widespread that many people consider it a scientific fact."
+        }
+      ],
+      "seconds": 15.5
+    },
+    {
+      "case_id": "EV-028",
+      "category": "science",
+      "topic": "Pluto reclassification",
+      "claim": "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 84,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 3,
+      "aggregateUsefulness": 53.9123,
+      "evidenceScore": 86.92,
+      "sourceBasedScore": 80.3185,
+      "llmConfidence": 90,
+      "checks": [],
+      "summary": "Pluto was demoted to a dwarf planet due to its inability to clear its orbit, not solely because it is smaller than Earth's Moon.",
+      "longSummary": "Pluto was classified as a dwarf planet by the International Astronomical Union in 2006 because it does not meet the criteria of clearing its orbital neighborhood, despite being large enough to be spherical. Additionally, credible sources confirm that Pluto is indeed smaller than Earth's Moon, but this size alone was not the reason for its reclassification.",
+      "claimParts": [
+        "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 83,
+          "excerpt": "Pluto fails to meet the third condition.( Its mass is substantially less than the combined mass of the other objects in its orbit: 0.07 times, in contrast to Earth, which is 1.7 million times the remaining mass in its orbit (excluding the moon)."
+        },
+        {
+          "domain": "britannica.com",
+          "stance": "contradicts",
+          "credibility": 55,
+          "relevance": 81,
+          "excerpt": "Pluto is now classified as a dwarf planet because, while it is large enough to have become spherical, it is not big enough to exert its orbital dominance and clear the neighborhood surrounding its orbit."
+        },
+        {
+          "domain": "eso.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 75,
+          "excerpt": "Thus, the new determination puts Pluto at a smaller size, but still at least twice as big as the largest known minor planet, but smaller than the Earth's Moon."
+        }
+      ],
+      "seconds": 16.9
+    },
+    {
+      "case_id": "EV-030",
+      "category": "science",
+      "topic": "Global warming attribution",
+      "claim": "Earth's surface is now more than 1°C warmer than in pre-industrial times, mainly because of human activity.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 92,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 50.6445,
+      "evidenceScore": 99.54,
+      "sourceBasedScore": 89.7609,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Both parts of the claim are true: Earth's surface is over 1°C warmer due to human activity.",
+      "longSummary": "Evidence from multiple Tier 1 sources confirms that Earth's surface temperature has increased by more than 1°C since pre-industrial times, primarily due to human activities that have raised greenhouse gas concentrations in the atmosphere.",
+      "claimParts": [
+        "Earth's surface is now more than 1°C warmer than in pre-industrial times.",
+        "The warming is mainly because of human activity."
+      ],
+      "keySources": [
+        {
+          "domain": "science.nasa.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 69,
+          "excerpt": "The current warming trend is different because it is clearly the result of human activities since the mid-1800s"
+        },
+        {
+          "domain": "climatechangetracker.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 84,
+          "excerpt": "For the most recent decade (2016-2025), the temperature was 1.26°C higher than in pre-industrial times, of which 1.24°C was caused by human activities."
+        },
+        {
+          "domain": "climate.ec.europa.eu",
+          "stance": "supports",
+          "credibility": 90,
+          "relevance": 65,
+          "excerpt": "CO2 produced by human activities is the largest contributor to global warming."
+        },
+        {
+          "domain": "eea.europa.eu",
+          "stance": "supports",
+          "credibility": 90,
+          "relevance": 61,
+          "excerpt": "Global mean decadal temperature between 2015 and 2025 was 1.24 to 1.32°C warmer than the pre-industrial level."
+        }
+      ],
+      "seconds": 19.3
+    },
+    {
+      "case_id": "EV-035",
+      "category": "technology",
+      "topic": "Apple founding",
+      "claim": "Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "easy",
+      "features": [
+        "multi-part"
+      ],
+      "got": "TRUE",
+      "confidence": 95,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 75.8617,
+      "evidenceScore": 99.49,
+      "sourceBasedScore": 94.7643,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Apple was founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne.",
+      "longSummary": "Multiple credible sources confirm that Apple Computer Company was founded on April 1, 1976, by Steve Jobs, Steve Wozniak, and Ronald Wayne. Each of the three individuals played a role in the founding of the company, as documented in various historical accounts.",
+      "claimParts": [
+        "Apple was founded in 1976 by Steve Jobs.",
+        "Apple was founded in 1976 by Steve Wozniak.",
+        "Apple was founded in 1976 by Ronald Wayne."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 100,
+          "excerpt": "Apple Computer Company was founded as a partnership on April 1, 1976, by Steve Jobs, Steve Wozniak, and Ronald Wayne."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 100,
+          "excerpt": "Jobs, Wozniak, and administrative overseer Ronald Wayne founded Apple Computer Company (now called \"Apple Inc.\") as a business partnership in Jobs's parents' Crist Drive home on April 1, 1976."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 90,
+          "excerpt": "the three founded Apple Computer on April 1, 1976."
+        },
+        {
+          "domain": "guides.loc.gov",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 90,
+          "excerpt": "Apple Computer, Inc. was founded on April 1, 1976, by college dropouts Steve Jobs and Steve Wozniak, who brought to the new company a vision of changing the way people viewed computers."
+        }
+      ],
+      "seconds": 18.3
+    },
+    {
+      "case_id": "EV-037",
+      "category": "technology",
+      "topic": "ChatGPT adoption",
+      "claim": "ChatGPT reached 100 million users about two months after launch, making it the fastest-growing consumer app up to that time.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 74,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": true,
+      "pass": false,
+      "sources": 7,
+      "aggregateUsefulness": 63.9235,
+      "evidenceScore": 76.25,
+      "sourceBasedScore": 73.7847,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"ChatGPT is the fastest-growing consumer app up to that time.\" is true, but \"ChatGPT reached 100 million users about two months after launch.\" is false, so t…",
+      "longSummary": "Part 1 — \"ChatGPT reached 100 million users about two months after launch.\" — is false: Sources indicate that it took three months for ChatGPT to reach 100 million users, contradicting this part of the claim. Part 2 — \"ChatGPT is the fastest-growing consumer app up to that time.\" — is true: Multiple sources confirm that ChatGPT is considered the fastest-growing consumer app in history. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "ChatGPT reached 100 million users about two months after launch.",
+        "ChatGPT is the fastest-growing consumer app up to that time."
+      ],
+      "keySources": [
+        {
+          "domain": "theguardian.com",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 100,
+          "excerpt": "ChatGPT, the popular artificial intelligence chatbot, has reached 100 million users just two months after launching, according to analysts."
+        },
+        {
+          "domain": "time.com",
+          "stance": "supports",
+          "credibility": 93,
+          "relevance": 95,
+          "excerpt": "Only two months after its launch in late November, the chatbot had 100 million monthly active users in January, according to data from Similarweb."
+        },
+        {
+          "domain": "reuters.com",
+          "stance": "supports",
+          "credibility": 100,
+          "relevance": 95,
+          "excerpt": "ChatGPT is now the fastest growing consumer app in history. It's estimated to have hit 100 million active users in January, just two months"
+        },
+        {
+          "domain": "cbsnews.com",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 90,
+          "excerpt": "ChatGPT... is acquiring new users faster than the most popular consumer apps created to date."
+        }
+      ],
+      "seconds": 16.6
+    },
+    {
+      "case_id": "EV-040",
+      "category": "technology",
+      "topic": "Origin of 'bug'",
+      "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 65.635,
+      "evidenceScore": 68.23,
+      "sourceBasedScore": 67.711,
+      "llmConfidence": 55,
+      "checks": [],
+      "summary": "The term 'computer bug' predates the 1947 moth incident, but the incident popularized the term.",
+      "longSummary": "While the 1947 incident involving a moth found in the Harvard Mark II computer is often cited as the first 'computer bug,' the term 'bug' was already in use by electrical engineers before this event to describe faults in devices. Thus, the claim is partially true but lacks complete context.",
+      "claimParts": [
+        "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947."
+      ],
+      "keySources": [
+        {
+          "domain": "history.navy.mil",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 100,
+          "excerpt": "First actual case of bug being found."
+        },
+        {
+          "domain": "commons.wikimedia.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "First actual case of bug being found."
+        },
+        {
+          "domain": "computerhistory.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "First actual case of bug being found."
+        },
+        {
+          "domain": "maketecheasier.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "First actual case of bug being found."
+        }
+      ],
+      "seconds": 15.4
+    },
+    {
+      "case_id": "EV-044",
+      "category": "economics",
+      "topic": "Bitcoin in El Salvador",
+      "claim": "El Salvador made Bitcoin legal tender in 2021 but dropped that status in 2025 as part of a deal with the IMF.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "TRUE",
+      "confidence": 91,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 60.6332,
+      "evidenceScore": 99.97,
+      "sourceBasedScore": 92.1026,
+      "llmConfidence": 90,
+      "checks": [],
+      "summary": "El Salvador dropped Bitcoin's legal tender status in 2025 as part of an IMF deal.",
+      "longSummary": "In February 2025, Bitcoin was rescinded as legal tender in El Salvador, as confirmed by multiple Tier 1 sources including the IMF and Reuters. This change was part of reforms adopted to comply with conditions for an international loan from the IMF.",
+      "claimParts": [
+        "El Salvador dropped Bitcoin's status as legal tender in 2025 as part of a deal with the IMF."
+      ],
+      "keySources": [
+        {
+          "domain": "imf.org",
+          "stance": "supports",
+          "credibility": 90,
+          "relevance": 100,
+          "excerpt": "Prior actions have effectively laid the groundwork for mitigating key risks associated with BTC and removed the essential features of its legal tender status."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 100,
+          "excerpt": "In February 2025, bitcoin was rescinded as legal tender in El Salvador."
+        },
+        {
+          "domain": "france24.com",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 87,
+          "excerpt": "Merchants in El Salvador, the first country to make bitcoin legal tender, will no longer be obliged to accept the cryptocurrency as payment, under a reform adopted to comply with conditions for an international loan."
+        },
+        {
+          "domain": "reuters.com",
+          "stance": "supports",
+          "credibility": 100,
+          "relevance": 80,
+          "excerpt": "the government struck a $1.4 billion loan deal with the International Monetary Fund (IMF) that scaled back its bitcoin embrace"
+        }
+      ],
+      "seconds": 15.1
+    },
+    {
+      "case_id": "EV-049",
+      "category": "economics",
+      "topic": "COVID-19 unemployment",
+      "claim": "US unemployment hit 14.7% in April 2020, higher than at any point during the Great Depression.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 67,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 71.0613,
+      "evidenceScore": 65.93,
+      "sourceBasedScore": 66.9563,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"US unemployment hit 14.7% in April 2020.\" is true, but \"US unemployment was higher than at any point during the Great Depression.\" is false, so the claim is…",
+      "longSummary": "Part 1 — \"US unemployment hit 14.7% in April 2020.\" — is true: Multiple Tier 1 sources confirm that the unemployment rate reached 14.7% in April 2020. Part 2 — \"US unemployment was higher than at any point during the Great Depression.\" — is false: The highest unemployment rate during the Great Depression was approximately 25%, which is significantly higher than 14.7%. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "US unemployment hit 14.7% in April 2020.",
+        "US unemployment was higher than at any point during the Great Depression."
+      ],
+      "keySources": [
+        {
+          "domain": "cnn.com",
+          "stance": "supports",
+          "credibility": 85,
+          "relevance": 100,
+          "excerpt": "The unemployment rate soared to 14.7% in April, its highest level since the BLS started recording the monthly rate in 1948."
+        },
+        {
+          "domain": "washingtonpost.com",
+          "stance": "supports",
+          "credibility": 88,
+          "relevance": 93,
+          "excerpt": "The U.S. unemployment rate jumped to 14.7 percent in April, the highest level since the Great Depression."
+        },
+        {
+          "domain": "gramener.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "the national unemployment rate hit a record high of 14.7% in April 2020, the highest rate since the Great Depression."
+        },
+        {
+          "domain": "cnbc.com",
+          "stance": "supports",
+          "credibility": 86,
+          "relevance": 83,
+          "excerpt": "sending the unemployment rate skyrocketing to 14.7%, the Labor Department reported Friday."
+        }
+      ],
+      "seconds": 17.8
+    },
+    {
+      "case_id": "EV-057",
+      "category": "general-knowledge",
+      "topic": "Daddy longlegs myth",
+      "claim": "Daddy longlegs spiders have the most potent venom of any spider, but their fangs are too short to bite humans.",
+      "expected": "FALSE/LIKELY_FALSE",
+      "expected_verdict": "FALSE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 92,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 55.6565,
+      "evidenceScore": 99.06,
+      "sourceBasedScore": 90.3793,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Daddy longlegs spiders have the most potent venom of any spider.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Daddy longlegs spiders have the most potent venom of any spider.\" — is false: Sources confirm that daddy longlegs do not have venom that is potent, and some state they lack venom entirely. Part 2 — \"Daddy longlegs spiders have fangs that are too short to bite humans.\" — is false: While their fangs are small, they can bite humans, although it is unlikely. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Daddy longlegs spiders have the most potent venom of any spider.",
+        "Daddy longlegs spiders have fangs that are too short to bite humans."
+      ],
+      "keySources": [
+        {
+          "domain": "nationalgeographic.com",
+          "stance": "contradicts",
+          "credibility": 80,
+          "relevance": 85,
+          "excerpt": "That bit about the potency of daddy longlegs venom? It’s utter hogwash. Because daddy longlegs don’t have venom"
+        },
+        {
+          "domain": "entomology.ucr.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 85,
+          "excerpt": "So, if this legend is false, why has it persisted all these years? [...] The short answer: no."
+        },
+        {
+          "domain": "spiders.ucr.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 85,
+          "excerpt": "Here, the myth is incorrect at least in making claims that have no basis in known facts."
+        },
+        {
+          "domain": "backyardbuddies.org.au",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 85,
+          "excerpt": "Unfortunately this is not true."
+        }
+      ],
+      "seconds": 15.5
+    },
+    {
+      "case_id": "EV-060",
+      "category": "general-knowledge",
+      "topic": "Unihemispheric sleep",
+      "claim": "Dolphins sleep with one half of their brain at a time, and they are the only animals that do this.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "contested",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 59.3029,
+      "evidenceScore": 52.03,
+      "sourceBasedScore": 53.4846,
+      "llmConfidence": 90,
+      "checks": [
+        "credible_sources_conflict:limited_to_mixed",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Dolphins sleep with one half of their brain at a time.\" is true, but \"Dolphins are the only animals that do this.\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"Dolphins sleep with one half of their brain at a time.\" — is true: Tier 1 sources confirm that dolphins engage in unihemispheric slow wave sleep, allowing one half of their brain to rest while the other remains alert. Part 2 — \"Dolphins are the only animals that do this.\" — is false: Other mammals, such as fur seals and sea lions, also exhibit unihemispheric sleep, contradicting the claim that dolphins are the only ones. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Dolphins sleep with one half of their brain at a time.",
+        "Dolphins are the only animals that do this."
+      ],
+      "keySources": [
+        {
+          "domain": "scientificamerican.com",
+          "stance": "contradicts",
+          "credibility": 80,
+          "relevance": 87,
+          "excerpt": "It would take later experiments to determine what was happening in cetacean brains."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 78,
+          "excerpt": "Dolphins sleep one half of their brain at a time presumably to avoid drowning – called unihemispheric slow wave sleep."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "contradicts",
+          "credibility": 94,
+          "relevance": 76,
+          "excerpt": "Some mammals (whales, dolphins, fur seals, sea lions) sleep with one hemisphere of the brain being asleep while the other is awake."
+        },
+        {
+          "domain": "dolphincommunicationproject.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 87,
+          "excerpt": "unihemispheric slow-wave sleep. This allows for one half of their brain to go offline while the other stays awake, so dolphins can continue swimming, watch for predators, and return to the surface to breathe with the awake part of their brain."
+        }
+      ],
+      "seconds": 19.3
+    },
+    {
+      "case_id": "EV-063",
+      "category": "history",
+      "topic": "Flat Earth myth",
+      "claim": "Christopher Columbus proved the Earth was round at a time when most educated Europeans believed it was flat.",
+      "expected": "FALSE/LIKELY_FALSE",
+      "expected_verdict": "FALSE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 93,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 59.0916,
+      "evidenceScore": 99.87,
+      "sourceBasedScore": 91.7143,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Christopher Columbus proved the Earth is round.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Christopher Columbus proved the Earth is round.\" — is false: Columbus did not set out to prove the Earth was round; educated Europeans already knew it was spherical. Part 2 — \"Most educated Europeans believed the Earth was flat.\" — is false: Most educated Europeans knew the Earth was round long before Columbus's voyages. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Christopher Columbus proved the Earth is round.",
+        "Most educated Europeans believed the Earth was flat."
+      ],
+      "keySources": [
+        {
+          "domain": "pwg.gsfc.nasa.gov",
+          "stance": "contradicts",
+          "credibility": 96,
+          "relevance": 81,
+          "excerpt": "Christopher Columbus too knew that the Earth was round"
+        },
+        {
+          "domain": "csmonitor.com",
+          "stance": "contradicts",
+          "credibility": 80,
+          "relevance": 83,
+          "excerpt": "Columbus did not embark on his journey hoping to prove the Earth was round. Almost everyone already knew that already."
+        },
+        {
+          "domain": "britannica.com",
+          "stance": "contradicts",
+          "credibility": 55,
+          "relevance": 94,
+          "excerpt": "Columbus’s contemporaries never thought that the world was flat. Educated Europeans had known that the Earth was spherical in shape since at least the early 7th century."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 80,
+          "excerpt": "When Columbus lived, people thought that the Earth was flat. They believed the Atlantic Ocean to be filled with monsters... Columbus had to fight these foolish beliefs in order to get men to sail with him."
+        }
+      ],
+      "seconds": 16.9
+    },
+    {
+      "case_id": "EV-067",
+      "category": "history",
+      "topic": "Library of Alexandria",
+      "claim": "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 60,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 1,
+      "aggregateUsefulness": 62.24,
+      "evidenceScore": 46.5,
+      "sourceBasedScore": 49.648,
+      "llmConfidence": 75,
+      "checks": [],
+      "summary": "The evidence is too weak or uneven to lean clearly either way.",
+      "longSummary": "The evidence is too weak or uneven to lean clearly either way. Of the sources checked, no sources back the claim and 1 source contradicts it.",
+      "claimParts": [
+        "The Library of Alexandria was destroyed in one great fire set by Julius Caesar in 48 BC."
+      ],
+      "keySources": [
+        {
+          "domain": "jaypenner.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 93,
+          "excerpt": "Ultimately, based on the oldest sources, it seems reasonable to infer that some damage may have occurred to the library — but not to the extent portrayed. Caesar did not 'destroy' the library in its entirety."
+        }
+      ],
+      "seconds": 13.1
+    },
+    {
+      "case_id": "EV-070",
+      "category": "history",
+      "topic": "Daylight saving time",
+      "claim": "Daylight saving time was introduced to help farmers, and the US first adopted it in 1918.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 62,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 60.7889,
+      "evidenceScore": 52.1,
+      "sourceBasedScore": 53.8378,
+      "llmConfidence": 75,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"The US first adopted it in 1918.\" is true, but \"Daylight saving time was introduced to help farmers.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Daylight saving time was introduced to help farmers.\" — is false: Farmers opposed daylight saving time when it was introduced in 1918, contradicting the claim. Part 2 — \"The US first adopted it in 1918.\" — is true: The US did adopt daylight saving time in 1918 as part of the Standard Time Act. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Daylight saving time was introduced to help farmers.",
+        "The US first adopted it in 1918."
+      ],
+      "keySources": [
+        {
+          "domain": "cbsnews.com",
+          "stance": "contradicts",
+          "credibility": 84,
+          "relevance": 85,
+          "excerpt": "the farmers didn't support daylight saving time in 1918 when the United States adopted it"
+        },
+        {
+          "domain": "cbsnews.com",
+          "stance": "contradicts",
+          "credibility": 84,
+          "relevance": 86,
+          "excerpt": "farmers were among the practice's loudest opponents when it was introduced in 1918"
+        },
+        {
+          "domain": "sites.psu.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 91,
+          "excerpt": "The U.S. did not adopt Daylight Saving Time until the March 19, 1918, 'Standard Time Act'"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 87,
+          "excerpt": "farmers have been one of the strongest lobbying groups against DST since it was first implemented"
+        }
+      ],
+      "seconds": 16.7
+    },
+    {
+      "case_id": "EV-071",
+      "category": "politics",
+      "topic": "Nancy Pelosi speakership",
+      "claim": "Nancy Pelosi was the first woman to serve as Speaker of the US House, and she held the post in two separate stints.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "TRUE",
+      "confidence": 94,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 69.7252,
+      "evidenceScore": 99.93,
+      "sourceBasedScore": 93.889,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Nancy Pelosi was the first woman to serve as Speaker and held the post twice.",
+      "longSummary": "Nancy Pelosi became the first woman to serve as Speaker of the US House in 2007 and held the position again from 2019 to 2023. This is confirmed by multiple credible sources, including CNN and BBC.",
+      "claimParts": [
+        "Nancy Pelosi was the first woman to serve as Speaker of the US House.",
+        "Nancy Pelosi held the post in two separate stints."
+      ],
+      "keySources": [
+        {
+          "domain": "cnn.com",
+          "stance": "supports",
+          "credibility": 85,
+          "relevance": 84,
+          "excerpt": "Pelosi becomes the speaker of the House when the new congress begins in January 2007. She is the first female speaker of the House"
+        },
+        {
+          "domain": "thehill.com",
+          "stance": "supports",
+          "credibility": 78,
+          "relevance": 88,
+          "excerpt": "She has had two separate stints as House speaker"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 84,
+          "excerpt": "She was the first woman to hold the office."
+        },
+        {
+          "domain": "bbc.com",
+          "stance": "supports",
+          "credibility": 91,
+          "relevance": 76,
+          "excerpt": "Pelosi, the former Speaker of the US House of Representatives, says she will seek re-election next November. [...] was first elected to her San Francisco district in 1987, before serving two terms as speaker between 2007-2011 and 2019-2023."
+        }
+      ],
+      "seconds": 18.9
+    },
+    {
+      "case_id": "EV-072",
+      "category": "politics",
+      "topic": "Removal of Kevin McCarthy",
+      "claim": "Kevin McCarthy became the first House Speaker ever removed by a vote of the House, and Mike Johnson replaced him the very next day.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 55.9027,
+      "evidenceScore": 100,
+      "sourceBasedScore": 91.1805,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false_without_contradicting_source:at_most_mixed"
+      ],
+      "summary": "\"Kevin McCarthy became the first House Speaker ever removed by a vote of the House.\" is true, but \"Mike Johnson replaced him the very next day.\" is false, so…",
+      "longSummary": "Part 1 — \"Kevin McCarthy became the first House Speaker ever removed by a vote of the House.\" — is true: Multiple Tier 1 sources confirm that McCarthy was the first House Speaker removed by a vote. Part 2 — \"Mike Johnson replaced him the very next day.\" — is false: Mike Johnson was elected as Speaker on October 25, not the day after McCarthy's removal. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Kevin McCarthy became the first House Speaker ever removed by a vote of the House.",
+        "Mike Johnson replaced him the very next day."
+      ],
+      "keySources": [
+        {
+          "domain": "washingtonpost.com",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 87,
+          "excerpt": "the first time in history to remove its leader"
+        },
+        {
+          "domain": "latimes.com",
+          "stance": "supports",
+          "credibility": 95,
+          "relevance": 91,
+          "excerpt": "ending weeks of leaderless chaos that followed the Oct. 3 ouster of Bakersfield‘s Rep. Kevin McCarthy"
+        },
+        {
+          "domain": "aljazeera.com",
+          "stance": "supports",
+          "credibility": 92,
+          "relevance": 87,
+          "excerpt": "the first House speaker in US history to be removed from the role in a congressional vote"
+        },
+        {
+          "domain": "cbsnews.com",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 82,
+          "excerpt": "McCarthy is the first to be ousted through a vote"
+        }
+      ],
+      "seconds": 18.8
+    },
+    {
+      "case_id": "EV-076",
+      "category": "politics",
+      "topic": "Jacinda Ardern successor",
+      "claim": "Jacinda Ardern stepped down as New Zealand prime minister in 2023 and was replaced by Christopher Luxon.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 72,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 3,
+      "aggregateUsefulness": 60.16,
+      "evidenceScore": 55.3,
+      "sourceBasedScore": 56.272,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Jacinda Ardern stepped down as New Zealand prime minister in 2023.\" is true, but \"Jacinda Ardern was replaced by Christopher Luxon.\" is false, so the claim …",
+      "longSummary": "Part 1 — \"Jacinda Ardern stepped down as New Zealand prime minister in 2023.\" — is true: Sources confirm that Jacinda Ardern stepped down as prime minister in January 2023. Part 2 — \"Jacinda Ardern was replaced by Christopher Luxon.\" — is false: Sources indicate that Chris Hipkins replaced Jacinda Ardern, not Christopher Luxon. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Jacinda Ardern stepped down as New Zealand prime minister in 2023.",
+        "Jacinda Ardern was replaced by Christopher Luxon."
+      ],
+      "keySources": [
+        {
+          "domain": "npr.org",
+          "stance": "contradicts",
+          "credibility": 98,
+          "relevance": 90,
+          "excerpt": "Her departure left Hipkins, 45, to take over as leader."
+        },
+        {
+          "domain": "aljazeera.com",
+          "stance": "supports",
+          "credibility": 92,
+          "relevance": 90,
+          "excerpt": "New Zealand has had a caretaker government since voters ended the six-year reign of the centre-left Labour government in October’s elections."
+        },
+        {
+          "domain": "pbs.org",
+          "stance": "contradicts",
+          "credibility": 80,
+          "relevance": 90,
+          "excerpt": "His party won 27 percent of the vote, trailing the conservative National Party by more than 10 points."
+        }
+      ],
+      "seconds": 17
+    },
+    {
+      "case_id": "EV-078",
+      "category": "politics",
+      "topic": "Angela Merkel chancellorship",
+      "claim": "Angela Merkel was German chancellor for 16 years and chose not to run for a fifth term in 2021.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "easy",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 95,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 76.1649,
+      "evidenceScore": 99.99,
+      "sourceBasedScore": 95.225,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Both parts of the claim about Angela Merkel are true.",
+      "longSummary": "Angela Merkel served as Chancellor of Germany for 16 years, from 2005 to 2021. She announced that she would not run for a fifth term in the 2021 election, confirming her decision to step down from political office.",
+      "claimParts": [
+        "Angela Merkel was German chancellor for 16 years.",
+        "Angela Merkel chose not to run for a fifth term in 2021."
+      ],
+      "keySources": [
+        {
+          "domain": "cnbc.com",
+          "stance": "supports",
+          "credibility": 86,
+          "relevance": 95,
+          "excerpt": "Angela Merkel said Monday she will not seek a fifth term as chancellor, effectively beginning the winding down of her time as German leader."
+        },
+        {
+          "domain": "pbs.org",
+          "stance": "supports",
+          "credibility": 80,
+          "relevance": 95,
+          "excerpt": "\"I will not run as candidate for chancellor in the 2021 election, and will not seek re-election to the German parliament.\""
+        },
+        {
+          "domain": "dw.com",
+          "stance": "supports",
+          "credibility": 85,
+          "relevance": 85,
+          "excerpt": "Two years ago, Merkel made clear that she would not seek reelection in 2021. When she goes, she'll have served for 16 years."
+        },
+        {
+          "domain": "dw.com",
+          "stance": "supports",
+          "credibility": 85,
+          "relevance": 90,
+          "excerpt": "Chancellor Angela Merkel has rejected intimations she might run for a 5th term in 2021."
+        }
+      ],
+      "seconds": 17.7
+    },
+    {
+      "case_id": "EV-080",
+      "category": "politics",
+      "topic": "Nelson Mandela presidency",
+      "claim": "Nelson Mandela spent 27 years in prison and then served two full terms as president of South Africa.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 75.339,
+      "evidenceScore": 99.91,
+      "sourceBasedScore": 94.9958,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false_without_contradicting_source:at_most_mixed"
+      ],
+      "summary": "\"Nelson Mandela spent 27 years in prison.\" is true, but \"Nelson Mandela served two full terms as president of South Africa.\" is false, so the claim is only p…",
+      "longSummary": "Part 1 — \"Nelson Mandela spent 27 years in prison.\" — is true: Multiple Tier 1 and Tier 2 sources confirm that Mandela spent 27 years in prison. Part 2 — \"Nelson Mandela served two full terms as president of South Africa.\" — is false: Credible sources indicate that Mandela served only one term as president. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Nelson Mandela spent 27 years in prison.",
+        "Nelson Mandela served two full terms as president of South Africa."
+      ],
+      "keySources": [
+        {
+          "domain": "un.org",
+          "stance": "supports",
+          "credibility": 91,
+          "relevance": 93,
+          "excerpt": "Nelson Mandela spent 27 years in prison in the course of his struggle."
+        },
+        {
+          "domain": "pbs.org",
+          "stance": "supports",
+          "credibility": 80,
+          "relevance": 90,
+          "excerpt": "In all, Mandela was imprisoned for 27 years, 18 of those on Robben Island."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 90,
+          "excerpt": "Mandela served 27 years in prison, initially on Robben Island, and later in Pollsmoor Prison and Victor Verster Prison."
+        },
+        {
+          "domain": "theelders.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 95,
+          "excerpt": "In 1994 he was elected President in South Africa’s first non-racial elections – the first time that Mandela himself was able to vote in his own country."
+        }
+      ],
+      "seconds": 16.4
+    },
+    {
+      "case_id": "EV-083",
+      "category": "health",
+      "topic": "Semaglutide brands",
+      "claim": "Ozempic started out as a diabetes drug, and the FDA has approved Ozempic itself for weight loss.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "paraphrase"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 66,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 65.691,
+      "evidenceScore": 66.07,
+      "sourceBasedScore": 65.9942,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Ozempic started out as a diabetes drug.\" is true, but \"The FDA has approved Ozempic for weight loss.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Ozempic started out as a diabetes drug.\" — is true: Ozempic was first approved in 2017 for type 2 diabetes treatment. Part 2 — \"The FDA has approved Ozempic for weight loss.\" — is false: Ozempic is not FDA-approved for weight loss; Wegovy is the approved drug for that purpose. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Ozempic started out as a diabetes drug.",
+        "The FDA has approved Ozempic for weight loss."
+      ],
+      "keySources": [
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 89,
+          "excerpt": "In 2017, Ozempic was first approved for use in the USA to treat type II diabetes. In 2021, Wegovy was also approved for the US market but as a weight loss drug."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 83,
+          "excerpt": "Semaglutide which is given subcutaneously was first approved by the FDA in 2017 for the use of type 2 diabetes management under the brand name of Ozempic® . Since then, semaglutide has been approved to treat individuals with chronic obesity, to aid in weight loss."
+        },
+        {
+          "domain": "gradstudies.musc.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 89,
+          "excerpt": "its flagship drug, Ozempic (semaglutide), had been FDA-approved as a diabetes treatment for several years when the pandemic began. But in the middle of 2021, during the peak of the pandemic, semaglutide was approved for weight loss under a new name: Wegovy."
+        },
+        {
+          "domain": "forbes.com",
+          "stance": "contradicts",
+          "credibility": 80,
+          "relevance": 83,
+          "excerpt": "Ozempic is not FDA-approved for weight loss."
+        }
+      ],
+      "seconds": 15.6
+    },
+    {
+      "case_id": "EV-085",
+      "category": "health",
+      "topic": "Polio eradication progress",
+      "claim": "Wild polio cases have dropped by more then 99% since 1988, and the virus is now endemic only in Pakistan and Afghanistan.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "typo",
+        "multi-part",
+        "numeric"
+      ],
+      "got": "TRUE",
+      "confidence": 95,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 6,
+      "aggregateUsefulness": 72.1608,
+      "evidenceScore": 100,
+      "sourceBasedScore": 94.4322,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Wild polio cases have dropped by over 99% since 1988, and the virus is now endemic only in Pakistan and Afghanistan.",
+      "longSummary": "Wild poliovirus cases have decreased by over 99% since 1988, from an estimated 350,000 cases to just a handful today. Currently, wild poliovirus type 1 is endemic only in Pakistan and Afghanistan, as confirmed by multiple credible sources.",
+      "claimParts": [
+        "Wild polio cases have dropped by more than 99% since 1988.",
+        "The virus is now endemic only in Pakistan and Afghanistan."
+      ],
+      "keySources": [
+        {
+          "domain": "who.int",
+          "stance": "supports",
+          "credibility": 95,
+          "relevance": 94,
+          "excerpt": "Wild poliovirus cases have decreased by over 99% since 1988, from an estimated 350 000 cases in more than 125 endemic countries to 6 reported cases in 2021. Of the 3 strains of wild poliovirus (type 1, type 2 and type 3), wild poliovirus type 2 was eradicated in 1999 and wild poliovirus type 3 was eradicated in 2020. As at 2022, endemic wild poliovirus type 1 remains in two countries:  Pakistan and Afghanistan."
+        },
+        {
+          "domain": "nature.com",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 94,
+          "excerpt": "Since the launch of the Global Polio Eradication Initiative (GPEI) in 1988, the world has come close to eliminating wild poliovirus (WPV), with cases plummeting from hundreds of thousands annually to just a handful today. Two of the three WPV serotypes have been eradicated, and only serotype 1 (WPV1) remains in circulation, endemic to just two countries: Pakistan and Afghanistan."
+        },
+        {
+          "domain": "cdc.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 89,
+          "excerpt": "Since the Global Polio Eradication Initiative began in 1988, wild poliovirus (WPV) types 2 and 3 have been eradicated, and annual polio case numbers have decreased by >99.9%. WPV type 1 (WPV1) transmission remains endemic in Afghanistan and Pakistan."
+        },
+        {
+          "domain": "who.int",
+          "stance": "supports",
+          "credibility": 95,
+          "relevance": 83,
+          "excerpt": "Wild poliovirus cases have decreased by over 99% since 1988, from an estimated 350 000 cases in more than 125 endemic countries then, to two endemic countries)."
+        }
+      ],
+      "seconds": 20.9
+    },
+    {
+      "case_id": "EV-087",
+      "category": "health",
+      "topic": "Thalidomide today",
+      "claim": "Thalidomide caused thousands of birth defects and so is never prescribed to anyone today.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 71,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 53.9798,
+      "evidenceScore": 75.08,
+      "sourceBasedScore": 70.86,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Thalidomide caused thousands of birth defects.\" is true, but \"Thalidomide is never prescribed to anyone today.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Thalidomide caused thousands of birth defects.\" — is true: Tier 1 sources confirm that thalidomide caused severe birth defects in thousands of children. Part 2 — \"Thalidomide is never prescribed to anyone today.\" — is false: Tier 2 sources indicate that thalidomide is prescribed for certain medical conditions, including cancer. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Thalidomide caused thousands of birth defects.",
+        "Thalidomide is never prescribed to anyone today."
+      ],
+      "keySources": [
+        {
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 80,
+          "excerpt": "it became apparent in the 1960s that thalidomide treatment resulted in severe birth defects in thousands of children."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 74,
+          "excerpt": "thalidomide caused severe birth defects in over 10,000 children."
+        },
+        {
+          "domain": "archive.cdc.gov",
+          "stance": "supports",
+          "credibility": 94,
+          "relevance": 57,
+          "excerpt": "Thalidomide... caused thousands of infants to be affected by severe birth defects between 1958 and 1962."
+        },
+        {
+          "domain": "dana-farber.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 75,
+          "excerpt": "it became clear that it was responsible for birth defects in more than 10,000 children."
+        }
+      ],
+      "seconds": 14.8
+    },
+    {
+      "case_id": "EV-090",
+      "category": "health",
+      "topic": "First heart transplant",
+      "claim": "The first human-to-human heart transplant was carried out in the United States in 1967, and the patient lived for more than a year.",
+      "expected": "FALSE/LIKELY_FALSE",
+      "expected_verdict": "FALSE",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "FALSE",
+      "confidence": 90,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 5,
+      "aggregateUsefulness": 52.2776,
+      "evidenceScore": 95.13,
+      "sourceBasedScore": 86.5595,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"The first human-to-human heart transplant was carried out in the United States in 1967.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"The first human-to-human heart transplant was carried out in the United States in 1967.\" — is false: The first human-to-human heart transplant was performed by Christiaan Barnard in South Africa, not the United States. Part 2 — \"The patient lived for more than a year.\" — is false: The patient, Louis Washkansky, lived for only 18 days after the transplant. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "The first human-to-human heart transplant was carried out in the United States in 1967.",
+        "The patient lived for more than a year."
+      ],
+      "keySources": [
+        {
+          "domain": "stanmed.stanford.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 75,
+          "excerpt": "Washkansky lived 18 days."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 70
+        },
+        {
+          "domain": "med.stanford.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 73,
+          "excerpt": "Washkansky lived 18 days."
+        },
+        {
+          "domain": "hrsa.gov",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 76,
+          "excerpt": "Washkansky's life 18 days later."
+        }
+      ],
+      "seconds": 16.7
+    },
+    {
+      "case_id": "EV-093",
+      "category": "science",
+      "topic": "JWST orbit",
+      "claim": "The James Webb Space Telescope launched in 2021 and orbits Earth at roughly the same height as Hubble.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 72,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 56.4135,
+      "evidenceScore": 56.56,
+      "sourceBasedScore": 56.5307,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"The James Webb Space Telescope launched in 2021.\" is true, but \"The James Webb Space Telescope orbits Earth at roughly the same height as Hubble.\" is false,…",
+      "longSummary": "Part 1 — \"The James Webb Space Telescope launched in 2021.\" — is true: Multiple Tier 1 sources confirm that Webb launched on December 25, 2021. Part 2 — \"The James Webb Space Telescope orbits Earth at roughly the same height as Hubble.\" — is false: Tier 1 sources state that Webb orbits the Sun at a distance of about 1.5 million kilometers, not Earth. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "The James Webb Space Telescope launched in 2021.",
+        "The James Webb Space Telescope orbits Earth at roughly the same height as Hubble."
+      ],
+      "keySources": [
+        {
+          "domain": "science.nasa.gov",
+          "stance": "contradicts",
+          "credibility": 96,
+          "relevance": 100,
+          "excerpt": "it does not orbit around the Earth like the Hubble Space Telescope, it orbits the Sun 1.5 million kilometers (1 million miles) away"
+        },
+        {
+          "domain": "science.nasa.gov",
+          "stance": "contradicts",
+          "credibility": 96,
+          "relevance": 86,
+          "excerpt": "Webb orbits the Sun almost a million miles from Earth at a location known as L2."
+        },
+        {
+          "domain": "science.nasa.gov",
+          "stance": "contradicts",
+          "credibility": 96,
+          "relevance": 82,
+          "excerpt": "Webb orbits the Sun with Earth, roughly one million miles away from home around the second Lagrange or L2 point."
+        },
+        {
+          "domain": "science.nasa.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 79,
+          "excerpt": "NASA’s James Webb Space Telescope launched on December 25, 2021"
+        }
+      ],
+      "seconds": 18.6
+    },
+    {
+      "case_id": "EV-095",
+      "category": "science",
+      "topic": "Higgs boson",
+      "claim": "The Higgs boson was discovered at CERN in 2012, and Higgs and Englert won the Nobel Prize for predicting it the following year.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "TRUE",
+      "confidence": 94,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 7,
+      "aggregateUsefulness": 67.1238,
+      "evidenceScore": 99.96,
+      "sourceBasedScore": 93.3928,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Both parts of the claim are true regarding the Higgs boson discovery and the Nobel Prize.",
+      "longSummary": "The Higgs boson was discovered at CERN in 2012 by the ATLAS and CMS experiments. Peter Higgs and François Englert won the Nobel Prize in Physics in 2013 for their theoretical predictions related to this particle.",
+      "claimParts": [
+        "The Higgs boson was discovered at CERN in 2012.",
+        "Higgs and Englert won the Nobel Prize for predicting it in 2013."
+      ],
+      "keySources": [
+        {
+          "domain": "nature.com",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 91,
+          "excerpt": "The Nobel Prize in Physics 2013 has been awarded to François Englert and Peter Higgs \"for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider.\""
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 100,
+          "excerpt": "After a 40-year search, a subatomic particle with the expected properties was discovered in 2012 by the ATLAS and CMS experiments at the Large Hadron Collider (LHC) at CERN near Geneva, Switzerland. The new particle was subsequently confirmed to match the expected properties of a Higgs boson. Physicists from two of the three teams, Peter Higgs and François Englert, were awarded the Nobel Prize in Physics in 2013 for"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 91,
+          "excerpt": "On 8 October 2013, it was announced that Higgs and François Englert would share the 2013 Nobel Prize in Physics \"for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider.\""
+        },
+        {
+          "domain": "atlas.cern",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 96,
+          "excerpt": "On 4 July 2012, the ATLAS and CMS experiments at CERN announced that they had independently observed a new particle in the mass region of around 125 GeV: a particle consistent with the Higgs boson."
+        }
+      ],
+      "seconds": 21.6
+    },
+    {
+      "case_id": "EV-098",
+      "category": "science",
+      "topic": "Speed of sound and light in water",
+      "claim": "Sound travels faster in water than in air, and light also travels faster in water than in a vacuum.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 60,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 12,
+      "aggregateUsefulness": 55.6123,
+      "evidenceScore": 61.46,
+      "sourceBasedScore": 60.2905,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Sound travels faster in water than in air.\" is true, but \"Light travels faster in water than in a vacuum.\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"Sound travels faster in water than in air.\" — is true: Multiple credible sources confirm that sound travels faster in water (about 1,480 m/s) than in air (about 343 m/s). Part 2 — \"Light travels faster in water than in a vacuum.\" — is false: Credible sources state that light travels faster in a vacuum (approximately 300,000 km/s) than in water (about 225,000 km/s). Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Sound travels faster in water than in air.",
+        "Light travels faster in water than in a vacuum."
+      ],
+      "keySources": [
+        {
+          "domain": "space.com",
+          "stance": "supports",
+          "credibility": 80,
+          "relevance": 65,
+          "excerpt": "light can slow down slightly when it passes through an absorbing medium, like water"
+        },
+        {
+          "domain": "wtamu.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 87,
+          "excerpt": "Sound travels faster in water than in air."
+        },
+        {
+          "domain": "space.worldatlas.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 88,
+          "excerpt": "light slows down significantly. In water, it slows to about 225,000 kilometers per second"
+        },
+        {
+          "domain": "physics.stackexchange.com",
+          "stance": "contradicts",
+          "credibility": 30,
+          "relevance": 100,
+          "excerpt": "when light goes from vacuum to water, its speed decrease. Light travels faster than sound even in water."
+        }
+      ],
+      "seconds": 24.2
+    },
+    {
+      "case_id": "EV-099",
+      "category": "science",
+      "topic": "Octopus anatomy",
+      "claim": "Octopusses have three harts and copper-based blood.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "easy",
+      "features": [
+        "typo",
+        "multi-part"
+      ],
+      "got": "TRUE",
+      "confidence": 94,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 67.0032,
+      "evidenceScore": 99.01,
+      "sourceBasedScore": 92.6086,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Octopuses have three hearts and copper-based blood, both confirmed by credible sources.",
+      "longSummary": "Octopuses possess three hearts: one systemic heart and two branchial hearts that pump blood to the gills. Additionally, their blood is copper-based, utilizing hemocyanin, which turns blue when oxygenated. These facts are consistently supported by multiple credible sources.",
+      "claimParts": [
+        "Octopuses have three hearts.",
+        "Octopuses have copper-based blood."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 89,
+          "excerpt": "They have three hearts; a systemic or main heart that circulates blood around the body and two branchial or gill hearts that pump it through the two gills."
+        },
+        {
+          "domain": "marinebio.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "Octopuses run on three hearts and copper-based blood that turns blue."
+        },
+        {
+          "domain": "youtube.com",
+          "stance": "supports",
+          "credibility": 30,
+          "relevance": 100,
+          "excerpt": "Octopus blood is blue because heanin turns blue when it binds with oxygen, a copperbased system that once led early sailors to think injured octopuses were bleeding poison or ink."
+        },
+        {
+          "domain": "sciencefocus.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 90,
+          "excerpt": "the octopus' three hearts and blue copper-rich blood seals the deal."
+        }
+      ],
+      "seconds": 15
+    },
+    {
+      "case_id": "EV-103",
+      "category": "technology",
+      "topic": "First iPhone limits",
+      "claim": "The original iPhone launched in 2007 without 3G or support for third-party apps.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 5,
+      "aggregateUsefulness": 59.8678,
+      "evidenceScore": 61.67,
+      "sourceBasedScore": 61.3096,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"The original iPhone launched in 2007 without 3G.\" is true, but \"The original iPhone launched in 2007 without support for third-party apps.\" is false, so the…",
+      "longSummary": "Part 1 — \"The original iPhone launched in 2007 without 3G.\" — is true: The original iPhone did not support 3G, only GSM and EDGE. Part 2 — \"The original iPhone launched in 2007 without support for third-party apps.\" — is false: The original iPhone supported third-party web applications, although it did not have an App Store until 2008. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "The original iPhone launched in 2007 without 3G.",
+        "The original iPhone launched in 2007 without support for third-party apps."
+      ],
+      "keySources": [
+        {
+          "domain": "lowendmac.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 86,
+          "excerpt": "It wasn’t until iPhone OS 2.0 and the App Store launched in July 2008 that the iPhone allowed third-party software."
+        },
+        {
+          "domain": "appleinsider.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 89,
+          "excerpt": "the original iPhone was extremely expensive, didn't offer third-party apps"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 68,
+          "excerpt": "Apple announced that the iPhone would support third-party Ajax \"Ajax (programming)\" web applications"
+        },
+        {
+          "domain": "me.psu.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 65,
+          "excerpt": "with the original iPhone, in order to even run a non-Apple application, an iPhone owner had to first jailbreak his or her phone."
+        }
+      ],
+      "seconds": 15.8
+    },
+    {
+      "case_id": "EV-105",
+      "category": "technology",
+      "topic": "Musk Twitter purchase",
+      "claim": "Elon Musk bought Twitter for about $44 billion in 2022 and kept the company's name.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "MIXED",
+      "confidence": 53,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 59.5769,
+      "evidenceScore": 51.64,
+      "sourceBasedScore": 53.2274,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Elon Musk bought Twitter for about $44 billion in 2022.\" is true, but \"Elon Musk kept the company's name.\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"Elon Musk bought Twitter for about $44 billion in 2022.\" — is true: Multiple Tier 1 sources confirm Musk's acquisition of Twitter for approximately $44 billion. Part 2 — \"Elon Musk kept the company's name.\" — is false: Tier 1 sources indicate that Musk rebranded Twitter to X Corp, effectively ending the Twitter brand. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Elon Musk bought Twitter for about $44 billion in 2022.",
+        "Elon Musk kept the company's name."
+      ],
+      "keySources": [
+        {
+          "domain": "npr.org",
+          "stance": "supports",
+          "credibility": 98,
+          "relevance": 93,
+          "excerpt": "the company announced on Monday that it has accepted the Tesla CEO's $44 billion offer to take the company private."
+        },
+        {
+          "domain": "cnbc.com",
+          "stance": "contradicts",
+          "credibility": 96,
+          "relevance": 83,
+          "excerpt": "he's killing off the Twitter brand and the iconic blue bird in favor of X as part of an effort to turn his $44 billion acquisition into something that's genuinely his."
+        },
+        {
+          "domain": "nytimes.com",
+          "stance": "supports",
+          "credibility": 100,
+          "relevance": 80,
+          "excerpt": "Elon Musk and Twitter Reach Deal for Sale"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 93,
+          "excerpt": "Twitter's board publicly and unanimously accepted the buyout offer for $44 billion, and Twitter was to become a private company once the transaction was complete, sometime in 2022."
+        }
+      ],
+      "seconds": 17.3
+    },
+    {
+      "case_id": "EV-109",
+      "category": "technology",
+      "topic": "Berners-Lee and the internet",
+      "claim": "Tim Berners-Lee invented both the World Wide Web and the internet itself while at CERN in 1989.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part",
+        "paraphrase"
+      ],
+      "got": "FALSE",
+      "confidence": 91,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 8,
+      "aggregateUsefulness": 61.712,
+      "evidenceScore": 99.85,
+      "sourceBasedScore": 92.2224,
+      "llmConfidence": 90,
+      "checks": [],
+      "summary": "Tim Berners-Lee invented the World Wide Web, but he did not invent the internet.",
+      "longSummary": "Tim Berners-Lee proposed the World Wide Web in 1989 while at CERN, but the internet itself was developed earlier by other scientists, notably Vinton Cerf and Bob Kahn. Sources consistently confirm that Berners-Lee's work was specifically on the World Wide Web, not the internet as a whole.",
+      "claimParts": [
+        "Tim Berners-Lee invented both the World Wide Web and the internet while at CERN in 1989."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 91,
+          "excerpt": "He proposed an information management system on 12 March 1989 and implemented the first successful communication between a Hypertext Transfer Protocol (HTTP) client and server via the Internet in mid-November."
+        },
+        {
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "stance": "contradicts",
+          "credibility": 94,
+          "relevance": 82,
+          "excerpt": "Tim Berners-Lee at CERN in Switzerland commenced work on a system for distributing information across a network of different computers and operating systems which he called ‘the World Wide Web’."
+        },
+        {
+          "domain": "ones-and-zeroes.ghost.io",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "Berners-Lee pushed his idea to build a system that would associate the Hypertext with the Internet."
+        },
+        {
+          "domain": "customertrip.dotfoods.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 96,
+          "excerpt": "Berners-Lee proposed the web in March 1989, with the first website going live in 1991."
+        }
+      ],
+      "seconds": 18.6
+    },
+    {
+      "case_id": "EV-113",
+      "category": "technology",
+      "topic": "Ethereum Merge",
+      "claim": "Ethereum's 2022 Merge moved it to proof-of-stake, cut its energy use by over 99%, and made transaction fees much cheaper.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "numeric"
+      ],
+      "got": "MIXED",
+      "confidence": 58,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 51.0102,
+      "evidenceScore": 60.31,
+      "sourceBasedScore": 58.45,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Ethereum's 2022 Merge moved it to proof-of-stake.\" is true, but \"Ethereum's 2022 Merge made transaction fees much cheaper.\" is false, so the claim is only p…",
+      "longSummary": "Part 1 — \"Ethereum's 2022 Merge moved it to proof-of-stake.\" — is true: The Merge successfully transitioned Ethereum from proof-of-work to proof-of-stake on September 15, 2022. Part 2 — \"Ethereum's 2022 Merge cut its energy use by over 99%.\" — is true: The Merge reduced Ethereum's energy consumption by approximately 99.98% according to multiple credible sources. Part 3 — \"Ethereum's 2022 Merge made transaction fees much cheaper.\" — is false: Transaction fees in Ether have risen since the Merge, contradicting the claim that they became much cheaper. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Ethereum's 2022 Merge moved it to proof-of-stake.",
+        "Ethereum's 2022 Merge cut its energy use by over 99%.",
+        "Ethereum's 2022 Merge made transaction fees much cheaper."
+      ],
+      "keySources": [
+        {
+          "domain": "arxiv.org",
+          "stance": "contradicts",
+          "credibility": 82,
+          "relevance": 95,
+          "excerpt": "transaction fees in Ether for both Ether-only and ERC-20 transactions have risen since the merge."
+        },
+        {
+          "domain": "large.stanford.edu",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 95,
+          "excerpt": "This greatly reduced the energy consumption associated with PoW."
+        },
+        {
+          "domain": "ey.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "the transition would lower Ethereum’s energy use by 99.95%, making proof-of-stake roughly ~2000x more energy-efficient than proof-of-work."
+        },
+        {
+          "domain": "blockchain-observatory.ec.europa.eu",
+          "stance": "supports",
+          "credibility": 90,
+          "relevance": 70,
+          "excerpt": "The Merge reduced Ethereum's energy consumption by 99.98%."
+        }
+      ],
+      "seconds": 17
+    },
+    {
+      "case_id": "EV-115",
+      "category": "economics",
+      "topic": "End of the gold standard",
+      "claim": "Franklin Roosevelt took the US dollar off the gold standard in 1971.",
+      "expected": "FALSE/LIKELY_FALSE/MIXED",
+      "expected_verdict": "FALSE",
+      "difficulty": "hard",
+      "features": [
+        "date-trap",
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 90,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 4,
+      "aggregateUsefulness": 59.5284,
+      "evidenceScore": 93.17,
+      "sourceBasedScore": 86.4417,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Franklin Roosevelt took the US dollar off the gold standard in 1933, not 1971.",
+      "longSummary": "Franklin Roosevelt effectively ended the gold standard for domestic transactions in 1933. The gold standard for international convertibility was ended in 1971 under President Richard Nixon.",
+      "claimParts": [
+        "Franklin Roosevelt took the US dollar off the gold standard in 1971."
+      ],
+      "keySources": [
+        {
+          "domain": "stlouisfed.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 100,
+          "excerpt": "The U.S. came off the gold standard for domestic transactions in 1933 under President Franklin Roosevelt and ended international convertibility of the dollar to gold in 1971 under President Richard Nixon, effectively ending the gold standard in the U.S."
+        },
+        {
+          "domain": "shepherdess.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 89,
+          "excerpt": "In 1933 President Franklin D Roosevelt transitioned the dollar from the Gold Standard to a Limited or Quasi Gold Standard."
+        },
+        {
+          "domain": "moneymetals.com",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 93,
+          "excerpt": "Roosevelt effectively ended the gold standard for Americans."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 72,
+          "excerpt": "that valuation remained in effect until August 15, 1971, when President Nixon ended the gold standard."
+        }
+      ],
+      "seconds": 15.2
+    },
+    {
+      "case_id": "EV-116",
+      "category": "economics",
+      "topic": "Greek debt crisis",
+      "claim": "Greece received EU and IMF bailouts during its debt crisis and was forced out of the eurozone in 2015.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 73,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 3,
+      "aggregateUsefulness": 59.8561,
+      "evidenceScore": 62.58,
+      "sourceBasedScore": 62.0352,
+      "llmConfidence": 90,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"Greece received EU and IMF bailouts during its debt crisis.\" is true, but \"Greece was forced out of the eurozone in 2015.\" is false, so the claim is false o…",
+      "longSummary": "Part 1 — \"Greece received EU and IMF bailouts during its debt crisis.\" — is true: Multiple credible sources confirm that Greece received significant financial assistance from the EU and IMF during its debt crisis. Part 2 — \"Greece was forced out of the eurozone in 2015.\" — is false: Credible sources indicate that Greece remained in the eurozone throughout the crisis and completed its bailout program in 2018. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Greece received EU and IMF bailouts during its debt crisis.",
+        "Greece was forced out of the eurozone in 2015."
+      ],
+      "keySources": [
+        {
+          "domain": "cfr.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 93,
+          "excerpt": "Greece receives its final loan from European creditors, completing a bailout program begun in 2015, the country’s third since 2010."
+        },
+        {
+          "domain": "esm.europa.eu",
+          "stance": "contradicts",
+          "credibility": 90,
+          "relevance": 71,
+          "excerpt": "the third programme, agreed with the ESM in August 2015, enabled Greece to remain in the euro area"
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 81,
+          "excerpt": "The Greek government and the European Commission publicly supported Greece remaining in the eurozone during the 2015 crisis."
+        }
+      ],
+      "seconds": 17.9
+    },
+    {
+      "case_id": "EV-120",
+      "category": "economics",
+      "topic": "Trillion-dollar milestones",
+      "claim": "Apple was the first company in the world to be worth $1 trillion, and also the first to reach $2 trillion.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "numeric",
+        "date-trap"
+      ],
+      "got": "TRUE",
+      "confidence": 95,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 7,
+      "aggregateUsefulness": 73.1204,
+      "evidenceScore": 100,
+      "sourceBasedScore": 94.6241,
+      "llmConfidence": 95,
+      "checks": [],
+      "summary": "Apple was the first company to be worth both $1 trillion and $2 trillion.",
+      "longSummary": "Apple became the first company in history to reach a $1 trillion valuation on August 2, 2018, and it was also the first to surpass $2 trillion shortly thereafter. This is confirmed by multiple credible sources including BBC, NYT, and NPR.",
+      "claimParts": [
+        "Apple was the first company in the world to be worth $1 trillion",
+        "Apple was the first company to reach $2 trillion"
+      ],
+      "keySources": [
+        {
+          "domain": "bbc.com",
+          "stance": "supports",
+          "credibility": 91,
+          "relevance": 100,
+          "excerpt": "Apple beat Silicon Valley rivals such as Amazon and Microsoft to become the first to hit the $1 trillion valuation."
+        },
+        {
+          "domain": "nytimes.com",
+          "stance": "supports",
+          "credibility": 90,
+          "relevance": 100,
+          "excerpt": "In August 2018, Apple became the first American company ever to be worth $1 trillion, an achievement that took 42 years. It surged past $2 trillion two years later."
+        },
+        {
+          "domain": "npr.org",
+          "stance": "supports",
+          "credibility": 88,
+          "relevance": 100,
+          "excerpt": "Apple became the first private-sector company in history to be worth $1 trillion."
+        },
+        {
+          "domain": "cnbc.com",
+          "stance": "supports",
+          "credibility": 86,
+          "relevance": 92,
+          "excerpt": "Apple first reached a $1 trillion market cap on Aug. 2, 2018."
+        }
+      ],
+      "seconds": 16.8
+    },
+    {
+      "case_id": "EV-121",
+      "category": "economics",
+      "topic": "Icelandic banking collapse",
+      "claim": "Iceland's three biggest banks, including Kaupthing, all defaulted in the 2008 financial crisis.",
+      "expected": "TRUE/LIKELY_TRUE",
+      "expected_verdict": "TRUE",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "TRUE",
+      "confidence": 90,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 0,
+      "aggregateUsefulness": null,
+      "evidenceScore": null,
+      "sourceBasedScore": null,
+      "llmConfidence": 90,
+      "checks": [],
+      "summary": "Iceland's three largest banks defaulted during the 2008 financial crisis.",
+      "longSummary": "During the 2008 financial crisis, Iceland's three largest banks—Kaupthing, Landsbanki, and Glitnir—did indeed default. This event was a significant part of the broader financial turmoil that affected many countries and led to severe economic consequences for Iceland. The defaults were widely reported and are well-documented in historical accounts of the crisis.",
+      "claimParts": [
+        "Iceland's three biggest banks, including Kaupthing, all defaulted in the 2008 financial crisis."
+      ],
+      "keySources": [],
+      "seconds": 6.6
+    },
+    {
+      "case_id": "EV-123",
+      "category": "economics",
+      "topic": "TCJA wage promise",
+      "claim": "Cutting the corporate tax rate in the 2017 tax law raised average worker pay by $4,000 a year, as promised.",
+      "expected": "FALSE/LIKELY_FALSE/MIXED",
+      "expected_verdict": "FALSE",
+      "difficulty": "hard",
+      "features": [
+        "numeric",
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 80,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 3,
+      "aggregateUsefulness": 53.7666,
+      "evidenceScore": 79.16,
+      "sourceBasedScore": 74.0813,
+      "llmConfidence": 90,
+      "checks": [],
+      "summary": "The claim that the tax cut raised average worker pay by $4,000 is false.",
+      "longSummary": "Multiple sources indicate that the corporate tax cut did not lead to a significant increase in worker earnings. Studies found that the median worker saw no detectable change in earnings, and projections suggested a much smaller wage increase of about $750 per worker, far below the claimed $4,000. Confidence is below the \"certain\" level because the sources found are not strong or numerous enough to rule it out completely.",
+      "claimParts": [
+        "Cutting the corporate tax rate in the 2017 tax law raised average worker pay by $4,000 a year."
+      ],
+      "keySources": [
+        {
+          "domain": "cbpp.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 80,
+          "excerpt": "a study by economists from the Joint Committee on Taxation and the Federal Reserve Board found that workers in the bottom 90th percentile of their firm’s income scale saw 'no change in earnings' from the rate cut."
+        },
+        {
+          "domain": "cbpp.org",
+          "stance": "contradicts",
+          "credibility": 50,
+          "relevance": 79,
+          "excerpt": "the corporate tax cuts could on average increase wages by about $750 per worker, an 'order of magnitude below' proponents’ predictions"
+        },
+        {
+          "domain": "economics.ucla.edu",
+          "stance": "contradicts",
+          "credibility": 60,
+          "relevance": 71,
+          "excerpt": "the median worker saw no detectable change in earnings, but pay at the 95th percentile rose 1.1%"
+        }
+      ],
+      "seconds": 17.9
+    },
+    {
+      "case_id": "EV-127",
+      "category": "general-knowledge",
+      "topic": "Bats",
+      "claim": "Bats are blind, and they are the only mammals capable of true flight.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 59,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 10,
+      "aggregateUsefulness": 53.4358,
+      "evidenceScore": 59.99,
+      "sourceBasedScore": 58.6792,
+      "llmConfidence": 75,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Bats are the only mammals capable of true flight.\" is true, but \"Bats are blind.\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"Bats are blind.\" — is false: Bats are not blind; they can see and often have good eyesight, especially in low light. Part 2 — \"Bats are the only mammals capable of true flight.\" — is true: Bats are indeed the only mammals capable of powered flight, unlike other mammals that can only glide. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "Bats are blind.",
+        "Bats are the only mammals capable of true flight."
+      ],
+      "keySources": [
+        {
+          "domain": "nps.gov",
+          "stance": "supports",
+          "credibility": 60,
+          "relevance": 92,
+          "excerpt": "Bats are the only mammals capable of true flight."
+        },
+        {
+          "domain": "nmhealth.org",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 91,
+          "excerpt": "Bats are the only mammals capable of true flight."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 73,
+          "excerpt": "Bats are the only freely flying mammals. A few other mammals can glide or parachute: the best known are flying squirrels and flying lemurs."
+        },
+        {
+          "domain": "reddit.com",
+          "stance": "supports",
+          "credibility": 30,
+          "relevance": 90,
+          "excerpt": "Bats are the only mammals capable of true and sustained flight."
+        }
+      ],
+      "seconds": 24.1
+    },
+    {
+      "case_id": "EV-128",
+      "category": "general-knowledge",
+      "topic": "Lemming suicide",
+      "claim": "Lemmings commit mass suicide by jumping off cliffs, as filmed in Disney's 1958 documentary White Wilderness.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part",
+        "date-trap"
+      ],
+      "got": "FALSE",
+      "confidence": 93,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 8,
+      "aggregateUsefulness": 62.0242,
+      "evidenceScore": 99.97,
+      "sourceBasedScore": 92.3808,
+      "llmConfidence": 95,
+      "checks": [
+        "part_false:claim_false"
+      ],
+      "summary": "\"This was filmed in Disney's 1958 documentary White Wilderness.\" is true, but \"Lemmings commit mass suicide by jumping off cliffs.\" is false, so the claim is…",
+      "longSummary": "Part 1 — \"Lemmings commit mass suicide by jumping off cliffs.\" — is false: Credible sources confirm that lemmings do not commit mass suicide; this is a myth popularized by the Disney documentary. Part 2 — \"This was filmed in Disney's 1958 documentary White Wilderness.\" — is true: The claim that this myth was propagated in Disney's 1958 documentary 'White Wilderness' is supported by credible sources. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Lemmings commit mass suicide by jumping off cliffs.",
+        "This was filmed in Disney's 1958 documentary White Wilderness."
+      ],
+      "keySources": [
+        {
+          "domain": "npr.org",
+          "stance": "contradicts",
+          "credibility": 88,
+          "relevance": 98,
+          "excerpt": "the notion of the furry, little rodents following each other mindlessly off a cliff, to certain death, was popularized by 1958 Oscar-winning Disney documentary called \"White Wilderness.\""
+        },
+        {
+          "domain": "snopes.com",
+          "stance": "contradicts",
+          "credibility": 82,
+          "relevance": 93,
+          "excerpt": "What the audience then sees is what appears to be a horde of lemmings entering the Arctic sea by jumping off cliffs... not quite because they're simply committing suicide..."
+        },
+        {
+          "domain": "britannica.com",
+          "stance": "contradicts",
+          "credibility": 55,
+          "relevance": 96,
+          "excerpt": "But the biggest reason the myth endures? Deliberate fraud. For the 1958 Disney nature film White Wilderness, filmmakers eager for dramatic footage staged a lemming death."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "contradicts",
+          "credibility": 75,
+          "relevance": 85,
+          "excerpt": "It is noted for its propagation of the myth of lemming mass suicide."
+        }
+      ],
+      "seconds": 20.1
+    },
+    {
+      "case_id": "EV-137",
+      "category": "history",
+      "topic": "Vesuvius eruptions",
+      "claim": "Mount Vesuvius buried Pompeii in 79 AD and hasnt erupted since.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "typo",
+        "multi-part"
+      ],
+      "got": "LIKELY_FALSE",
+      "confidence": 71,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 53.9681,
+      "evidenceScore": 75.55,
+      "sourceBasedScore": 71.2336,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false:claim_false"
+      ],
+      "summary": "\"Mount Vesuvius buried Pompeii in 79 AD.\" is true, but \"Mount Vesuvius has not erupted since.\" is false, so the claim is false overall.",
+      "longSummary": "Part 1 — \"Mount Vesuvius buried Pompeii in 79 AD.\" — is true: Multiple credible sources confirm that the eruption of Mount Vesuvius in 79 AD destroyed and buried Pompeii under ash. Part 2 — \"Mount Vesuvius has not erupted since.\" — is false: Credible sources indicate that Mount Vesuvius has erupted multiple times since 79 AD, including significant eruptions in 1631, 1906, and 1944. Because not every part is correct, the claim as a whole is false.",
+      "claimParts": [
+        "Mount Vesuvius buried Pompeii in 79 AD.",
+        "Mount Vesuvius has not erupted since."
+      ],
+      "keySources": [
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 91,
+          "excerpt": "The eruption of Mount Vesuvius in 79 AD destroyed the Roman cities of Pompeii, Herculaneum, Oplontis, Stabiae and other settlements."
+        },
+        {
+          "domain": "en.wikipedia.org",
+          "stance": "supports",
+          "credibility": 75,
+          "relevance": 89,
+          "excerpt": "Pompeii and Herculaneum, obliterated and buried underneath massive pyroclastic surges and ashfall deposits, are the most famous examples."
+        },
+        {
+          "domain": "thehistoricalnovel.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 99,
+          "excerpt": "In 79CE, Mount Vesuvius, a volcano along the Bay of Naples, erupted catastrophically burying nearby towns in ash."
+        },
+        {
+          "domain": "history.com",
+          "stance": "supports",
+          "credibility": 30,
+          "relevance": 100,
+          "excerpt": "The eruption of Mount Vesuvius in 79 A.D. obliterated the Roman city of Pompeii, burying it under tons of volcanic ash."
+        }
+      ],
+      "seconds": 18.3
+    },
+    {
+      "case_id": "EV-142",
+      "category": "history",
+      "topic": "Magna Carta",
+      "claim": "King John agreed to Magna Carta in 1215, and it turned England into a democracy.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 2,
+      "aggregateUsefulness": 69.3329,
+      "evidenceScore": 88.8,
+      "sourceBasedScore": 84.9066,
+      "llmConfidence": 85,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false_without_contradicting_source:at_most_mixed"
+      ],
+      "summary": "\"King John agreed to the Magna Carta in 1215\" is true, but \"It turned England into a democracy\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"King John agreed to the Magna Carta in 1215\" — is true: Sources confirm that King John agreed to the Magna Carta in 1215 as a means to appease rebellious barons. Part 2 — \"It turned England into a democracy\" — is false: The Magna Carta did not establish democracy; it primarily limited the king's power and granted rights to wealthy landowners. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "King John agreed to the Magna Carta in 1215",
+        "It turned England into a democracy"
+      ],
+      "keySources": [
+        {
+          "domain": "bbc.co.uk",
+          "stance": "supports",
+          "credibility": 91,
+          "relevance": 86,
+          "excerpt": "King John agreed to the Magna Carta in 1215. It was the first written document that established the rule of law and limited the king's power and allowed the wealthy landowners to have a say on new taxes."
+        },
+        {
+          "domain": "battleofgeniuses.com",
+          "stance": "supports",
+          "credibility": 50,
+          "relevance": 97,
+          "excerpt": "This foundational idea laid the groundwork for the development of due process, ensuring that individuals could not be deprived of their liberty without fair legal proceedings."
+        }
+      ],
+      "seconds": 18.4
+    },
+    {
+      "case_id": "EV-144",
+      "category": "history",
+      "topic": "Wright brothers first flight",
+      "claim": "The Wright brothers made the first powered airplane flight in 1903 in their home town of Dayton, Ohio.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "medium",
+      "features": [
+        "multi-part"
+      ],
+      "got": "FALSE",
+      "confidence": 85,
+      "status": "verified",
+      "labelOk": false,
+      "rangeOk": false,
+      "pass": false,
+      "sources": 0,
+      "aggregateUsefulness": null,
+      "evidenceScore": null,
+      "sourceBasedScore": null,
+      "llmConfidence": 85,
+      "checks": [],
+      "summary": "The Wright brothers did not fly in Dayton, Ohio.",
+      "longSummary": "The Wright brothers made the first powered airplane flight on December 17, 1903, in Kitty Hawk, North Carolina, not Dayton, Ohio. This is a well-established historical fact.",
+      "claimParts": [
+        "The Wright brothers made the first powered airplane flight in 1903 in Dayton, Ohio."
+      ],
+      "keySources": [],
+      "seconds": 5.2
+    },
+    {
+      "case_id": "EV-145",
+      "category": "history",
+      "topic": "Space race firsts",
+      "claim": "The Soviet Union put the first human in space, but the US launched the first artificial satellite.",
+      "expected": "MIXED/LIKELY_FALSE",
+      "expected_verdict": "MIXED",
+      "difficulty": "hard",
+      "features": [
+        "multi-part"
+      ],
+      "got": "MIXED",
+      "confidence": 61,
+      "status": "verified",
+      "labelOk": true,
+      "rangeOk": true,
+      "pass": true,
+      "sources": 8,
+      "aggregateUsefulness": 63.4744,
+      "evidenceScore": 99.99,
+      "sourceBasedScore": 92.6869,
+      "llmConfidence": 95,
+      "checks": [
+        "llm_direction_contradicts_evidence:use_sources_only",
+        "part_false_without_contradicting_source:at_most_mixed"
+      ],
+      "summary": "\"The Soviet Union put the first human in space.\" is true, but \"The US launched the first artificial satellite.\" is false, so the claim is only partly true.",
+      "longSummary": "Part 1 — \"The Soviet Union put the first human in space.\" — is true: Yuri Gagarin from the Soviet Union was the first human in space, as confirmed by multiple Tier 1 sources. Part 2 — \"The US launched the first artificial satellite.\" — is false: The first artificial satellite, Sputnik 1, was launched by the Soviet Union, not the US. Because one part is true and another is not supported, the claim is only partly true.",
+      "claimParts": [
+        "The Soviet Union put the first human in space.",
+        "The US launched the first artificial satellite."
+      ],
+      "keySources": [
+        {
+          "domain": "space.com",
+          "stance": "supports",
+          "credibility": 80,
+          "relevance": 94,
+          "excerpt": "the Soviet Union launches Sputnik 1, the 1st artificial satellite, into orbit"
+        },
+        {
+          "domain": "nasa.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 85,
+          "excerpt": "the Soviet Union successfully launched Sputnik 1. The world’s first artificial satellite"
+        },
+        {
+          "domain": "un.org",
+          "stance": "supports",
+          "credibility": 91,
+          "relevance": 89,
+          "excerpt": "The Sputnik was the first artificial Earth satellite. The Soviet Union launched it into an elliptical low Earth orbit on October 4, 1957."
+        },
+        {
+          "domain": "nasa.gov",
+          "stance": "supports",
+          "credibility": 96,
+          "relevance": 79,
+          "excerpt": "Yuri Gagarin from the Soviet Union was the first human in space."
+        }
+      ],
+      "seconds": 16
+    }
+  ]
+}

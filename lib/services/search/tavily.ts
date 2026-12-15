@@ -23,6 +23,8 @@ import type {
 } from '../../search/types';
 import type { URLString, ISODateString } from '../../types/domain';
 import { toURLString, toISODateString } from '../../types/domain';
+import { SEARCH, TEXT_LIMITS } from '../../config/pipeline';
+import { requireEnv } from '../../config/env';
 
 // ─────────────────────────────────────────────────────────────
 // TAVILY API TYPES
@@ -67,19 +69,8 @@ export class TavilySearchProvider implements ISearchProvider {
     'factual', 'news', 'scientific', 'social',
   ];
 
-  private readonly apiKey: string;
+  private readonly apiKey = requireEnv('TAVILY_API_KEY');
   private readonly baseUrl = 'https://api.tavily.com/search';
-
-  constructor() {
-    const key = process.env['TAVILY_API_KEY'];
-    if (!key) {
-      throw new Error(
-        'TAVILY_API_KEY is not set. Add it to .env.local.\n' +
-        'Get your key at: https://app.tavily.com',
-      );
-    }
-    this.apiKey = key;
-  }
 
   async search(query: SearchQuery): Promise<SearchProviderResult> {
     const startedAt = Date.now();
@@ -89,7 +80,7 @@ export class TavilySearchProvider implements ISearchProvider {
       query:                query.text,
       search_depth:         this.selectDepth(query.type),
       topic:                query.type === 'news' ? 'news' : 'general',
-      max_results:          Math.min(query.options.maxResults, 20),
+      max_results:          Math.min(query.options.maxResults, SEARCH.tavilyMaxResults),
       include_answer:       false,
       include_raw_content:  false,
       exclude_domains:      query.options.blockedDomains ?? [],
@@ -107,7 +98,7 @@ export class TavilySearchProvider implements ISearchProvider {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(requestBody),
-        signal:  AbortSignal.timeout(15_000),
+        signal:  AbortSignal.timeout(SEARCH.timeoutMs),
       });
     } catch (err) {
       const isTimeout = err instanceof Error && err.name === 'TimeoutError';
@@ -116,7 +107,7 @@ export class TavilySearchProvider implements ISearchProvider {
         provider:  this.name,
         queryId:   query.id,
         code:      isTimeout ? 'timeout' : 'provider_down',
-        message:   isTimeout ? 'Tavily request timed out after 15s' : String(err),
+        message:   isTimeout ? `Tavily request timed out after ${SEARCH.timeoutMs / 1000}s` : String(err),
       };
     }
 
@@ -170,8 +161,6 @@ export class TavilySearchProvider implements ISearchProvider {
   }
 
   async fetchContent(url: URLString): Promise<PageContent | null> {
-    const startedAt = Date.now();
-
     const requestBody = {
       api_key:             this.apiKey,
       query:               `site:${url}`,
@@ -231,7 +220,7 @@ export class TavilySearchProvider implements ISearchProvider {
     return {
       url,
       title:         r.title.trim(),
-      snippet:       r.content.trim().slice(0, 500),
+      snippet:       r.content.trim().slice(0, TEXT_LIMITS.searchSnippetChars),
       publishedAt:   this.parseDate(r.published_date),
       domain,
       providerScore: r.score,

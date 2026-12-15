@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { auth, currentUser } from '@clerk/nextjs/server';
 import type { ApiResponse, VerifyResponse } from '@/lib/types/api';
 import type { VerificationResult, RankedSource } from '@/lib/types/domain';
-import { checkUsage, getOrCreateProfile, incrementUsage, isUnlimitedEmail } from '@/lib/db/usage';
+import { checkUsageFromMeta, decrementCredit, isAdminEmail } from '@/lib/db/usage';
 
 const BodySchema = z.object({
   input:     z.string().min(3).max(5000),
@@ -32,35 +32,41 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   // ── Usage limit check ─────────────────────────────────────
   const { userId } = await auth();
-  const userEmail: string | null = userId
-    ? ((await currentUser())?.emailAddresses[0]?.emailAddress ?? null)
-    : null;
+  let userEmail: string | null = null;
 
-  if (userId && !isUnlimitedEmail(userEmail)) {
-    try {
-      await getOrCreateProfile(userId, userEmail);
-      const stats = await checkUsage(userId, userEmail);
+  if (userId) {
+    const user = await currentUser();
+    userEmail = user?.emailAddresses[0]?.emailAddress ?? null;
+
+    if (!isAdminEmail(userEmail)) {
+      const stats = checkUsageFromMeta(
+        (user?.publicMetadata ?? {}) as Record<string, unknown>,
+        userEmail,
+      );
       if (!stats.allowed) {
-        return err(requestId, 'USAGE_LIMIT_EXCEEDED', 'Monthly investigation limit reached. Upgrade to Pro for more.', 429);
+        return err(requestId, 'USAGE_LIMIT_EXCEEDED', 'Free plan limit reached. Upgrade to Pro to continue.', 429);
       }
-    } catch (e) {
-      console.error('[verify] usage check failed:', e);
     }
   }
 
   try {
-    const { runVerificationPipeline } = await import('@/lib/agents/pipeline');
-    const result = await runVerificationPipeline({ requestId, rawInput: input, inputType });
+    // LangGraph-orchestrated pipeline (proposal tech stack: LangGraph + OpenRouter).
+    // To roll back to the original hand-written pipeline, swap this import for:
+    //   const { runVerificationPipeline } = await import('@/lib/agents/legacy/pipeline');
+    const { runLangGraphVerificationPipeline } = await import('@/lib/agents/langgraph/pipeline');
+    const result = await runLangGraphVerificationPipeline({ requestId, rawInput: input, inputType });
+
+    // Decrement one credit on success (fire-and-forget) — never when the check itself failed
+    if (userId && !isAdminEmail(userEmail) && result.status !== 'error') {
+      decrementCredit(userId, userEmail).catch((e) =>
+        console.error('[verify] credit decrement failed:', e),
+      );
+    }
 
     // Persist to Supabase — fire and forget, never blocks the response
     persistResult({ requestId, rawInput: input, inputType, result, sessionId }).catch((e) =>
       console.error('[DB] persist failed:', e),
     );
-
-    // Increment usage for authenticated non-unlimited users
-    if (userId && !isUnlimitedEmail(userEmail)) {
-      incrementUsage(userId).catch((e) => console.error('[DB] usage increment failed:', e));
-    }
 
     const response: ApiResponse<VerifyResponse> = {
       ok:        true,
@@ -76,7 +82,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 }
 
-// ─── Supabase persistence ─────────────────────────────────────
+// ─── Supabase persistence (best-effort, non-blocking) ─────────
 
 async function persistResult(opts: {
   requestId:  string;
@@ -85,69 +91,68 @@ async function persistResult(opts: {
   result:     VerificationResult;
   sessionId?: string;
 }): Promise<void> {
-  const { createServerClient } = await import('@/lib/db/client');
-  const db = createServerClient();
-  const now = new Date().toISOString();
+  try {
+    const { createServerClient } = await import('@/lib/db/client');
+    const db = createServerClient();
+    const now = new Date().toISOString();
 
-  // ── Map result → DB fields ────────────────────────────────
-  const hasVerdict = opts.result.status === 'verified' || opts.result.status === 'contested';
+    const r = opts.result;
+    const verdict = (r.status === 'verified' || r.status === 'contested') ? r.verdict : null;
 
-  const verRow = {
-    request_id:       opts.requestId,
-    session_id:       opts.sessionId ?? null,
-    raw_input:        opts.rawInput,
-    input_type:       opts.inputType,
-    status:           opts.result.status === 'error' ? 'error' : 'completed',
-    verdict_label:    hasVerdict ? opts.result.verdict.label : null,
-    confidence_score: hasVerdict ? opts.result.verdict.confidence : null,
-    short_summary:    hasVerdict ? opts.result.verdict.shortSummary : null,
-    long_summary:     hasVerdict ? opts.result.verdict.longSummary  : null,
-    nuances:          hasVerdict ? (opts.result.verdict.nuances ?? []) : null,
-    processing_ms:    opts.result.processingMs,
-    created_at:       now,
-    updated_at:       now,
-  };
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data: vRow, error: vErr } = await (db as any)
-    .from('verifications')
-    .insert(verRow)
-    .select('id')
-    .single();
-
-  if (vErr || !vRow) {
-    console.error('[DB] verifications insert:', vErr?.message);
-    return;
-  }
-
-  const verificationId = (vRow as { id: string }).id;
-
-  // ── Persist sources ───────────────────────────────────────
-  const sources: RankedSource[] = opts.result.sources ?? [];
-  if (sources.length > 0) {
-    const sourceRows = sources.map((s, i) => ({
-      verification_id:   verificationId,
-      url:               s.url,
-      domain:            s.domain,
-      title:             s.title,
-      snippet:           s.snippet,
-      full_text:         null,
-      published_at:      s.publishedAt ?? null,
-      fetched_at:        s.fetchedAt ?? now,
-      source_type:       s.type ?? 'unknown',
-      language:          s.language ?? 'en',
-      authors:           s.authors ?? [],
-      stance:            s.stance,
-      relevance_score:   Math.round(s.relevanceScore ?? 50),
-      credibility_score: Math.round(s.credibilityScore ?? 50),
-      composite_score:   Math.round(s.compositeScore ?? 50),
-      rank_position:     i,
-      ranking_factors:   s.rankingFactors ?? null,
-    }));
+    const verRow = {
+      request_id:       opts.requestId,
+      session_id:       opts.sessionId ?? null,
+      raw_input:        opts.rawInput,
+      input_type:       opts.inputType,
+      status:           r.status === 'error' ? 'error' : 'completed',
+      verdict_label:    verdict?.label ?? null,
+      confidence_score: verdict?.confidence ?? null,
+      short_summary:    verdict?.shortSummary ?? null,
+      long_summary:     verdict?.longSummary  ?? null,
+      nuances:          verdict ? (verdict.nuances ?? []) : null,
+      processing_ms:    r.processingMs,
+      created_at:       now,
+      updated_at:       now,
+    };
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error: sErr } = await (db as any).from('sources').insert(sourceRows);
-    if (sErr) console.error('[DB] sources insert:', sErr.message);
+    const { data: vRow, error: vErr } = await (db as any)
+      .from('verifications')
+      .insert(verRow)
+      .select('id')
+      .single();
+
+    if (vErr || !vRow) return;
+
+    const verificationId = (vRow as { id: string }).id;
+    const sources: RankedSource[] = opts.result.sources ?? [];
+
+    if (sources.length > 0) {
+      const sourceRows = sources.map((s, i) => ({
+        verification_id:   verificationId,
+        url:               s.url,
+        domain:            s.domain,
+        title:             s.title,
+        snippet:           s.snippet,
+        full_text:         null,
+        published_at:      s.publishedAt ?? null,
+        fetched_at:        s.fetchedAt ?? now,
+        source_type:       s.type ?? 'unknown',
+        language:          s.language ?? 'en',
+        authors:           s.authors ?? [],
+        stance:            s.stance,
+        relevance_score:   Math.round(s.relevanceScore ?? 50),
+        credibility_score: Math.round(s.credibilityScore ?? 50),
+        composite_score:   Math.round(s.compositeScore ?? 50),
+        rank_position:     i,
+        ranking_factors:   s.rankingFactors ?? null,
+      }));
+
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (db as any).from('sources').insert(sourceRows);
+    }
+  } catch {
+    // Supabase persistence is best-effort — never block or error the response
   }
 }
 

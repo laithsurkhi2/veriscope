@@ -11,9 +11,20 @@
  */
 
 import type { ImageInput } from '../types/domain';
-import type { AIGenerationAnalysis, ManipulationAnalysis } from '../types/api';
-import type { AnalysisErrorCode, ImageClaimExtraction, ImageEventVerification, ImageFinalVerdict } from './types';
+import type { AIGenerationAnalysis, ManipulationAnalysis, ReverseImageSearchResult } from '../types/api';
+import type { AnalysisErrorCode, ImageClaimExtraction, ImageFinalVerdict } from './types';
 import { IMAGE_CONSTRAINTS } from './types';
+
+// Domains whose presence in reverse-image results is strong evidence the image is authentic.
+// An image indexed by Wikipedia Commons or Getty Images is almost certainly a real photograph.
+const AUTHORITATIVE_DOMAINS = new Set([
+  'wikipedia.org', 'wikimedia.org', 'commons.wikimedia.org',
+  'gettyimages.com', 'gettyimages.co.uk',
+  'apnews.com', 'reuters.com',
+  'bbc.com', 'bbc.co.uk',
+  'nytimes.com', 'washingtonpost.com', 'theguardian.com',
+  'si.com', 'espn.com', 'goal.com', 'uefa.com', 'fifa.com',
+]);
 
 // ─────────────────────────────────────────────────────────────
 // VALIDATION
@@ -85,14 +96,23 @@ function verifyMagicBytes(buffer: Buffer, format: ImageInput['format']): string 
 // ─────────────────────────────────────────────────────────────
 
 export function deriveFinalVerdict(
-  aiGen:               AIGenerationAnalysis,
-  manipulation:        ManipulationAnalysis,
-  eventVerifications:  ImageEventVerification[],
-  claimExtraction?:    ImageClaimExtraction,
+  aiGen:          AIGenerationAnalysis,
+  manipulation:   ManipulationAnalysis,
+  claimExtraction?: ImageClaimExtraction,
+  reverseSearch?:   ReverseImageSearchResult,
 ): { finalVerdict: ImageFinalVerdict; finalSummary: string } {
 
-  // 1. AI-generated
-  if (aiGen.isLikelyAIGenerated && aiGen.confidence >= 70) {
+  const impliedEvent = claimExtraction?.entities.impliedEvent;
+
+  // Check for authoritative reverse-image sources (Wikipedia, Getty, AP, etc.)
+  // — strong indicator this is a genuine photograph.
+  const foundOnAuthoritativeSource = reverseSearch?.matchedUrls.some((m) => {
+    const d = m.domain.replace(/^www\./, '');
+    return AUTHORITATIVE_DOMAINS.has(d) || [...AUTHORITATIVE_DOMAINS].some((a) => d.endsWith(`.${a}`) || d === a);
+  }) ?? false;
+
+  // 1. AI-generated (≥ 65%)
+  if (aiGen.isLikelyAIGenerated && aiGen.confidence >= 65) {
     const generators = aiGen.detectedGenerators.length > 0
       ? ` Possible source: ${aiGen.detectedGenerators[0]!.name}.`
       : '';
@@ -104,8 +124,8 @@ export function deriveFinalVerdict(
     };
   }
 
-  // 2. Manipulated
-  if (manipulation.isLikelyManipulated && manipulation.confidence >= 75) {
+  // 2. Manipulated (≥ 70%)
+  if (manipulation.isLikelyManipulated && manipulation.confidence >= 70) {
     return {
       finalVerdict: 'manipulated',
       finalSummary:
@@ -114,64 +134,41 @@ export function deriveFinalVerdict(
     };
   }
 
-  // 3 & 4. Event fact-checking drives the verdict
-  if (eventVerifications.length > 0) {
-    const verdictData = eventVerifications.map((v) => {
-      if (v.result.status === 'verified' || v.result.status === 'contested') {
-        return { label: v.result.verdict.label, confidence: v.result.verdict.confidence };
-      }
-      return { label: 'UNVERIFIABLE', confidence: 0 };
-    });
+  // 3. Visual clean — no significant AI or manipulation signals
+  const aiClean    = !aiGen.isLikelyAIGenerated       && aiGen.confidence       < 40;
+  const manipClean = !manipulation.isLikelyManipulated && manipulation.confidence < 40;
 
-    const hasFalse        = verdictData.some((v) => v.label === 'FALSE' || v.label === 'LIKELY_FALSE');
-    const hasTrue         = verdictData.some((v) => v.label === 'TRUE'  || v.label === 'LIKELY_TRUE');
-    const allUnverifiable = verdictData.every((v) => v.label === 'UNVERIFIABLE');
-
-    // Maximum confidence among the FALSE-side verdicts
-    const maxFalseConf = verdictData
-      .filter((v) => v.label === 'FALSE' || v.label === 'LIKELY_FALSE')
-      .reduce((max, v) => Math.max(max, v.confidence), 0);
-
-    const impliedEvent = claimExtraction?.entities.impliedEvent;
-
-    // Require ≥ 78% confidence to call misleading — below that, the search may be
-    // finding current-state articles that make a historical truth look false.
-    if (hasFalse && !hasTrue && maxFalseConf >= 78) {
-      return {
-        finalVerdict: 'misleading',
-        finalSummary: impliedEvent
-          ? `The image appears visually realistic, but the event it depicts — "${impliedEvent}" — is contradicted by credible sources. The image is misleading.`
-          : `The event depicted in this image is contradicted by credible sources. Despite appearing authentic, this image is misleading.`,
-      };
-    }
-
-    if (hasFalse && hasTrue) {
-      return {
-        finalVerdict: 'uncertain',
-        finalSummary: `Sources conflict about the events depicted. Some claims are supported; others are contradicted. Treat this image with caution.`,
-      };
-    }
-
-    if (hasTrue && !hasFalse) {
+  if (aiClean && manipClean) {
+    if (foundOnAuthoritativeSource) {
+      const domains = reverseSearch!.matchedUrls
+        .filter((m) => {
+          const d = m.domain.replace(/^www\./, '');
+          return AUTHORITATIVE_DOMAINS.has(d) || [...AUTHORITATIVE_DOMAINS].some((a) => d.endsWith(`.${a}`) || d === a);
+        })
+        .slice(0, 2)
+        .map((m) => m.domain)
+        .join(', ');
       return {
         finalVerdict: 'real',
         finalSummary: impliedEvent
-          ? `The event depicted — "${impliedEvent}" — is supported by credible sources. The image appears authentic and factually accurate.`
-          : `The events depicted in this image are supported by credible sources.`,
+          ? `No manipulation detected and the image appears on authoritative sources (${domains}). The depicted event — "${impliedEvent}" — is consistent with a genuine photograph.`
+          : `No signs of AI generation or manipulation detected. The image is indexed on authoritative sources (${domains}), consistent with an authentic photograph.`,
       };
     }
-
-    if (allUnverifiable) {
-      return {
-        finalVerdict: 'uncertain',
-        finalSummary: `No credible sources could be found to verify the events depicted in this image. Treat it with caution.`,
-      };
-    }
+    return {
+      finalVerdict: 'real',
+      finalSummary: impliedEvent
+        ? `No AI generation or digital manipulation detected. The image appears to be an authentic photograph depicting "${impliedEvent}".`
+        : `No signs of AI generation or digital manipulation were detected. This appears to be an authentic photograph.`,
+    };
   }
 
-  // 5. No event data — cannot conclude
+  // 4. Genuinely ambiguous visual signals (AI 40–64% or manipulation 40–69%)
   return {
     finalVerdict: 'uncertain',
-    finalSummary: `Insufficient information to determine whether the depicted events are genuine. No verifiable claims could be extracted or fact-checked.`,
+    finalSummary:
+      aiGen.confidence >= 40
+        ? `This image shows some characteristics of AI generation (${aiGen.confidence}%) but not enough to be conclusive. Treat it with caution.`
+        : `This image shows some signs of manipulation (${manipulation.confidence}%) but not enough to be conclusive. Treat it with caution.`,
   };
 }

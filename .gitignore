@@ -28,3 +28,8 @@ next-env.d.ts
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+
+# Offline ML training environment (created by npm run ml:setup)
+ml/.venv/
+__pycache__/

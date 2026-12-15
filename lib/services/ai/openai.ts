@@ -7,11 +7,12 @@
  * Environment variable required:
  *   OPENAI_API_KEY — never hardcoded, always read from process.env
  *
- * Model used: gpt-4o-mini for cost efficiency on most calls;
- * callers can override by passing modelId in FactCheckInput.
+ * Model, temperature and timeout come from lib/config/ai.ts (OPENAI).
  */
 
 import type { ILLMClient, LLMCompletionParams, LLMCompletionResult } from '../../fact-check/engine';
+import { OPENAI } from '../../config/ai';
+import { requireEnv } from '../../config/env';
 
 // ─────────────────────────────────────────────────────────────
 // OPENAI WIRE TYPES
@@ -51,23 +52,7 @@ interface OpenAIErrorResponse {
 // ─────────────────────────────────────────────────────────────
 
 export class OpenAIClient implements ILLMClient {
-  private readonly apiKey: string;
-  private readonly baseUrl = 'https://api.openai.com/v1/chat/completions';
-
-  /** Default model — override per-call via LLMCompletionParams.model */
-  static readonly DEFAULT_MODEL = 'gpt-4o-mini';
-  static readonly POWERFUL_MODEL = 'gpt-4o';
-
-  constructor() {
-    const key = process.env['OPENAI_API_KEY'];
-    if (!key) {
-      throw new Error(
-        'OPENAI_API_KEY is not set. Add it to .env.local.\n' +
-        'Get your key at: https://platform.openai.com/api-keys',
-      );
-    }
-    this.apiKey = key;
-  }
+  private readonly apiKey = requireEnv('OPENAI_API_KEY');
 
   async complete(params: LLMCompletionParams): Promise<LLMCompletionResult> {
     const startedAt = Date.now();
@@ -79,7 +64,7 @@ export class OpenAIClient implements ILLMClient {
         { role: 'user',   content: params.userPrompt },
       ],
       max_tokens:  params.maxTokens,
-      temperature: 0.1, // Low temperature for deterministic fact-checking
+      temperature: OPENAI.temperature,
       // OpenAI JSON mode — ensures response is valid JSON
       ...(params.responseFormat === 'json'
         ? { response_format: { type: 'json_object' } }
@@ -88,14 +73,14 @@ export class OpenAIClient implements ILLMClient {
 
     let response: Response;
     try {
-      response = await fetch(this.baseUrl, {
+      response = await fetch(OPENAI.chatCompletionsUrl, {
         method:  'POST',
         headers: {
           'Content-Type':  'application/json',
           'Authorization': `Bearer ${this.apiKey}`,
         },
         body:   JSON.stringify(requestBody),
-        signal: AbortSignal.timeout(30_000),
+        signal: AbortSignal.timeout(OPENAI.timeoutMs),
       });
     } catch (err) {
       const isTimeout = err instanceof Error && err.name === 'TimeoutError';
@@ -103,7 +88,7 @@ export class OpenAIClient implements ILLMClient {
         ok:    false,
         code:  isTimeout ? 'timeout' : 'model_error',
         message: isTimeout
-          ? 'OpenAI request timed out after 30s'
+          ? `OpenAI request timed out after ${OPENAI.timeoutMs / 1000}s`
           : `Network error: ${String(err)}`,
       };
     }

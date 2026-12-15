@@ -5,17 +5,16 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   Shield, ArrowLeft, CheckCircle, XCircle, AlertTriangle,
-  HelpCircle, Cpu, Search,
+  HelpCircle, Cpu,
 } from 'lucide-react';
 import type { ImageAnalysisPipelineResult } from '@/lib/image-analysis/types';
-import type { VerificationResult } from '@/lib/types/domain';
 import type { AIGenerationAnalysis, ManipulationAnalysis } from '@/lib/types/api';
 
 // ─── Verdict config ───────────────────────────────────────────
 const FINAL_VERDICT_CONFIG = {
   real: {
     label: 'Real',
-    sublabel: 'Visually authentic · Event verified',
+    sublabel: 'No manipulation detected',
     color: '#4ade80',
     bg: 'rgba(74,222,128,0.08)',
     ring: 'rgba(74,222,128,0.2)',
@@ -79,13 +78,9 @@ function getOverallConfidence(
   verdict: string,
   ai: AIGenerationAnalysis,
   manip: ManipulationAnalysis,
-  ev?: { claim: string; result: VerificationResult },
 ): number | null {
   if (verdict === 'ai_generated') return ai.confidence;
   if (verdict === 'manipulated') return manip.confidence;
-  if (ev && (ev.result.status === 'verified' || ev.result.status === 'contested')) {
-    return ev.result.verdict.confidence;
-  }
   return null;
 }
 
@@ -125,11 +120,14 @@ function Label({ text }: { text: string }) {
 export default function ImageVerifyPage() {
   const router = useRouter();
   const [data, setData] = useState<StoredResult | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   useEffect(() => {
     const raw = sessionStorage.getItem('imageAnalysisResult');
     if (!raw) { router.push('/'); return; }
     try { setData(JSON.parse(raw)); } catch { router.push('/'); }
+    const preview = sessionStorage.getItem('imagePreview');
+    if (preview) setImagePreview(preview);
   }, [router]);
 
   if (!data) return <div className="min-h-screen bg-[#07070f]" />;
@@ -147,11 +145,11 @@ export default function ImageVerifyPage() {
   }
 
   const { filename, result, question } = data.data;
-  const { aiGeneration, manipulation, reverseSearch, eventVerifications, finalVerdict, finalSummary, processingMs } = result;
+  const { aiGeneration, manipulation, reverseSearch, claimExtraction, finalVerdict, finalSummary, processingMs } = result;
+  const questionAnswer = claimExtraction?.questionAnswer;
 
   const cfg = FINAL_VERDICT_CONFIG[finalVerdict] ?? FINAL_VERDICT_CONFIG.uncertain;
-  const primaryEv = eventVerifications?.[0];
-  const confidence = getOverallConfidence(finalVerdict, aiGeneration, manipulation, primaryEv);
+  const confidence = getOverallConfidence(finalVerdict, aiGeneration, manipulation);
 
   // ── Key evidence bullets (max 3) ──────────────────────────
   const evidenceBullets: string[] = [];
@@ -161,38 +159,12 @@ export default function ImageVerifyPage() {
     .sort((a, b) => SEVERITY_ORDER[b.severity] - SEVERITY_ORDER[a.severity])[0];
   if (topSignal) evidenceBullets.push(topSignal.description);
 
-  if (primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')) {
-    const summary = primaryEv.result.verdict.shortSummary;
-    if (summary && summary.length > 10) evidenceBullets.push(summary);
-  }
-
   if (reverseSearch.earliestKnownDate) {
     evidenceBullets.push(`Image first found online: ${reverseSearch.earliestKnownDate}`);
   } else if (reverseSearch.matchedUrls.length > 0) {
     const domains = reverseSearch.matchedUrls.slice(0, 2).map((m) => m.domain).join(', ');
     evidenceBullets.push(`Image appears on: ${domains}`);
   }
-
-  // ── Sources from event verification ──────────────────────
-  const verifiedSources =
-    primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
-      ? primaryEv.result.sources.slice(0, 3)
-      : [];
-
-  // ── Event fact-check ──────────────────────────────────────
-  const evVerdictKey = primaryEv
-    ? (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
-      ? (primaryEv.result.verdict.label as keyof typeof VERDICT_COLORS)
-      : primaryEv.result.status === 'unverifiable'
-      ? 'UNVERIFIABLE'
-      : null
-    : null;
-
-  const evColor = evVerdictKey ? (VERDICT_COLORS[evVerdictKey] ?? '#94a3b8') : '#94a3b8';
-  const evLabel = evVerdictKey ? (VERDICT_LABELS[evVerdictKey] ?? 'Error') : null;
-  const evConfidence = primaryEv && (primaryEv.result.status === 'verified' || primaryEv.result.status === 'contested')
-    ? primaryEv.result.verdict.confidence
-    : null;
 
   return (
     <PageShell onBack={() => router.push('/')}>
@@ -202,34 +174,80 @@ export default function ImageVerifyPage() {
         initial={{ opacity: 0, scale: 0.97, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-2xl p-6 space-y-4"
-        style={{ background: cfg.bg, border: `1px solid ${cfg.ring}` }}
+        className="rounded-2xl overflow-hidden"
+        style={{ border: `1px solid ${cfg.ring}` }}
       >
-        <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5">
-              <cfg.Icon className="w-5 h-5" style={{ color: cfg.color }} />
-              <span className="text-xl font-black tracking-tight" style={{ color: cfg.color }}>
+        {/* Image preview */}
+        {imagePreview && (
+          <div className="relative flex justify-center" style={{ background: 'rgba(0,0,0,0.35)' }}>
+            <img
+              src={imagePreview}
+              alt="Analyzed image"
+              style={{ maxHeight: '480px', objectFit: 'contain', display: 'block' }}
+              className="w-auto max-w-full"
+            />
+            {/* gradient fade into verdict section */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
+              style={{ background: `linear-gradient(to bottom, transparent, ${cfg.bg})` }}
+            />
+            {/* verdict badge pinned to bottom-left */}
+            <div className="absolute bottom-3 left-4 flex items-center gap-2">
+              <cfg.Icon className="w-4 h-4 drop-shadow" style={{ color: cfg.color }} />
+              <span className="text-base font-black tracking-tight drop-shadow" style={{ color: cfg.color }}>
                 {cfg.label}
               </span>
               {confidence !== null && (
                 <span
-                  className="text-sm font-bold px-2.5 py-0.5 rounded-full ml-1"
-                  style={{ color: cfg.color, background: `${cfg.color}18` }}
+                  className="text-xs font-bold px-2 py-0.5 rounded-full backdrop-blur-sm"
+                  style={{ color: cfg.color, background: `${cfg.color}22`, border: `1px solid ${cfg.color}40` }}
                 >
                   {confidence}%
                 </span>
               )}
             </div>
-            <p className="text-xs pl-7" style={{ color: `${cfg.color}80` }}>{cfg.sublabel}</p>
+            <span className="absolute bottom-3 right-4 text-xs text-white/40 font-mono drop-shadow">
+              {(processingMs / 1000).toFixed(1)}s
+            </span>
           </div>
-          <span className="text-xs text-slate-600 font-mono shrink-0">{(processingMs / 1000).toFixed(1)}s</span>
+        )}
+
+        {/* Verdict details */}
+        <div className="p-6 space-y-3" style={{ background: cfg.bg }}>
+          {/* Header row when there's no image */}
+          {!imagePreview && (
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2.5">
+                  <cfg.Icon className="w-5 h-5" style={{ color: cfg.color }} />
+                  <span className="text-xl font-black tracking-tight" style={{ color: cfg.color }}>
+                    {cfg.label}
+                  </span>
+                  {confidence !== null && (
+                    <span className="text-sm font-bold px-2.5 py-0.5 rounded-full ml-1"
+                      style={{ color: cfg.color, background: `${cfg.color}18` }}>
+                      {confidence}%
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs pl-7" style={{ color: `${cfg.color}80` }}>{cfg.sublabel}</p>
+              </div>
+              <span className="text-xs text-slate-600 font-mono shrink-0">{(processingMs / 1000).toFixed(1)}s</span>
+            </div>
+          )}
+
+          <p className="text-sm text-slate-300 leading-relaxed">{finalSummary}</p>
+          {question && (
+            <div className="border-t border-white/5 pt-3 space-y-1.5">
+              <p className="text-xs text-slate-500 uppercase tracking-wider font-semibold">Your question</p>
+              <p className="text-sm text-slate-300 italic">"{question}"</p>
+              {questionAnswer && (
+                <p className="text-sm text-slate-200 leading-relaxed bg-white/5 rounded-lg px-3 py-2 border border-white/8">{questionAnswer}</p>
+              )}
+            </div>
+          )}
+          <p className="text-[10px] text-slate-600 font-mono truncate">{filename}</p>
         </div>
-
-        {question && <p className="text-sm text-slate-400 italic border-t border-white/5 pt-3">"{question}"</p>}
-        <p className="text-sm text-slate-300 leading-relaxed">{finalSummary}</p>
-
-        <p className="text-[10px] text-slate-600 font-mono truncate">{filename}</p>
       </motion.div>
 
       {/* ── Visual Analysis ──────────────────────────────────── */}
@@ -283,62 +301,6 @@ export default function ImageVerifyPage() {
         </div>
       </Card>
 
-      {/* ── Event Fact-Check ─────────────────────────────────── */}
-      {primaryEv && evLabel && (
-        <Card delay={0.2}>
-          <div className="flex items-center gap-2 mb-1">
-            <Search className="w-4 h-4 text-indigo-400" />
-            <Label text="Event Fact-Check" />
-          </div>
-
-          <div
-            className="rounded-xl p-4 space-y-3"
-            style={{ background: `${evColor}0a`, border: `1px solid ${evColor}25` }}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-sm text-slate-300 leading-snug flex-1">"{primaryEv.claim}"</p>
-              <span
-                className="text-xs font-bold shrink-0 px-2 py-0.5 rounded-full"
-                style={{ color: evColor, background: `${evColor}15` }}
-              >
-                {evLabel}
-              </span>
-            </div>
-
-            {evConfidence !== null && (
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-600">Evidence strength</span>
-                  <span className="font-bold" style={{ color: evColor }}>{evConfidence}%</span>
-                </div>
-                <ScoreBar value={evConfidence} color={evColor} />
-              </div>
-            )}
-
-            {primaryEv.result.status === 'unverifiable' && (
-              <p className="text-xs text-slate-500 border-t border-white/5 pt-2">
-                No credible sources found to verify this claim.
-              </p>
-            )}
-            {primaryEv.result.status === 'error' && (
-              <p className="text-xs text-slate-500 border-t border-white/5 pt-2">
-                {primaryEv.result.error.message}
-              </p>
-            )}
-
-            {verifiedSources.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {verifiedSources.map((s) => (
-                  <span key={s.id} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/5 text-slate-500">
-                    {s.domain}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </Card>
-      )}
-
       {/* ── Key Evidence ─────────────────────────────────────── */}
       {evidenceBullets.length > 0 && (
         <Card delay={0.3}>
@@ -376,7 +338,7 @@ function PageShell({ children, onBack }: { children: React.ReactNode; onBack: ()
           <div className="flex items-center justify-center w-6 h-6 rounded-md bg-indigo-600/80">
             <Shield className="w-3 h-3 text-white" />
           </div>
-          <span className="text-sm font-semibold text-white">TRUTH<span className="text-indigo-400">.AI</span></span>
+          <span className="text-sm font-semibold text-white">Veri<span className="text-indigo-400">scope</span></span>
         </div>
       </nav>
       <main className="relative z-10 max-w-3xl mx-auto px-6 pb-20 space-y-4">

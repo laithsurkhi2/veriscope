@@ -8,6 +8,8 @@ import {
   AlertTriangle, HelpCircle, Clock, Zap, Globe, FileText,
 } from 'lucide-react';
 import type { VerificationResult, RankedSource } from '@/lib/types/domain';
+import { verdictDisplay, sourceWeightLabel } from '@/lib/fact-check/verdictDisplay';
+import { sourceStrength } from '@/lib/fact-check/finalVerdict';
 
 // ─── Verdict config ───────────────────────────────────────────
 const VERDICT_CONFIG = {
@@ -121,7 +123,14 @@ function SourceCard({ source, index }: { source: RankedSource; index: number }) 
         </a>
       </div>
 
-      <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">{source.snippet}</p>
+      {source.evidenceExcerpt ? (
+        <div className="mb-3 border-l-2 pl-3" style={{ borderColor: stance.dot }}>
+          <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-0.5">Relevant part</p>
+          <p className="text-xs text-slate-300 leading-relaxed">“{source.evidenceExcerpt}”</p>
+        </div>
+      ) : (
+        <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">{source.snippet}</p>
+      )}
 
       <div className="flex items-center justify-between">
         <span
@@ -134,6 +143,13 @@ function SourceCard({ source, index }: { source: RankedSource; index: number }) 
         <div className="flex items-center gap-3 text-xs text-slate-600">
           <span>Credibility {source.credibilityScore}%</span>
           <span>Relevance {source.relevanceScore}%</span>
+          {/* How much this source counts toward the verdict (credibility × relevance), shown as a word */}
+          <span
+            className="text-slate-400 font-medium cursor-help"
+            title={`Counts ${Math.round(sourceStrength(source) * 100)}% toward the verdict (credibility × relevance)`}
+          >
+            {sourceWeightLabel(sourceStrength(source))}
+          </span>
         </div>
       </div>
     </motion.div>
@@ -141,7 +157,7 @@ function SourceCard({ source, index }: { source: RankedSource; index: number }) 
 }
 
 // ─── Results ──────────────────────────────────────────────────
-function Results({ result }: { result: VerificationResult }) {
+function Results({ result, fromImage = false }: { result: VerificationResult; fromImage?: boolean }) {
   const router = useRouter();
 
   if (result.status === 'error') {
@@ -159,18 +175,23 @@ function Results({ result }: { result: VerificationResult }) {
     );
   }
 
+  // The backend's final label and % — shown as-is, never recomputed here
+  const display = verdictDisplay(result)!;
+
   if (result.status === 'unverifiable') {
-    const cfg = VERDICT_CONFIG.UNVERIFIABLE;
+    const cfg = VERDICT_CONFIG[display.label];
     return (
       <ResultLayout>
         <VerdictHeader
-          label={cfg.label}
+          label={display.labelText}
           color={cfg.color}
           bg={cfg.bg}
           ring={cfg.ring}
           Icon={cfg.Icon}
-          confidence={null}
-          claim={result.claim.normalizedText}
+          confidence={display.confidence}
+          claim={result.claim.rawText}
+          checkedAs={result.claim.normalizedText}
+          fromImage={fromImage}
           processingMs={result.processingMs}
         />
         <div className="glass rounded-2xl p-6 text-center text-slate-400 text-sm">
@@ -183,18 +204,20 @@ function Results({ result }: { result: VerificationResult }) {
   }
 
   const verdict = result.verdict;
-  const cfg = VERDICT_CONFIG[verdict.label as keyof typeof VERDICT_CONFIG] ?? VERDICT_CONFIG.UNVERIFIABLE;
+  const cfg = VERDICT_CONFIG[display.label];
 
   return (
     <ResultLayout>
       <VerdictHeader
-        label={cfg.label}
+        label={display.labelText}
         color={cfg.color}
         bg={cfg.bg}
         ring={cfg.ring}
         Icon={cfg.Icon}
-        confidence={verdict.confidence}
-        claim={result.claim.normalizedText}
+        confidence={display.confidence}
+        claim={result.claim.rawText}
+        checkedAs={result.claim.normalizedText}
+        fromImage={fromImage}
         processingMs={result.processingMs}
       />
 
@@ -231,6 +254,24 @@ function Results({ result }: { result: VerificationResult }) {
                     </>
                   ) : line}
                 </p>
+              ))}
+            </div>
+          )}
+
+          {/* Multi-part claims: the verdict on each part */}
+          {verdict.parts && verdict.parts.length > 1 && (
+            <div className="space-y-2 pt-1 border-t border-white/[0.06]">
+              <p className="text-[10px] uppercase tracking-wider text-slate-500">Each part of the claim</p>
+              {verdict.parts.map((p, i) => (
+                <div key={i} className="flex gap-2 text-sm">
+                  <span className={p.verdict === 'TRUE' ? 'text-emerald-400' : p.verdict === 'FALSE' ? 'text-red-400' : 'text-slate-400'}>
+                    {p.verdict === 'TRUE' ? '✓' : p.verdict === 'FALSE' ? '✗' : '?'}
+                  </span>
+                  <span className="text-slate-300">
+                    <span className="font-medium">{p.part}</span>
+                    {p.reason && <span className="text-slate-500"> — {p.reason}</span>}
+                  </span>
+                </div>
               ))}
             </div>
           )}
@@ -288,7 +329,7 @@ function ResultLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-center w-6 h-6 rounded-md bg-indigo-600/80">
             <Shield className="w-3 h-3 text-white" />
           </div>
-          <span className="text-sm font-semibold text-white">TRUTH<span className="text-indigo-400">.AI</span></span>
+          <span className="text-sm font-semibold text-white">Veri<span className="text-indigo-400">scope</span></span>
         </div>
       </nav>
       <main className="relative z-10 max-w-3xl mx-auto px-6 pb-20 space-y-4">
@@ -299,12 +340,19 @@ function ResultLayout({ children }: { children: React.ReactNode }) {
 }
 
 function VerdictHeader({
-  label, color, bg, ring, Icon, confidence, claim, processingMs,
+  label, color, bg, ring, Icon, confidence, claim, checkedAs, fromImage = false, processingMs,
 }: {
   label: string; color: string; bg: string; ring: string;
   Icon: React.ElementType; confidence: number | null;
-  claim: string; processingMs: number;
+  /** The claim exactly as the user typed it. */
+  claim: string;
+  /** The cleaned-up wording the pipeline searched with (spelling fixed, question → statement). */
+  checkedAs?: string;
+  /** The claim was read out of an uploaded image. */
+  fromImage?: boolean;
+  processingMs: number;
 }) {
+  const showCheckedAs = !!checkedAs && simplify(checkedAs) !== simplify(claim);
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.97, y: 16 }}
@@ -326,9 +374,15 @@ function VerdictHeader({
       </div>
 
       {/* Claim */}
+      {fromImage && (
+        <p className="text-[10px] uppercase tracking-wider text-slate-500 -mb-3">Text read from your image</p>
+      )}
       <p className="text-sm text-slate-300 font-mono leading-relaxed">"{claim}"</p>
+      {showCheckedAs && (
+        <p className="text-xs text-slate-500 -mt-3">Checked as: “{checkedAs}”</p>
+      )}
 
-      {/* Confidence bar */}
+      {/* Confidence bar — how sure the verdict is, in either direction */}
       {confidence !== null && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
@@ -355,6 +409,7 @@ function VerifyPageInner() {
   const params = useSearchParams();
   const query = params.get('q') ?? '';
   const inputType = (params.get('type') ?? 'text') as 'text' | 'url' | 'social_post';
+  const fromImage = params.get('source') === 'image';
 
   const [state, setState] = useState<
     | { phase: 'loading' }
@@ -412,7 +467,7 @@ function VerifyPageInner() {
     );
   }
 
-  return <Results result={state.result} />;
+  return <Results result={state.result} fromImage={fromImage} />;
 }
 
 export default function VerifyPage() {
@@ -436,4 +491,9 @@ function getOrCreateSessionId(): string {
   } catch {
     return crypto.randomUUID();
   }
+}
+
+/** Lowercase, letters and digits only — so punctuation or capitalisation alone doesn't show "Checked as". */
+function simplify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, '');
 }

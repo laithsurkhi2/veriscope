@@ -1,7 +1,7 @@
 /**
  * lib/db/schema.ts
  *
- * TypeScript types for the TRUTH.AI Supabase database.
+ * TypeScript types for the Veriscope Supabase database.
  * These mirror the SQL schema exactly so the Supabase client
  * is fully typed — no `any` on query results.
  *
@@ -17,7 +17,7 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
 
@@ -65,6 +65,7 @@ export interface Database {
           processing_ms?: number | null;
           updated_at?: string;
         };
+        Relationships: [];
       };
 
       // ── claims ───────────────────────────────────────────────
@@ -92,6 +93,7 @@ export interface Database {
           created_at?: string;
         };
         Update: never; // claims are immutable once written
+        Relationships: [];
       };
 
       // ── sources ──────────────────────────────────────────────
@@ -142,6 +144,7 @@ export interface Database {
           stance?: 'supports' | 'contradicts' | 'neutral' | 'unrelated';
           rank_position?: number;
         };
+        Relationships: [];
       };
 
       // ── image_analyses ───────────────────────────────────────
@@ -196,6 +199,7 @@ export interface Database {
           reverse_search_results?: Json | null;
           processing_ms?: number | null;
         };
+        Relationships: [];
       };
 
       // ── usage_events ─────────────────────────────────────────
@@ -217,6 +221,7 @@ export interface Database {
           created_at?: string;
         };
         Update: never;
+        Relationships: [];
       };
 
       // ── user_profiles ────────────────────────────────────────
@@ -245,6 +250,7 @@ export interface Database {
           verifications_limit?: number;
           updated_at?: string;
         };
+        Relationships: [];
       };
 
     };
@@ -262,6 +268,7 @@ export interface Database {
           source_count: number;
           created_at: string;
         };
+        Relationships: [];
       };
     };
 
@@ -286,8 +293,10 @@ export interface Database {
       source_type: SourceType;
       image_assessment_verdict: ImageAssessmentVerdict;
     };
+
+    CompositeTypes: Record<string, never>;
   };
-}
+};
 
 // ─────────────────────────────────────────────────────────────
 // SHARED ENUM TYPES

@@ -1,0 +1,5 @@
+# Offline training only — the app never runs Python per claim.
+# Newest releases that support Python 3.9.
+scikit-learn==1.6.1
+numpy==2.0.2
+matplotlib==3.9.4  # charts for claim-evaluation reports (ml/claim_metrics.py)

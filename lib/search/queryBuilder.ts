@@ -14,28 +14,16 @@
  */
 
 import { randomUUID } from 'crypto';
-import type { Claim, ISODateString } from '../types/domain';
+import type { Claim } from '../types/domain';
 import type { SearchQuery, SearchQueryOptions, SearchQueryType } from './types';
+import { LOW_CREDIBILITY_DOMAINS, SEARCH } from '../config/pipeline';
 
 // ─────────────────────────────────────────────────────────────
 // CONFIGURATION
 // ─────────────────────────────────────────────────────────────
 
-/**
- * Domains excluded from all search results by default.
- * This list is intentionally narrow — further filtering
- * happens in source-ranking via domain authority scores.
- */
-const LOW_CREDIBILITY_DOMAINS: string[] = [
-  'beforeitsnews.com',
-  'naturalnews.com',
-  'infowars.com',
-  'worldnewsdailyreport.com',
-  'empirenews.net',
-];
-
 const DEFAULT_OPTIONS: SearchQueryOptions = {
-  maxResults: 10,
+  maxResults: SEARCH.maxResultsPerQuery,
   language: 'en',
   allowedDomains: [],
   blockedDomains: LOW_CREDIBILITY_DOMAINS,
@@ -76,14 +64,20 @@ export function buildQueriesForClaim(
       ];
 
     case 'predictive':
+      // Also fire a news query — if this "predictive" claim actually already
+      // happened (misclassified relative to today's date), news search is far
+      // more likely to surface the result than a general-web-only query.
       return [
         buildQuery(claim, 'factual', { ...base, recencyBias: 'none' }),
+        buildQuery(claim, 'news', { ...base, recencyBias: 'year' }),
       ];
 
     case 'image':
+      // Image claims are often historical events — no recency bias so we find
+      // articles from any year, not just the last month.
       return [
-        buildQuery(claim, 'image_reverse', base),
-        buildQuery(claim, 'news', { ...base, recencyBias: 'month' }),
+        buildQuery(claim, 'factual', { ...base, recencyBias: 'none' }),
+        buildQuery(claim, 'news',    { ...base, recencyBias: 'none' }),
       ];
 
     case 'unclassified':

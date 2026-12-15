@@ -1,0 +1,416 @@
+{
+  "run": {
+    "model": "openai/gpt-4o-mini",
+    "embeddings": "openai/text-embedding-3-small",
+    "ranAt": "2026-11-15T23:09:59.005Z",
+    "lenient": true,
+    "total": 145,
+    "completed": 145,
+    "system_failures": 0,
+    "failure_messages": [],
+    "correct": 110,
+    "incorrect": 35,
+    "unverifiable_results": 11,
+    "accuracy": 0.7586,
+    "accepted_label_rate": 0.6966,
+    "per_class": {
+      "TRUE-side": {
+        "precision": 0.7647,
+        "recall": 1.0,
+        "f1": 0.8667,
+        "support": 39
+      },
+      "FALSE-side": {
+        "precision": 0.76,
+        "recall": 0.8444,
+        "f1": 0.8,
+        "support": 45
+      },
+      "MIXED": {
+        "precision": 0.6667,
+        "recall": 0.6471,
+        "f1": 0.6567,
+        "support": 34
+      },
+      "UNVERIFIABLE": {
+        "precision": 1.0,
+        "recall": 0.4074,
+        "f1": 0.5789,
+        "support": 27
+      }
+    },
+    "macro": {
+      "precision": 0.7978,
+      "recall": 0.7247,
+      "f1": 0.7256
+    },
+    "weighted": {
+      "precision": 0.7841,
+      "recall": 0.7586,
+      "f1": 0.7432
+    },
+    "confusion_matrix": {
+      "labels": [
+        "TRUE-side",
+        "FALSE-side",
+        "MIXED",
+        "UNVERIFIABLE"
+      ],
+      "rows_expected_cols_predicted": [
+        [
+          39,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          38,
+          4,
+          0
+        ],
+        [
+          5,
+          7,
+          22,
+          0
+        ],
+        [
+          4,
+          5,
+          7,
+          11
+        ]
+      ]
+    },
+    "by_category": {
+      "economics": {
+        "n": 21,
+        "correct": 16,
+        "failed": 0,
+        "accuracy": 0.7619
+      },
+      "general-knowledge": {
+        "n": 20,
+        "correct": 16,
+        "failed": 0,
+        "accuracy": 0.8
+      },
+      "health": {
+        "n": 21,
+        "correct": 18,
+        "failed": 0,
+        "accuracy": 0.8571
+      },
+      "history": {
+        "n": 21,
+        "correct": 13,
+        "failed": 0,
+        "accuracy": 0.619
+      },
+      "politics": {
+        "n": 20,
+        "correct": 18,
+        "failed": 0,
+        "accuracy": 0.9
+      },
+      "science": {
+        "n": 21,
+        "correct": 17,
+        "failed": 0,
+        "accuracy": 0.8095
+      },
+      "technology": {
+        "n": 21,
+        "correct": 12,
+        "failed": 0,
+        "accuracy": 0.5714
+      }
+    },
+    "by_feature": {
+      "date-trap": {
+        "n": 22,
+        "correct": 19,
+        "accuracy": 0.8636
+      },
+      "hypothetical": {
+        "n": 15,
+        "correct": 6,
+        "accuracy": 0.4
+      },
+      "multi-part": {
+        "n": 50,
+        "correct": 40,
+        "accuracy": 0.8
+      },
+      "numeric": {
+        "n": 36,
+        "correct": 33,
+        "accuracy": 0.9167
+      },
+      "paraphrase": {
+        "n": 37,
+        "correct": 24,
+        "accuracy": 0.6486
+      },
+      "time-sensitive": {
+        "n": 8,
+        "correct": 4,
+        "accuracy": 0.5
+      },
+      "typo": {
+        "n": 23,
+        "correct": 22,
+        "accuracy": 0.9565
+      }
+    },
+    "mistakes": [
+      {
+        "case_id": "EV-005",
+        "claim": "Al Gore once claimed that he invented the internet.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 95
+      },
+      {
+        "case_id": "EV-019",
+        "claim": "The WHO classifies both processed meat and red meat as Group 1 carcinogens, the same category as tobacco.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 94
+      },
+      {
+        "case_id": "EV-024",
+        "claim": "Microbes once lived in the Cheyava Falls rock that NASA's Perseverance rover sampled on Mars.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 92
+      },
+      {
+        "case_id": "EV-028",
+        "claim": "Pluto was demoted to a dwarf planet in 2006 because it is smaller than Earth's Moon.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 92
+      },
+      {
+        "case_id": "EV-031",
+        "claim": "5G networks spred the coronavirus that causes COVID-19.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-032",
+        "claim": "The Y2K bug was basically a hoax and never posed any real risk to computer systems.",
+        "expected": "LIKELY_FALSE",
+        "got": "MIXED",
+        "confidence": 54
+      },
+      {
+        "case_id": "EV-033",
+        "claim": "Moore's Law says computing power doubles every single year.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 94
+      },
+      {
+        "case_id": "EV-034",
+        "claim": "Bill Gates said in 1981 that '640K ought to be enough for anybody.'",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 87
+      },
+      {
+        "case_id": "EV-039",
+        "claim": "Hal Finney was secretly Satoshi Nakamoto, the inventor of Bitcoin.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 87
+      },
+      {
+        "case_id": "EV-040",
+        "claim": "The term 'computer bug' comes from a moth found stuck in a Harvard computer in 1947.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 89
+      },
+      {
+        "case_id": "EV-048",
+        "claim": "China is the world's largest economy.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-049",
+        "claim": "US unemployment hit 14.7% in April 2020, higher than at any point during the Great Depression.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 94
+      },
+      {
+        "case_id": "EV-054",
+        "claim": "Measured from base to peak, Mount Everest is the tallest mountain on Earth.",
+        "expected": "FALSE",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-055",
+        "claim": "The Amazon River is longer than the Nile.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 88
+      },
+      {
+        "case_id": "EV-063",
+        "claim": "Christopher Columbus proved the Earth was round at a time when most educated Europeans believed it was flat.",
+        "expected": "FALSE",
+        "got": "LIKELY_TRUE",
+        "confidence": 65
+      },
+      {
+        "case_id": "EV-066",
+        "claim": "The lost Roanoke colonists simply moved in with the Croatoan people on Hatteras Island.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 61
+      },
+      {
+        "case_id": "EV-068",
+        "claim": "The Voynich manuscript is written in a real natural language.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 57
+      },
+      {
+        "case_id": "EV-069",
+        "claim": "The crew of the Mary Celeste abandoned ship in 1872 because they feared fumes from the alcohol cargo would explode.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 83
+      },
+      {
+        "case_id": "EV-077",
+        "claim": "Russian interference is what changed the outcome of the 2016 US presidential election.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 60
+      },
+      {
+        "case_id": "EV-089",
+        "claim": "A universal flu vaccine that protects against every strain will be on the market within the next few years.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 57
+      },
+      {
+        "case_id": "EV-091",
+        "claim": "The WHO officially declared the COVID-19 pandemic over in May 2023.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 58
+      },
+      {
+        "case_id": "EV-094",
+        "claim": "The phosphine found in Venus's clouds is a sign of microbial life there.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-096",
+        "claim": "A fusion experiment has already produced more energy than the whole facility consumed to run it.",
+        "expected": "FALSE",
+        "got": "LIKELY_TRUE",
+        "confidence": 74
+      },
+      {
+        "case_id": "EV-106",
+        "claim": "Human-level artificial general intelligence will definitely arrive before 2030.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 48
+      },
+      {
+        "case_id": "EV-109",
+        "claim": "Tim Berners-Lee invented both the World Wide Web and the internet itself while at CERN in 1989.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 90
+      },
+      {
+        "case_id": "EV-112",
+        "claim": "Quantum computers will be able to crack Bitcoin's encryption within the next ten years.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 46
+      },
+      {
+        "case_id": "EV-120",
+        "claim": "Apple was the first company in the world to be worth $1 trillion, and also the first to reach $2 trillion.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 92
+      },
+      {
+        "case_id": "EV-122",
+        "claim": "Economists all agree that raising the minimum wage always destroys jobs.",
+        "expected": "FALSE",
+        "got": "MIXED",
+        "confidence": 52
+      },
+      {
+        "case_id": "EV-124",
+        "claim": "Switching the whole economy to a four-day work week would raise national productivity.",
+        "expected": "UNVERIFIABLE",
+        "got": "TRUE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-128",
+        "claim": "Lemmings commit mass suicide by jumping off cliffs, as filmed in Disney's 1958 documentary White Wilderness.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 92
+      },
+      {
+        "case_id": "EV-133",
+        "claim": "D. B. Cooper survived his 1971 parachute jump and got away with the money.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 84
+      },
+      {
+        "case_id": "EV-138",
+        "claim": "Lee Harvey Oswald was part of a wider plot to kill President Kennedy.",
+        "expected": "UNVERIFIABLE",
+        "got": "FALSE",
+        "confidence": 89
+      },
+      {
+        "case_id": "EV-143",
+        "claim": "Richard III ordered the murder of his nephews, the Princes in the Tower.",
+        "expected": "UNVERIFIABLE",
+        "got": "MIXED",
+        "confidence": 52
+      },
+      {
+        "case_id": "EV-144",
+        "claim": "The Wright brothers made the first powered airplane flight in 1903 in their home town of Dayton, Ohio.",
+        "expected": "MIXED",
+        "got": "FALSE",
+        "confidence": 85
+      },
+      {
+        "case_id": "EV-145",
+        "claim": "The Soviet Union put the first human in space, but the US launched the first artificial satellite.",
+        "expected": "MIXED",
+        "got": "TRUE",
+        "confidence": 91
+      }
+    ]
+  },
+  "baseline": null
+}

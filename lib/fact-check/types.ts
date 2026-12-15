@@ -7,9 +7,9 @@ import type {
   RankedSource,
   Verdict,
   VerdictLabel,
-  ConfidenceScore,
 } from '../types/domain';
 import type { CrossReferenceResult } from '../types/agent';
+import { CONFIDENCE_BANDS } from '../config/scoring';
 
 // ─────────────────────────────────────────────────────────────
 // ENGINE INTERFACE
@@ -103,6 +103,8 @@ export interface VerdictBuilderInput {
   readonly crossReference: CrossReferenceResult;
   /** Top-N sources to include in the LLM context (ranked order) */
   readonly topSources: VerdictSourceContext[];
+  /** The claim's separate assertions when it has more than one ("A and B"). */
+  readonly claimParts?: readonly string[];
 }
 
 export interface VerdictSourceContext {
@@ -110,70 +112,10 @@ export interface VerdictSourceContext {
   readonly title: string;
   readonly snippet: string;
   readonly stance: RankedSource['stance'];
-  readonly credibilityScore: ConfidenceScore;
-  readonly publishedAt: string | null;
-}
-
-// ─────────────────────────────────────────────────────────────
-// CONFIDENCE MODEL
-// ─────────────────────────────────────────────────────────────
-
-/**
- * ConfidenceInputs are the signals fed into the confidence
- * calculation before the LLM assigns a verdict label.
- * Having these as explicit inputs makes the scoring auditable.
- */
-export interface ConfidenceInputs {
-  readonly consensusStrength: CrossReferenceResult['consensusStrength'];
-  readonly supportingSourceCount: number;
-  readonly contradictingSourceCount: number;
-  readonly topSourceCredibility: ConfidenceScore;
-  readonly claimType: Claim['type'];
-}
-
-/**
- * Computes a base confidence score from structural signals.
- * The LLM may adjust this up or down during verdict generation,
- * but this value anchors the range and prevents hallucinated scores.
- */
-export function computeBaseConfidence(inputs: ConfidenceInputs): ConfidenceScore {
-  const {
-    consensusStrength,
-    supportingSourceCount,
-    contradictingSourceCount,
-    topSourceCredibility,
-    claimType,
-  } = inputs;
-
-  // Consensus base
-  const consensusBase: Record<CrossReferenceResult['consensusStrength'], number> = {
-    strong:   85,
-    moderate: 68,
-    weak:     55,  // raised: even 1-2 sources pointing same direction is meaningful
-    none:     30,
-  };
-
-  let score = consensusBase[consensusStrength];
-
-  // Source count adjustment
-  const total = supportingSourceCount + contradictingSourceCount;
-  if (total >= 5) score += 10;
-  else if (total >= 3) score += 6;
-  else if (total >= 1) score += 3;   // single decisive source still earns a small bonus
-  else if (total === 0) score -= 15;
-
-  // Credibility of top source — stronger weight than before
-  // A high-authority source (Reuters, BBC, CNBC) meaningfully raises confidence
-  const credBonus = Math.round((topSourceCredibility - 50) * 0.35);
-  score += credBonus;
-
-  // No penalty for predictive claims — confidence is determined by source evidence alone
-
-  return clamp(Math.round(score), 0, 100) as ConfidenceScore;
-}
-
-function clamp(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
+  readonly credibilityScore: number;
+  readonly publishedAt?: string | null;
+  /** The part of the source relevant to the claim, quoted by the evidence step. */
+  readonly evidenceExcerpt?: string;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -181,46 +123,21 @@ function clamp(n: number, min: number, max: number): number {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Maps cross-reference consensus + confidence to a VerdictLabel.
- * This is used as the structured output schema for the LLM —
- * the model is asked to select from this mapping, not invent labels.
+ * The labels the model may choose, with their truth-score bands.
+ * Derived from CONFIDENCE_BANDS so there is only one definition of the ranges.
  */
 export interface VerdictLabelCandidate {
   readonly label: VerdictLabel;
-  readonly minConfidence: number;
-  readonly maxConfidence: number;
-  readonly requiredConsensus: CrossReferenceResult['consensusStrength'][];
+  /** null for UNVERIFIABLE, which has no score. */
+  readonly minConfidence: number | null;
+  readonly maxConfidence: number | null;
 }
 
 export const VERDICT_LABEL_CANDIDATES: VerdictLabelCandidate[] = [
-  {
-    label: 'TRUE',
-    minConfidence: 86, maxConfidence: 100,
-    requiredConsensus: ['strong', 'moderate'],
-  },
-  {
-    label: 'LIKELY_TRUE',
-    minConfidence: 66, maxConfidence: 85,
-    requiredConsensus: ['moderate', 'strong'],
-  },
-  {
-    label: 'MIXED',
-    minConfidence: 46, maxConfidence: 65,
-    requiredConsensus: ['weak', 'moderate'],
-  },
-  {
-    label: 'LIKELY_FALSE',
-    minConfidence: 26, maxConfidence: 45,
-    requiredConsensus: ['weak', 'moderate'],
-  },
-  {
-    label: 'FALSE',
-    minConfidence: 86, maxConfidence: 100,
-    requiredConsensus: ['strong', 'moderate'],
-  },
-  {
-    label: 'UNVERIFIABLE',
-    minConfidence: 0,  maxConfidence: 25,
-    requiredConsensus: ['none', 'weak'],
-  },
+  { label: 'TRUE',         minConfidence: CONFIDENCE_BANDS.definite.min, maxConfidence: CONFIDENCE_BANDS.definite.max },
+  { label: 'LIKELY_TRUE',  minConfidence: CONFIDENCE_BANDS.likely.min,   maxConfidence: CONFIDENCE_BANDS.likely.max },
+  { label: 'MIXED',        minConfidence: CONFIDENCE_BANDS.mixed.min,    maxConfidence: CONFIDENCE_BANDS.mixed.max },
+  { label: 'LIKELY_FALSE', minConfidence: CONFIDENCE_BANDS.likely.min,   maxConfidence: CONFIDENCE_BANDS.likely.max },
+  { label: 'FALSE',        minConfidence: CONFIDENCE_BANDS.definite.min, maxConfidence: CONFIDENCE_BANDS.definite.max },
+  { label: 'UNVERIFIABLE', minConfidence: null, maxConfidence: null },
 ];
