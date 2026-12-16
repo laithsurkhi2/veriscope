@@ -5,15 +5,15 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   Shield, ArrowRight, Zap, Globe, Image as ImageIcon,
   FileText, Share2, CheckCircle, ExternalLink,
-  TrendingUp, Lock, Sparkles, Upload, X, Video,
+  TrendingUp, Lock, Sparkles, Upload, X,
   Eye, Cpu,
 } from 'lucide-react';
 import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 
 // ─── Types ────────────────────────────────────────────────────
-type InputMode = 'text' | 'url' | 'social' | 'image' | 'video';
+type InputMode = 'text' | 'image';
 const API_INPUT_TYPE: Record<InputMode, string> = {
-  text: 'text', url: 'url', social: 'social_post', image: 'image', video: 'video',
+  text: 'text', image: 'image',
 };
 type Verdict = 'TRUE' | 'LIKELY_TRUE' | 'MIXED' | 'LIKELY_FALSE' | 'FALSE' | 'UNVERIFIABLE';
 
@@ -43,10 +43,7 @@ const VERDICT_STYLE: Record<Verdict, { label: string; color: string; bg: string;
 
 const MODES: { id: InputMode; label: string; Icon: typeof FileText; placeholder: string }[] = [
   { id: 'text',   label: 'Text',        Icon: FileText,   placeholder: 'Paste any claim or statement to verify…' },
-  { id: 'url',    label: 'URL',         Icon: Globe,      placeholder: 'Paste a news article or web page URL…' },
-  { id: 'social', label: 'Social post', Icon: Share2,     placeholder: 'Paste a tweet, caption, or social link…' },
   { id: 'image',  label: 'Image',       Icon: ImageIcon,  placeholder: 'Paste an image URL or drop a file…' },
-  { id: 'video',  label: 'Video',       Icon: Video,      placeholder: 'Drop a video file to analyse…' },
 ];
 
 const SUGGESTIONS = [
@@ -84,7 +81,7 @@ const DEMO = {
 
 const FEATURES = [
   { Icon: Zap,         title: 'Breaking news',       desc: 'Verify claims the moment they surface — before they go viral.',             color: '#fbbf24' },
-  { Icon: Share2,      title: 'Viral social posts',  desc: 'Paste any tweet, caption, or link and get a verdict in seconds.',           color: '#a78bfa' },
+  { Icon: Share2,      title: 'Viral social posts',  desc: 'Paste the text of any post, or upload a screenshot of it, and get a verdict in seconds.',           color: '#a78bfa' },
   { Icon: ImageIcon,   title: 'AI image detection',  desc: 'Detect AI-generated or manipulated media with Gemini 2.5 vision.',          color: '#38bdf8' },
   { Icon: CheckCircle, title: 'Cited sources',        desc: 'Every verdict is backed by ranked, credibility-scored evidence.',           color: '#4ade80' },
 ];
@@ -256,7 +253,7 @@ function UpgradeModal({ plan, onClose }: { plan?: string; onClose: () => void })
           <p className="text-slate-400 text-sm mb-8">Upgrade to Pro to continue investigating.</p>
 
           <div className="glass rounded-2xl p-5 mb-6 text-left space-y-2.5">
-            {['100 investigations total', 'All input types (text, URL, image, social)', 'Advanced image forensics', 'Priority processing', 'Saved investigation history'].map((f) => (
+            {['100 investigations total', 'All input types (text and image)', 'Advanced image forensics', 'Priority processing', 'Saved investigation history'].map((f) => (
               <div key={f} className="flex items-center gap-2.5 text-sm text-slate-300">
                 <CheckCircle className="w-4 h-4 text-indigo-400 shrink-0" />
                 {f}
@@ -499,13 +496,11 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
   const [imageQuestion, setImageQuestion] = useState('');
   /** Image mode: analyse the picture itself, or read the claim written in it and check that like text. */
   const [imageAction, setImageAction] = useState<'analyse' | 'text'>('analyse');
-  const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [currentThumbnail, setCurrentThumbnail] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const videoInputRef = useRef<HTMLInputElement>(null);
   const activeMode = MODES.find((m) => m.id === mode)!;
 
   const isLimitExceeded = usageData?.authenticated
@@ -526,19 +521,6 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
     setImageFile(file);
   };
 
-  const handleVideoSelect = (file: File) => {
-    const allowed = ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-msvideo', 'video/mpeg'];
-    if (!allowed.includes(file.type) && !file.name.match(/\.(mp4|mov|webm|avi|mpeg|mpg)$/i)) {
-      setUploadError('Supported formats: MP4, MOV, WEBM, AVI.');
-      return;
-    }
-    if (file.size > 200 * 1024 * 1024) {
-      setUploadError('Video must be under 200 MB.');
-      return;
-    }
-    setUploadError(null);
-    setVideoFile(file);
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -600,20 +582,12 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
       return;
     }
 
-    if (mode === 'video') {
-      if (!videoFile) return;
-      sessionStorage.setItem('videoPending', JSON.stringify({ name: videoFile.name, size: videoFile.size }));
-      window.location.href = '/verify/video';
-      return;
-    }
-
     if (!query.trim()) return;
     window.location.href = `/verify?q=${encodeURIComponent(query)}&type=${API_INPUT_TYPE[mode]}`;
   };
 
   const canSubmit = !isLimitExceeded && (
     mode === 'image' ? !!imageFile && !isUploading
-    : mode === 'video' ? !!videoFile
     : !!query.trim()
   );
 
@@ -685,7 +659,7 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
           <button
             key={id}
             type="button"
-            onClick={() => { setMode(id); setImageFile(null); setVideoFile(null); setUploadError(null); }}
+            onClick={() => { setMode(id); setImageFile(null); setUploadError(null); }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               mode === id
                 ? 'bg-white/10 text-white border border-white/10'
@@ -702,61 +676,7 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
       <form onSubmit={handleSubmit}>
         <div className="gradient-border rounded-2xl">
           <div className="glass rounded-2xl p-1.5">
-            {mode === 'video' ? (
-              <>
-                <input
-                  ref={videoInputRef}
-                  type="file"
-                  accept="video/mp4,video/quicktime,video/webm,video/x-msvideo,.mp4,.mov,.webm,.avi"
-                  className="hidden"
-                  onChange={(e) => { const f = e.target.files?.[0]; if (f) handleVideoSelect(f); }}
-                />
-                <div
-                  className={`flex items-center gap-3 px-4 py-4 cursor-pointer transition-all rounded-xl ${
-                    isDragging ? 'bg-indigo-500/10 border border-indigo-500/30' : ''
-                  }`}
-                  onClick={() => videoInputRef.current?.click()}
-                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                  onDragLeave={() => setIsDragging(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setIsDragging(false);
-                    const f = e.dataTransfer.files[0];
-                    if (f) handleVideoSelect(f);
-                  }}
-                >
-                  <Video className="w-4 h-4 text-slate-500 shrink-0" />
-                  {videoFile ? (
-                    <div className="flex items-center gap-2 flex-1 min-w-0">
-                      <span className="text-sm text-white truncate">{videoFile.name}</span>
-                      <span className="text-xs text-slate-500 shrink-0">({(videoFile.size / (1024 * 1024)).toFixed(1)} MB)</span>
-                    </div>
-                  ) : (
-                    <span className="flex-1 text-sm text-slate-600">
-                      Drop video here or <span className="text-indigo-400">browse</span> — MP4, MOV, WEBM, AVI
-                    </span>
-                  )}
-                  {videoFile && (
-                    <button
-                      type="button"
-                      className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
-                      onClick={(e) => { e.stopPropagation(); setVideoFile(null); setUploadError(null); }}
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-                <div className="flex justify-end px-2 pb-1 mt-1">
-                  <button
-                    type="submit"
-                    disabled={!canSubmit}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-medium transition-all"
-                  >
-                    Analyse video <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </>
-            ) : mode === 'image' ? (
+            {mode === 'image' ? (
               <>
                 <div className="flex gap-1 px-3 pt-3" role="radiogroup" aria-label="What to do with the image">
                   {([['analyse', 'Analyse the image'], ['text', 'Check the text in it']] as const).map(([id, label]) => (
@@ -875,7 +795,7 @@ function SearchBar({ usageData, onUpgradeClick }: { usageData: UsageData | null;
       </form>
 
       {/* Suggestions */}
-      {mode !== 'image' && mode !== 'video' && (
+      {mode !== 'image' && (
         <div className="flex flex-wrap items-center gap-2 mt-3 justify-center">
           <span className="text-xs text-slate-600">Try:</span>
           {SUGGESTIONS.map((s) => (
@@ -1054,7 +974,7 @@ function HowItWorks() {
   const inView = useInView(ref, { once: true, margin: '-60px' });
 
   const steps = [
-    { n: '01', title: 'Submit',  desc: 'Paste a claim, URL, social post, or upload an image.' },
+    { n: '01', title: 'Submit',  desc: 'Type a claim, or upload an image or screenshot of one.' },
     { n: '02', title: 'Analyze', desc: 'Our AI pipeline extracts claims, queries 40+ source categories, and cross-references evidence.' },
     { n: '03', title: 'Verdict', desc: 'Receive a confidence-scored verdict with ranked, cited sources — in under 3 seconds.' },
   ];
